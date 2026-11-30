@@ -64,6 +64,15 @@ Regular (400) for paragraphs, long-form and supporting text, and field text and 
 
 **Label** 16 (text tied to UI elements); **quotes** `quote-lg` 32 / `quote-md` 24 (standalone), `quote-sm` 20 (testimonial cards); **stats** `stat-lg` 86 (up to three in a row) and `stat-md` 64 (four in a row); **button label** 16 SemiBold, −0.5%.
 
+### Quotation marks
+
+Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation**: the opening mark sits in the margin, just outside the text, so the first letter lines up with the lines below it and with the logo, heading or avatar above and below. A mark set inside the text pushes the first line in and makes the edge look ragged.
+
+- **How:** wrap the opening mark in `<span class="q-hang">“</span>`: `<blockquote class="quote-lg"><span class="q-hang">“</span>Qualys gave us one view of risk.”</blockquote>`. The class sets the mark just left of the text, flush against it, so it fits any font and size. TestimonialCard does this by itself.
+- **Room:** the mark needs about half the text size of space to its left; card and section padding give it that. Don't place a quote flush against the edge of a box that clips its content.
+- **Closing mark:** stays with the text, at the end of the last line.
+- **Where:** every quote: testimonials, pull quotes and standalone quotes in `quote-lg`, `quote-md` and `quote-sm`. Not for a quoted word or phrase inside a sentence.
+
 ### Trademark (TM)
 
 Mark a trademark with the letters TM as a superscript, right after the word, with no space: `TruRisk<sup class="q-tm">TM</sup>`. Type the two capital letters; don't use the ™ character, which each font draws at its own size and height. The `q-tm` class sets the size and position, so the same markup works in any style:

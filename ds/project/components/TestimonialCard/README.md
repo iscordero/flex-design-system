@@ -13,6 +13,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 | Video Testimonial Card | `video` | The small card with a portrait clip on the right |
 
 - White, `radius-lg`, `shadow-drawer`. Padding is 36px (large) or 24px (small).
+- **Hanging punctuation:** the opening quotation mark sits in the margin, just left of the text, so the quote's first letter lines up with the logo above, the lines below and the avatar. The card does this itself when the quote starts with a quotation mark (“, ‘, „, « or "). A quote passed as elements instead of text can wrap its opening mark in `<span className="q-hang">“</span>`.
 - **Logo:** up to 60px tall, at the top left; 24px below it, the quote.
 - **Foot,** pinned to the bottom: a 40px Avatar with the name (Wix Madefor Text SemiBold 16px) over the company (`text-secondary`), and on the right a blue TextLink with the arrow, "Read the Story".
 - **On a photo:** the picture fills the card with a hairline edge; the content sits on a panel 62% wide, white at 90%, `radius-md`, 24px padding.
@@ -28,7 +29,7 @@ Video behavior, from the Figma usage notes:
 
 Do / Don't:
 
-- Do keep quotes under about 200 characters, in the customer's words, inside quotation marks.
+- Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”).
 - Do give the logo `logoAlt` text (the company name).
 - Don't use a busy photo behind the panel.
 

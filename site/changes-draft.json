@@ -2,43 +2,14 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-11-25",
- "author": "Isabel",
- "with": [
-  "Claude"
- ],
+ "date": "2026-11-30",
+ "author": "Claude",
+ "with": [],
  "approvedBy": [],
- "commits": 7,
- "base": "90879e54b0135206383c3a9ef055b83cfde1b96b",
+ "commits": 0,
+ "base": "3f4b487ff38f98d52aef0194d5324c5d05e46bc4",
  "pr": null,
  "items": [
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "AccordionModule",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "AppGrid",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "CardModule",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
   {
    "type": "component",
    "action": "changed",
@@ -46,165 +17,29 @@
    "what": [
     "look"
    ],
-   "weight": 1
+   "weight": 5
   },
   {
    "type": "component",
    "action": "changed",
-   "name": "CtaModule",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "DetailComparison",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "EventBanner",
-   "what": [
-    "look"
-   ],
-   "weight": 3
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "EventCalendar",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "FeatureMatrix",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "GeneralContent",
-   "what": [
-    "look"
-   ],
-   "weight": 2
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Hero",
+   "name": "TestimonialCard",
    "what": [
     "look",
     "props",
     "docs"
    ],
-   "weight": 30,
+   "weight": 5,
    "notes": [
     {
      "kind": "added",
-     "text": "Figma name: Hero with background visual · Props: `layout=\"split\"` or `\"left\"`, `visual` · Use it for: Campaign and product launch pages that want the Lead Form hero's look without a form"
+     "text": "**Hanging punctuation:** the opening quotation mark sits in the margin, just left of the text, so the quote's first letter lines up with the logo above, the lines below and the avatar. The card does this itself when the quote starts with a quotation mark (“, ‘, „, « or \"). A quote passed as elements instead of text can wrap its opening mark in `<span className=\"q-hang\">“</span>`."
     },
     {
      "kind": "changed",
-     "text": "**Lead form:** copy on the left, the Form (`variant=\"gate\"`) on the right on `surface-blue-100` with a deeper shadow. `visual` places a decorative graphic behind the form (see Background visual).",
-     "was": "**Lead form:** copy on the left, the Form (`variant=\"gate\"`) on the right on `surface-blue-100` with a deeper shadow. `visual` places a decorative graphic behind the form."
-    },
-    {
-     "kind": "added",
-     "text": "A decorative graphic behind the hero's content: the wireframe star from the Lead Form hero (`visual-star.svg` in Images). It adds depth to a hero that has no photo, and marks campaign and launch pages."
-    },
-    {
-     "kind": "added",
-     "text": "**Where it works:** `layout=\"form\"` (behind the form), `layout=\"split\"` (behind the image or video) and `layout=\"left\"` (filling the empty right side). Pass the image's address, or an inline SVG node, as `visual`. It is ignored on centered heroes (it would sit under the copy) and on heroes with a background photo or video (it would fight the picture)."
-    },
-    {
-     "kind": "added",
-     "text": "**The image:** use the supplied star. Any replacement must be a vector (SVG) or a transparent PNG at least 1840px wide, roughly square, light and airy (pale blues, thin lines, lots of empty space), with no text, logos or faces in it. Never recolor, rotate or crop the supplied file."
-    },
-    {
-     "kind": "added",
-     "text": "**Layering:** the graphic always sits behind: under the form, under the media, and never under the copy. The form or media keeps its own background and shadow on top of it."
-    }
-   ],
-   "moreNotes": 11
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "LogoCarousel",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "LogoHierarchy",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "MarketingTable",
-   "what": [
-    "look"
-   ],
-   "weight": 9
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Media",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "added",
-   "name": "StandardTable",
-   "notes": [
-    {
-     "kind": "added",
-     "text": "The standard table: a plain table of copy: a header row, then rows of text, in a white card. Use it for information that reads across, such as module overviews, plan details, specifications and schedules. It has the same parts as MarketingTable (a header row group and a body row group, each cell labeled with its column on phones) without the photo header, row icons or featured column. To set requirements beside what Qualys offers, use MarketingTable; to compare Qualys with competitors, FeatureMatrix or DetailComparison."
+     "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”).",
+     "was": "Do keep quotes under about 200 characters, in the customer's words, inside quotation marks."
     }
    ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Stats",
-   "what": [
-    "look"
-   ],
-   "weight": 1
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TabModule",
-   "what": [
-    "look"
-   ],
-   "weight": 1
   },
   {
    "type": "component",
@@ -213,55 +48,44 @@
    "what": [
     "look"
    ],
-   "weight": 1
+   "weight": 2,
+   "follows": [
+    "TestimonialCard"
+   ]
   },
   {
    "type": "component",
    "action": "changed",
-   "name": "TypographicHeader",
+   "name": "Typography",
    "what": [
-    "look"
+    "look",
+    "docs"
    ],
-   "weight": 1
-  },
-  {
-   "type": "guide",
-   "name": "Comparing",
-   "guide": "Choosing Components",
-   "gid": "guide-11",
-   "section": "Comparing",
-   "action": "changed",
+   "weight": 2,
    "notes": [
     {
      "kind": "added",
-     "text": "Use: **StandardTable** · When: Plain information in rows and columns, not a comparison: module overviews, plan details, specifications, schedules. `size=\"compact\"` for data; `striped` for long tables."
-    },
-    {
-     "kind": "added",
-     "text": "Table: StandardTable (standard) · First column: Any · Min: 2 columns · Max: 6 columns · Why the max: Each column keeps about 200px for wrapping copy in the content column."
-    },
-    {
-     "kind": "added",
-     "text": "Table: StandardTable (compact) · First column: Any · Min: 2 columns · Max: 8 columns · Why the max: Short values need less room; past what fits at 96px a column, the table scrolls sideways."
-    },
-    {
-     "kind": "changed",
-     "text": "**Why a minimum of one:** a comparison needs at least one column to compare against. With none, use a list instead of a table. A StandardTable needs two: with one column it is a list.",
-     "was": "**Why a minimum of one:** a comparison needs at least one column to compare against. With none, use a list instead of a table."
+     "text": "**Quotes** are shown in quotation marks with hanging punctuation: the opening mark, in `<span class=\"q-hang\">“</span>`, sits in the margin so the first letter lines up with the lines below. See the Typography guide."
     }
-   ],
-   "moreNotes": 2,
-   "minor": true
+   ]
   },
   {
    "type": "guide",
-   "name": "Block modules",
-   "guide": "Layout, Spacing and Radius",
-   "gid": "guide-4",
-   "section": "Block modules",
-   "action": "changed",
-   "wording": true,
-   "minor": true
+   "name": "Quotation marks",
+   "guide": "Typography",
+   "gid": "guide-3",
+   "section": "Quotation marks",
+   "action": "added",
+   "notes": [
+    {
+     "kind": "added",
+     "text": "Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation**: the opening mark sits in the margin, just outside the text, so the first letter lines up with the lines below it and with the logo, heading or avatar above and below. A mark set inside the text pushes the first line in and makes the edge look ragged."
+    },
+    {
+     "kind": "added",
+     "text": "**How:** wrap the opening mark in `<span class=\"q-hang\">“</span>`: `<blockquote class=\"quote-lg\"><span class=\"q-hang\">“</span>Qualys gave us one view of risk.”</blockquote>`. The class sets the mark just left of the text, flush against it, so it fits any font and size. TestimonialCard does this by itself."
+    }
+   ]
   },
   {
    "type": "site",
@@ -272,28 +96,10 @@
  ],
  "shots": [],
  "v": 2,
- "why": [
-  {
-   "about": "Comparing",
-   "text": "the new Table and its column limits"
-  },
-  {
-   "about": "Hero",
-   "text": "a Hero variant with the background elements of the lead form module"
-  },
-  {
-   "about": "Hero",
-   "text": "the hero with a background image element needs usage notes on how the image behaves and displays"
-  },
-  {
-   "about": "StandardTable",
-   "text": "call it standard table"
-  }
- ],
- "headline": "Added StandardTable · Updated 19 components",
+ "headline": "Updated 4 components · Updated Typography guide",
  "highlights": [
-  "New component: StandardTable",
-  "Updated components: 19, including Hero, MarketingTable and EventBanner"
+  "Updated components: 4, including Carousel, TestimonialCard and TestimonialCarousel",
+  "Updated guide: Typography"
  ],
  "minor": false
 }
