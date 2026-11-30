@@ -8363,6 +8363,122 @@
    ],
    "minor": false,
    "order": 179606299200
+  },
+  {
+   "id": "2ff12d3",
+   "sha": "2ff12d34172af53b1dcf9bad0007c97ca6e5e355",
+   "date": "2026-11-30",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 3,
+    "url": "https://github.com/iscordero/flex-design-system/pull/3"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "StatCard",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 3,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**Commas:** a number of 1,000 or more gets a comma between each group of three digits by itself, also while it counts up: `value=\"370000\"` shows as 370,000. See Large numbers in the Typography guide."
+      },
+      {
+       "kind": "added",
+       "text": "A year given as the figure (\"2026\") would show as 2,026. Put years in the label or description."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Stats",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 0,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**Commas:** numbers of 1,000 and up get commas by themselves (\"370000\" shows as 370,000). See StatCard."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Numbers",
+     "guide": "Content",
+     "gid": "guide-1",
+     "section": "Numbers",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Spell out one to nine in running copy; numerals for stats, data and UI labels (\"3,847 patched\"). Numbers of 1,000 and up take commas (\"370,000\"); see Large numbers in the Typography guide.",
+       "was": "Spell out one to nine in running copy; numerals for stats, data and UI labels (\"3,847 patched\")."
+      }
+     ],
+     "minor": true
+    },
+    {
+     "type": "guide",
+     "name": "Large numbers",
+     "guide": "Typography",
+     "gid": "guide-3",
+     "section": "Large numbers",
+     "action": "added",
+     "notes": [
+      {
+       "kind": "added",
+       "text": "Numbers of 1,000 and up take a comma between each group of three digits, counted from the right: 1,000, 25,000, 370,000, 1,250,000. The commas make a long number quick to read, and stop the digits running together at stat sizes. The rule holds wherever a number appears: stats, headings, body copy, tables and labels."
+      },
+      {
+       "kind": "added",
+       "text": "Write: 1,000 · Not: 1000"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "name": "StatCard",
+     "label": "Plain (no card): figures beside each other under copy",
+     "before": "changes/2ff12d3/StatCard-0-before.webp",
+     "after": "changes/2ff12d3/StatCard-0-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Large numbers",
+     "text": "long numbers without commas, such as 370000+, are hard to read; numbers of 1,000 and up should always have commas."
+    },
+    {
+     "about": "StatCard",
+     "text": "stat values over 1,000 showed without commas; the card now adds them by itself."
+    },
+    {
+     "about": "Stats",
+     "text": "stat values over 1,000 showed without commas; the module now adds them by itself."
+    }
+   ],
+   "headline": "Updated StatCard and Stats · Updated Typography guide",
+   "highlights": [
+    "Updated StatCard and Stats",
+    "Updated guide: Typography"
+   ],
+   "minor": false,
+   "order": 179607312000
   }
  ]
 }
