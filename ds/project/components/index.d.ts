@@ -1060,6 +1060,7 @@ export interface CarouselProps {
 export declare function Carousel(props: CarouselProps): React.ReactElement;
 
 export interface TestimonialCardProps {
+  /** the quote, in curly quotation marks; an opening mark at the start hangs in the margin (class q-hang) */
   quote: React.ReactNode;
   name?: React.ReactNode;
   company?: React.ReactNode;

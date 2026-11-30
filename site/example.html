@@ -2447,6 +2447,12 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   vertical-align: calc((1 - var(--q-tm)) * var(--q-tm-cap) / var(--q-tm) * 1em); }
 :is(h1, h2, h3, h4, h5, h6, .display-xl, .display-lg, .h1, .h2, .h3, .h4, .h5, .stat-lg, .stat-md, [class*="__title"], [class*="__heading"]) .q-tm { --q-tm: 0.5; --q-tm-cap: 0.719; }
 
+/* Hanging punctuation: an opening quotation mark sits in the margin, outside the text, so the quote's first letter lines up
+   with the lines below it (and with the logo or heading above). Wrap the mark: <span class="q-hang">“</span>. The mark sits at
+   the right of a 1em box pulled 1em to the left, so it fits any font and size and stays in the line (it scrolls and clips with
+   its text, in a carousel too). TestimonialCard does this itself. */
+.q-hang { display: inline-block; width: 1em; margin-left: -1em; text-align: right; text-indent: 0; }
+
 /* ── StatCard: plain (no card): the figure and label in Qualys blue, the description in text-primary ── */
 .q-statcard--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--qualys-blue); }
 .q-statcard--plain .q-stat__desc { margin-top: var(--spacing-xs); color: var(--text-primary); }
@@ -4710,6 +4716,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
           h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) : null);
   }
 
+  /* Hanging punctuation: an opening quotation mark at the start of a quote goes in <span class="q-hang">, which sets it in the
+     margin so the first letter lines up with the lines below. Works on a string, or on a list whose first item is a string. */
+  function hangQuote(q) {
+    if (Array.isArray(q)) return q.length ? [hangQuote(q[0])].concat(q.slice(1)) : q;
+    if (typeof q !== 'string') return q;
+    var m = /^\s*([\u201C\u201E\u2018\u00AB"]+)/.exec(q);
+    return m ? [h('span', { key: 'hang', className: 'q-hang' }, m[1]), q.slice(m[0].length)] : q;
+  }
   /* TestimonialCard — a customer quote: their logo, the quote, who said it and a link to the story.
      size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it. */
   function TestimonialCard(p) {
@@ -4717,7 +4731,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     if (typeof link === 'string') link = { href: link };
     var body = [
       p.logo ? h('div', { key: 'l', className: 'q-tcard__logo' }, typeof p.logo === 'string' ? h('img', { src: p.logo, alt: p.logoAlt || '' }) : p.logo) : null,
-      h('blockquote', { key: 'q', className: 'q-tcard__quote' }, p.quote),
+      h('blockquote', { key: 'q', className: 'q-tcard__quote' }, hangQuote(p.quote)),
       h('div', { key: 'f', className: 'q-tcard__foot' },
         p.name ? h('figcaption', { className: 'q-tcard__person' },
           p.avatar === false || video ? null : h(Avatar, { image: typeof p.avatar === 'string' ? p.avatar : undefined }),

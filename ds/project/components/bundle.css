@@ -2248,6 +2248,12 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   vertical-align: calc((1 - var(--q-tm)) * var(--q-tm-cap) / var(--q-tm) * 1em); }
 :is(h1, h2, h3, h4, h5, h6, .display-xl, .display-lg, .h1, .h2, .h3, .h4, .h5, .stat-lg, .stat-md, [class*="__title"], [class*="__heading"]) .q-tm { --q-tm: 0.5; --q-tm-cap: 0.719; }
 
+/* Hanging punctuation: an opening quotation mark sits in the margin, outside the text, so the quote's first letter lines up
+   with the lines below it (and with the logo or heading above). Wrap the mark: <span class="q-hang">“</span>. The mark sits at
+   the right of a 1em box pulled 1em to the left, so it fits any font and size and stays in the line (it scrolls and clips with
+   its text, in a carousel too). TestimonialCard does this itself. */
+.q-hang { display: inline-block; width: 1em; margin-left: -1em; text-align: right; text-indent: 0; }
+
 /* ── StatCard: plain (no card): the figure and label in Qualys blue, the description in text-primary ── */
 .q-statcard--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--qualys-blue); }
 .q-statcard--plain .q-stat__desc { margin-top: var(--spacing-xs); color: var(--text-primary); }

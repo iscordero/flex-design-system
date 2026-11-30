@@ -120,6 +120,8 @@ body{font-family:var(--font-body);color:var(--text-primary);background:var(--sur
       var cells = {};
       ['size', 'line', 'track', 'weight'].forEach(function (k) { var c = el('span', 'num'); cells[k] = c; row.appendChild(c); });
       var s = el('div', 'spec ' + r.n, r.s);
+      /* Quotes: in quotation marks, with the opening mark hanging in the margin (q-hang) */
+      if (/^quote-/.test(r.n)) { s.textContent = ''; s.appendChild(el('span', 'q-hang', '\u201c')); s.appendChild(document.createTextNode(r.s + '\u201d')); }
       if (UPPER[r.n]) s.classList.add('up');
       if (/^eyebrow-/.test(r.n)) s.classList.add('accent');
       row.appendChild(s); sec.appendChild(row);

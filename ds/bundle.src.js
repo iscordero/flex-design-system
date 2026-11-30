@@ -1891,6 +1891,14 @@
           h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) : null);
   }
 
+  /* Hanging punctuation: an opening quotation mark at the start of a quote goes in <span class="q-hang">, which sets it in the
+     margin so the first letter lines up with the lines below. Works on a string, or on a list whose first item is a string. */
+  function hangQuote(q) {
+    if (Array.isArray(q)) return q.length ? [hangQuote(q[0])].concat(q.slice(1)) : q;
+    if (typeof q !== 'string') return q;
+    var m = /^\s*([\u201C\u201E\u2018\u00AB"]+)/.exec(q);
+    return m ? [h('span', { key: 'hang', className: 'q-hang' }, m[1]), q.slice(m[0].length)] : q;
+  }
   /* TestimonialCard — a customer quote: their logo, the quote, who said it and a link to the story.
      size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it. */
   function TestimonialCard(p) {
@@ -1898,7 +1906,7 @@
     if (typeof link === 'string') link = { href: link };
     var body = [
       p.logo ? h('div', { key: 'l', className: 'q-tcard__logo' }, typeof p.logo === 'string' ? h('img', { src: p.logo, alt: p.logoAlt || '' }) : p.logo) : null,
-      h('blockquote', { key: 'q', className: 'q-tcard__quote' }, p.quote),
+      h('blockquote', { key: 'q', className: 'q-tcard__quote' }, hangQuote(p.quote)),
       h('div', { key: 'f', className: 'q-tcard__foot' },
         p.name ? h('figcaption', { className: 'q-tcard__person' },
           p.avatar === false || video ? null : h(Avatar, { image: typeof p.avatar === 'string' ? p.avatar : undefined }),

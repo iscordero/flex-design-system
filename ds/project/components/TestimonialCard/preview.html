@@ -20,7 +20,7 @@ function logo(n) {
   return 'data:image/svg+xml;utf8,' + svg.replace(/</g, '%3C').replace(/>/g, '%3E').replace(/"/g, "'");
 }
 var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323';
-var Q32 = '"Lorem ipsum dolor sit adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut et enim ad minim veniam, quis nostrud exercitation ullamco lorem.”';
+var Q32 = '\u201cLorem ipsum dolor sit adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut et enim ad minim veniam, quis nostrud exercitation ullamco lorem.”';
 var BASE = {logo: logo(0), logoAlt: 'Company 1', quote: Q32, name: 'Jonathan Doe', company: 'Qualys', link: {label: 'Read the Story', href: '#'}};
 function box(w, node) { return h('div', {style: {width: w + 'px', maxWidth: '100%'}}, node); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className: 'pv'},
