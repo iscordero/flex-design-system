@@ -8218,6 +8218,151 @@
     "ea8937dda6d06b9b1b0ff1890408284e09573a5d"
    ],
    "order": 179564942000
+  },
+  {
+   "id": "e10845c",
+   "sha": "e10845cc08343dbbe369cc88349c6546b0d91f80",
+   "date": "2026-11-30",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 2,
+    "url": "https://github.com/iscordero/flex-design-system/pull/2"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "TestimonialCard",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 5,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**Hanging punctuation:** the opening quotation mark sits in the margin, just left of the text, so the quote's first letter lines up with the logo above, the lines below and the avatar. The card does this itself when the quote starts with a quotation mark (“, ‘, „, « or \"). A quote passed as elements instead of text can wrap its opening mark in `<span className=\"q-hang\">“</span>`."
+      },
+      {
+       "kind": "changed",
+       "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”).",
+       "was": "Do keep quotes under about 200 characters, in the customer's words, inside quotation marks."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "TestimonialCarousel",
+     "what": [
+      "look"
+     ],
+     "weight": 2,
+     "follows": [
+      "TestimonialCard"
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Typography",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 2,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**Quotes** are shown in quotation marks with hanging punctuation: the opening mark, in `<span class=\"q-hang\">“</span>`, sits in the margin so the first letter lines up with the lines below. See the Typography guide."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Quotation marks",
+     "guide": "Typography",
+     "gid": "guide-3",
+     "section": "Quotation marks",
+     "action": "added",
+     "notes": [
+      {
+       "kind": "added",
+       "text": "Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation**: the opening mark sits in the margin, just outside the text, so the first letter lines up with the lines below it and with the logo, heading or avatar above and below. A mark set inside the text pushes the first line in and makes the edge look ragged."
+      },
+      {
+       "kind": "added",
+       "text": "**How:** wrap the opening mark in `<span class=\"q-hang\">“</span>`: `<blockquote class=\"quote-lg\"><span class=\"q-hang\">“</span>Qualys gave us one view of risk.”</blockquote>`. The class sets the mark just left of the text, flush against it, so it fits any font and size. TestimonialCard does this by itself."
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "name": "TestimonialCard",
+     "label": "Large",
+     "before": "changes/e10845c/TestimonialCard-0-before.webp",
+     "after": "changes/e10845c/TestimonialCard-0-after.webp"
+    },
+    {
+     "name": "TestimonialCard",
+     "label": "Large, on a photo",
+     "before": "changes/e10845c/TestimonialCard-1-before.webp",
+     "after": "changes/e10845c/TestimonialCard-1-after.webp"
+    },
+    {
+     "name": "TestimonialCard",
+     "label": "Small · with a video",
+     "before": "changes/e10845c/TestimonialCard-2-before.webp",
+     "after": "changes/e10845c/TestimonialCard-2-after.webp"
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "Large",
+     "before": "changes/e10845c/TestimonialCarousel-0-before.webp",
+     "after": "changes/e10845c/TestimonialCarousel-0-after.webp"
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "Large, on a photo",
+     "before": "changes/e10845c/TestimonialCarousel-1-before.webp",
+     "after": "changes/e10845c/TestimonialCarousel-1-after.webp"
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "Small",
+     "before": "changes/e10845c/TestimonialCarousel-2-before.webp",
+     "after": "changes/e10845c/TestimonialCarousel-2-after.webp",
+     "moreParts": 3
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "TestimonialCard",
+     "text": "the opening quotation mark pushed the first line in, so the quote didn't line up with the logo, the lines below and the avatar; it now hangs in the margin."
+    },
+    {
+     "about": "Quotation marks",
+     "text": "every quote (testimonials and the quote type styles) should use hanging punctuation, so its text keeps one clean left edge."
+    },
+    {
+     "about": "Typography",
+     "text": "the quote samples show the hanging opening mark, so the rule is visible where the quote styles are listed."
+    }
+   ],
+   "headline": "Updated 3 components · Updated Typography guide",
+   "highlights": [
+    "Updated TestimonialCard, TestimonialCarousel and Typography",
+    "Updated guide: Typography"
+   ],
+   "minor": false,
+   "order": 179606299200
   }
  ]
 }
