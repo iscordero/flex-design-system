@@ -525,7 +525,7 @@ export interface BlogCardProps extends ContentCardBase {
 export declare function BlogCard(props: BlogCardProps): React.ReactElement;
 
 export interface StatItem {
-  /** the number, already formatted: "150", "99.99" */
+  /** the number: "150", "99.99"; 1,000 and up get commas by themselves ("370000" shows as 370,000) */
   value: React.ReactNode;
   /** small text after the number: "%", "x" */
   suffix?: React.ReactNode;

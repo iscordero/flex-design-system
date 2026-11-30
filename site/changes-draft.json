@@ -7,83 +7,76 @@
  "with": [],
  "approvedBy": [],
  "commits": 0,
- "base": "3f4b487ff38f98d52aef0194d5324c5d05e46bc4",
+ "base": "5a66a8b55ac9976b66e4307331eea9122c4b4e44",
  "pr": null,
  "items": [
   {
    "type": "component",
    "action": "changed",
-   "name": "Carousel",
-   "what": [
-    "look"
-   ],
-   "weight": 5
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TestimonialCard",
+   "name": "StatCard",
    "what": [
     "look",
-    "props",
     "docs"
    ],
-   "weight": 5,
+   "weight": 3,
    "notes": [
     {
      "kind": "added",
-     "text": "**Hanging punctuation:** the opening quotation mark sits in the margin, just left of the text, so the quote's first letter lines up with the logo above, the lines below and the avatar. The card does this itself when the quote starts with a quotation mark (“, ‘, „, « or \"). A quote passed as elements instead of text can wrap its opening mark in `<span className=\"q-hang\">“</span>`."
+     "text": "**Commas:** a number of 1,000 or more gets a comma between each group of three digits by itself, also while it counts up: `value=\"370000\"` shows as 370,000. See Large numbers in the Typography guide."
     },
     {
-     "kind": "changed",
-     "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”).",
-     "was": "Do keep quotes under about 200 characters, in the customer's words, inside quotation marks."
+     "kind": "added",
+     "text": "A year given as the figure (\"2026\") would show as 2,026. Put years in the label or description."
     }
    ]
   },
   {
    "type": "component",
    "action": "changed",
-   "name": "TestimonialCarousel",
-   "what": [
-    "look"
-   ],
-   "weight": 2,
-   "follows": [
-    "TestimonialCard"
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Typography",
+   "name": "Stats",
    "what": [
     "look",
     "docs"
    ],
-   "weight": 2,
+   "weight": 0,
    "notes": [
     {
      "kind": "added",
-     "text": "**Quotes** are shown in quotation marks with hanging punctuation: the opening mark, in `<span class=\"q-hang\">“</span>`, sits in the margin so the first letter lines up with the lines below. See the Typography guide."
+     "text": "**Commas:** numbers of 1,000 and up get commas by themselves (\"370000\" shows as 370,000). See StatCard."
     }
    ]
   },
   {
    "type": "guide",
-   "name": "Quotation marks",
+   "name": "Numbers",
+   "guide": "Content",
+   "gid": "guide-1",
+   "section": "Numbers",
+   "action": "changed",
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Spell out one to nine in running copy; numerals for stats, data and UI labels (\"3,847 patched\"). Numbers of 1,000 and up take commas (\"370,000\"); see Large numbers in the Typography guide.",
+     "was": "Spell out one to nine in running copy; numerals for stats, data and UI labels (\"3,847 patched\")."
+    }
+   ],
+   "minor": true
+  },
+  {
+   "type": "guide",
+   "name": "Large numbers",
    "guide": "Typography",
    "gid": "guide-3",
-   "section": "Quotation marks",
+   "section": "Large numbers",
    "action": "added",
    "notes": [
     {
      "kind": "added",
-     "text": "Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation**: the opening mark sits in the margin, just outside the text, so the first letter lines up with the lines below it and with the logo, heading or avatar above and below. A mark set inside the text pushes the first line in and makes the edge look ragged."
+     "text": "Numbers of 1,000 and up take a comma between each group of three digits, counted from the right: 1,000, 25,000, 370,000, 1,250,000. The commas make a long number quick to read, and stop the digits running together at stat sizes. The rule holds wherever a number appears: stats, headings, body copy, tables and labels."
     },
     {
      "kind": "added",
-     "text": "**How:** wrap the opening mark in `<span class=\"q-hang\">“</span>`: `<blockquote class=\"quote-lg\"><span class=\"q-hang\">“</span>Qualys gave us one view of risk.”</blockquote>`. The class sets the mark just left of the text, flush against it, so it fits any font and size. TestimonialCard does this by itself."
+     "text": "Write: 1,000 · Not: 1000"
     }
    ]
   },
@@ -96,9 +89,9 @@
  ],
  "shots": [],
  "v": 2,
- "headline": "Updated 4 components · Updated Typography guide",
+ "headline": "Updated StatCard and Stats · Updated Typography guide",
  "highlights": [
-  "Updated components: 4, including Carousel, TestimonialCard and TestimonialCarousel",
+  "Updated StatCard and Stats",
   "Updated guide: Typography"
  ],
  "minor": false

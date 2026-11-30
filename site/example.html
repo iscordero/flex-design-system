@@ -4020,13 +4020,18 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var tone = p.tone === 'outline' || p.tone === 'plain' ? p.tone : 'solid';
     return h('div', { className: cx('q-statcard', 'q-statcard--' + tone, 'q-statcard--' + (p.size === 'md' ? 'md' : 'lg'), p.className) }, statBody(p));
   }
+  /* withCommas — a plain number of 1,000 or more gets a comma between each group of three digits ("370000" shows as 370,000), as the Typography guide asks; CountUp keeps the commas while it counts. */
+  function withCommas(v) {
+    var m = typeof v === 'number' || typeof v === 'string' ? COUNT_RE.exec(String(v)) : null;
+    return m ? m[1] + m[2].replace(/,/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (m[3] || '') + m[4] : v;
+  }
   function statBody(s, key) {
     var icon = s.icon, suffix = s.suffix != null ? s.suffix : s.unit;
     return h('div', { key: key, className: 'q-stat' },
       icon ? h('div', { className: 'q-stat__icon', 'aria-hidden': 'true' }, typeof icon === 'string' ? h('img', { src: icon, alt: '' }) : icon) : null,
       h('div', { className: 'q-stat__value' },
         s.prefix ? h('span', { className: 'q-stat__affix' }, s.prefix) : null,
-        h(CountUp, { key: String(s.value), value: s.value, animate: s.countUp }),
+        h(CountUp, { key: String(s.value), value: withCommas(s.value), animate: s.countUp }),
         suffix ? h('span', { className: 'q-stat__affix' }, suffix) : null),
       s.label ? h('div', { className: 'q-stat__label' }, s.label) : null,
       s.description ? h('p', { className: 'q-stat__desc' }, s.description) : null);
