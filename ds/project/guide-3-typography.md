@@ -99,6 +99,24 @@ Mark a trademark with the letters TM as a superscript, right after the word, wit
 
 How it's built: `font-size` is the ratio of the text size, rounded to a whole pixel, with an 8px floor; `vertical-align` raises it by (1 − ratio) × cap height ÷ ratio, in the TM's own em (cap height is 0.719 em in Wix Madefor Text and 0.703 em in IBM Plex Sans); `line-height: 0` keeps the line spacing as it was. The Typography page shows every size.
 
+### Large numbers
+
+Numbers of 1,000 and up take a comma between each group of three digits, counted from the right: 1,000, 25,000, 370,000, 1,250,000. The commas make a long number quick to read, and stop the digits running together at stat sizes. The rule holds wherever a number appears: stats, headings, body copy, tables and labels.
+
+| Write | Not |
+| --- | --- |
+| 1,000 | 1000 |
+| 370,000+ | 370000+ |
+| 2,500,000 | 2500000 |
+| $25,000 | $25000 |
+| 1,250.75 | 1250.75 |
+
+- **Under 1,000:** no comma: 150, 999.
+- **Decimals:** only the digits before the point are grouped: 1,250.75. A percentage such as 99.99% stays as it is.
+- **Signs and units** keep their place around the number: "$25,000", "370,000+", "10,000 assets".
+- **Not for:** years (2026), version numbers (10.2.1), IDs (CVE-2024-3094), phone numbers, ZIP codes, port numbers (8080) and code. These are names, not amounts.
+- **Stats:** StatCard and Stats add the commas by themselves, also while the number counts up: a `value` of "370000" shows as 370,000. Because of that, put a year in the label or description, not in the figure.
+
 ### Line breaks
 
 Headings, titles and eyebrows **balance** their lines (`text-wrap: balance`), so a heading never ends on one short word: "See Your Risk in One / Place, Then Act on It", not "See Your Risk in One Place, Then Act on / It". Paragraphs, descriptions and quotes use **pretty** wrapping (`text-wrap: pretty`), which avoids a single word on the last line. Both are set once in `bundle.css` for every component; browsers that don't support them wrap normally. To force a break, use a `<br>`; to keep two words together (a product name, a number and its unit), join them with a non-breaking space. Don't hand-break headings to fit one screen width; they reflow at every size.
