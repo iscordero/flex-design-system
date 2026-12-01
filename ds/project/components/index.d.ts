@@ -636,8 +636,8 @@ export declare function SocialButton(props: SocialButtonProps): React.ReactEleme
 export interface AvatarProps {
   /** photo URL; the default silhouette shows without one or if it fails to load */
   image?: string;
-  /** "sm" 40px circle (default), "md" 56px circle, "lg" 300px square */
-  size?: 'sm' | 'md' | 'lg';
+  /** "sm" 40px circle (default), "md" 56px circle, "featured" 200px square (a ProfileGrid featured profile), "lg" 300px square */
+  size?: 'sm' | 'md' | 'featured' | 'lg';
   /** the person's name, when the avatar stands alone; leave out when the name is written beside it */
   alt?: string;
   className?: string;

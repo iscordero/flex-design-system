@@ -720,7 +720,7 @@
 
   /* Avatar — a person's photo: small and medium circles, large square. Falls back to the default silhouette. */
   function Avatar(p) {
-    var size = p.size === 'md' || p.size === 'lg' ? p.size : 'sm';
+    var size = p.size === 'md' || p.size === 'featured' || p.size === 'lg' ? p.size : 'sm';
     var st = React.useState(false), failed = st[0], setFailed = st[1];
     var show = p.image && !failed;
     return h('span', { className: cx('q-avatar', 'q-avatar--' + size, p.className), role: p.alt ? 'img' : undefined, 'aria-label': p.alt || undefined, 'aria-hidden': p.alt ? undefined : 'true' },

@@ -2,9 +2,12 @@
 viz('g7-avatars', null, row({gap: 28, alignItems: 'flex-end'},
   col({gap: 8, alignItems: 'center'}, h(Q.Avatar, {size: 'sm'}), h('div', {style: {textAlign: 'center'}}, t('k', '40px', {fontSize: 13}), t('s', 'Small, circle'))),
   col({gap: 8, alignItems: 'center'}, h(Q.Avatar, {size: 'md'}), h('div', {style: {textAlign: 'center'}}, t('k', '56px', {fontSize: 13}), t('s', 'Medium, circle'))),
+  col({gap: 8, alignItems: 'center'}, h('div', {className: 'tile', style: {position: 'relative', width: 64, height: 64, borderRadius: 10, background: 'var(--avatar-bg)', overflow: 'hidden'}},
+    h('span', {style: {position: 'absolute', left: '50%', top: 13, width: 23, height: 23, marginLeft: -11.5, borderRadius: 11.5, background: 'var(--avatar-icon)'}}), h('span', {style: {position: 'absolute', left: '50%', top: 40, width: 47, height: 40, marginLeft: -23.5, borderRadius: '23.5px 23.5px 0 0', background: 'var(--avatar-icon)'}})),
+    h('div', {style: {textAlign: 'center'}}, t('k', '200px', {fontSize: 13}), t('s', 'Featured, square'))),
   col({gap: 8, alignItems: 'center'}, h('div', {className: 'tile', style: {position: 'relative', width: 96, height: 96, borderRadius: 12, background: 'var(--avatar-bg)', overflow: 'hidden'}},
     h('span', {style: {position: 'absolute', left: '50%', top: 20, width: 34, height: 34, marginLeft: -17, borderRadius: 17, background: 'var(--avatar-icon)'}}), h('span', {style: {position: 'absolute', left: '50%', top: 60, width: 70, height: 60, marginLeft: -35, borderRadius: '35px 35px 0 0', background: 'var(--avatar-icon)'}})),
-    h('div', {style: {textAlign: 'center'}}, t('k', '300px', {fontSize: 13}), t('s', 'Large, square (shown smaller)')))));
+    h('div', {style: {textAlign: 'center'}}, t('k', '300px', {fontSize: 13}), t('s', 'Large, square')))));
 
 function navpart(node, name) { return col({gap: 6, alignItems: 'center'}, node, sp('s', name, {fontSize: 10.5, whiteSpace: 'nowrap'})); }
 viz('g7-nav', null, col({gap: 12},

@@ -237,6 +237,8 @@
 .q-avatar__glyph { display: block; flex: none; width: 15px; height: 15px; }
 .q-avatar--md { width: 56px; height: 56px; }
 .q-avatar--md .q-avatar__glyph { width: 24px; height: 24px; }
+.q-avatar--featured { width: 200px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-md); }
+.q-avatar--featured .q-avatar__glyph { width: 80px; height: 80px; }
 .q-avatar--lg { width: 300px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-md); }
 .q-avatar--lg .q-avatar__glyph { width: 80px; height: 80px; }
 
