@@ -1,4 +1,4 @@
-<!-- @dsCard group="Guidelines · Icons and logos" height=5227 width=1180 subtitle="Component · Five sizes with their stroke weights, three approved colors, the Hugeicons library and the Qualys utility icons" -->
+<!-- @dsCard group="Guidelines · Icons and logos" height=5337 width=1180 subtitle="Component · Five sizes with their stroke weights, three approved colors, the Hugeicons library and the Qualys utility icons" -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -77,7 +77,7 @@ function library() {
       })));
   });
 }
-var UTIL = ['download','arrow-right','arrow-left','outlink','search','check','chevron-right','chevron-left','chevron-up','chevron-down','plus','cross','filter','menu','time','view-list','view-month','view-grid','alert-triangle','alert-circle','check-circle','x-circle','file','party','cookie','event-qualys','event-webinar','event-industry','event-speaking','event-training','general-events','general-webinar','general-resource','social-linkedin','social-x','social-facebook','social-instagram','social-vimeo','social-youtube','social-url'];
+var UTIL = ['download','arrow-right','arrow-left','outlink','search','check','chevron-right','chevron-left','chevron-up','chevron-down','plus','cross','more','filter','menu','time','view-list','view-month','view-grid','alert-triangle','alert-circle','info','check-circle','x-circle','file','party','cookie','image','user','mic','event-qualys','event-webinar','event-industry','event-speaking','event-training','general-events','general-webinar','general-resource','social-linkedin','social-x','social-facebook','social-instagram','social-vimeo','social-youtube','social-url'];
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className: 'pv'},
   h('section', {className: 'sec'}, h('h2', {className: 'sec__title'}, 'Sizes'),
     h('p', {className: 'sec__lede'}, 'Five sizes. Each sets the box and the stroke weight together, so a line stays the same weight however the icon is drawn. Pick by what the icon sits beside, not by how important it feels.'),
@@ -89,7 +89,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className:
     h('p', {className: 'sec__lede'}, ['The stroke icon library: Hugeicons free, stroke rounded (MIT), drawn on a 24px grid. These sets are built in: ', code('name="hi:alert-01"'), '. Any other free Hugeicon works through ', code('icon'), ', imported from @hugeicons/core-free-icons. Point at an icon for its name.']),
     library()),
   h('section', {className: 'sec'}, h('h2', {className: 'sec__title'}, 'Qualys utility icons'),
-    h('p', {className: 'sec__lede'}, 'The filled glyphs drawn for Qualys components: buttons, cards, events, the social links. Keep using them where a component names them.'),
+    h('p', {className: 'sec__lede'}, 'The icons Flex components are built with. The line icons are drawn in the Hugeicons style, so they match the library at every size; the event, promo and social glyphs stay filled, as drawn. Keep using them where a component names them.'),
     h('div', {className: 'grid', style: {marginTop: 24}}, UTIL.map(function (n) {
       return h('div', {key: n, className: 'cell'}, h(Q.Icon, {name: n, size: 24}), h('span', {className: 'nm'}, n));
     })))));

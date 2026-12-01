@@ -1,13 +1,13 @@
 # Icon
 
 
-Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons**, the filled glyphs drawn for specific components.
+Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons** the components are built with: line icons in the same Hugeicons style, plus the filled event, promo and social glyphs.
 
 **Provide:** `name` or `icon`, a `size` and, when the icon is not simply the color of the text beside it, a `tone`. Add `title` when the icon carries meaning on its own; otherwise it is hidden from assistive tech.
 
 - `name="hi:<name>"` draws a bundled Hugeicon: the **Arrows**, **Alert**, **AI**, **Bookmarks** and **Add and remove** sets (336 icons). Names are the Hugeicons names in kebab case: `Alert01Icon` is `hi:alert-01`, `ArrowRight02Icon` is `hi:arrow-right-02`.
 - `icon={Alert01Icon}` draws any other free Hugeicon, imported from `@hugeicons/core-free-icons`. Designers pick from the same library in the Hugeicons Figma plugin (Free, Stroke rounded).
-- `name="download"` (no prefix) draws a Qualys utility icon (listed below).
+- `name="download"` (no prefix) draws a Qualys utility icon (listed below). The line ones draw exactly like a Hugeicon, at the same stroke weights.
 
 ## Sizes
 
@@ -25,7 +25,7 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 - Keep one size per row or list. Don't mix weights in one group.
 - Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon.
 - **Outside this scale, on purpose:** Feature Icons (30–56px in drawers, accordion modules and solution cards, 87.5px in Stats) and the 56 × 43 `general-*` promo icons are illustrations, not UI icons. Everything else in the system uses the five sizes.
-- A number still works as `size` (px) for the utility icons and special cases; it scales the stroke with the box, so prefer the presets.
+- A number still works as `size` (px). Line icons (utility and Hugeicons) then take the stroke of the nearest preset: under 14px 1px, under 18px 1.25px, under 28px 1.5px, larger 2px. So every line icon on a page has one of the five weights; prefer the presets anyway.
 - Touch targets: an icon that is a control sits in at least a 44px target on touch screens, whatever its size.
 
 ## Colors
@@ -43,11 +43,14 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 
 ## Qualys utility icons
 
-`download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `filter`, `menu`, `time`, `chevron-right|left|up|down`, `plus`, `cross`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the five `event-*` icons, the three `general-*` icons and the `social-*` icons.
+**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user` and `mic`, and `social-url`.
+
+**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`.
 
 - Components that name these (Button, TextLink, cards, events, SocialButton) keep using them. For anything new, use Hugeicons.
 - `general-events`, `general-webinar` and `general-resource` are 56 × 43 line icons for hub promo cards: `size` sets their height (43 there).
-- `social-*` are the 24px social glyphs; use them through SocialButton. `menu` is 20 × 16: `size` sets its height.
+- `social-*` are the 24px social glyphs; use them through SocialButton.
+- `info`, `image`, `user`, `mic` and `more` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, and collapsed breadcrumbs show a typed "…".
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
 
 ## Accessibility

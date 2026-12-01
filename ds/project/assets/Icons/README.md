@@ -1,13 +1,12 @@
 # Icons
 
-Utility icons, single ink in `currentColor`. In an `<img>` they render black; inline them (or use the `Icon` component) to color them with CSS — `icon-default` on light grounds, `icon-inverted` on dark, `icon-feature` or `qualys-blue` for interactive.
+Utility icons: line icons in the Hugeicons style (stroke rounded), so they sit with the Hugeicons library at the same weight. Each is 24 × 24, drawn on the 24px grid with 1.5px strokes, round caps and round joins, single ink in `currentColor`. In an `<img>` they render black; inline them (or use the `Icon` component) to color them with CSS: `icon-default` on light grounds, `icon-inverted` on dark, `icon-feature` or `qualys-blue` for interactive.
 
-- From the Figma Buttons sheet (16 × 16): `icon-download`, `icon-arrow-right`; `icon-arrow-left` and `icon-outlink` are that arrow rotated 180° and −45°.
-- From the Figma Inputs sheet (16 × 16): `icon-search`, `icon-check` and `icon-chevron-down`; `icon-chevron-up`, `-left` and `-right` are that chevron rotated.
-- From the Figma Cards file (24 × 24): `icon-time`, the clock beside durations and reading times on webinar and blog cards.
-- From the Figma Filters page (24 × 24): `icon-filter`, the three lines beside "Filter" on mobile.
-- From the Figma Navigation page (20 × 16): `icon-menu`, the menu button on the mobile bar.
-- From the Figma Calendar page (20 × 20): `icon-view-list`, `icon-view-month` and `icon-view-grid`, the three buttons of the calendar's view toggle.
-- From the Figma Modals, Popups & Tooltips file: `icon-alert-triangle` (32 × 32), `icon-alert-circle`, `icon-check-circle`, `icon-x-circle` and `icon-file` (24 × 24) are line icons, 2 to 3px strokes with round ends; `icon-cookie` (24 × 24) and `icon-party` (16 × 16) are solid. They carry status in dialogs, toasts and the notification bar, always in that status's color.
-- From the code kit's set (24 × 24, centered): `icon-cross`, `icon-plus`.
-- 16px in buttons, text links and fields, 4px from a button label, 8px from field text.
+- **Actions and links:** `icon-download`, `icon-arrow-right`, `icon-arrow-left`, `icon-outlink`, `icon-search`, `icon-check`, `icon-plus`, `icon-cross`, `icon-more`.
+- **Chevrons:** `icon-chevron-down`, `-up`, `-left` and `-right`.
+- **Controls:** `icon-filter` (beside "Filter" on mobile), `icon-menu` (the mobile menu button), `icon-time` (durations and reading times on cards), and the calendar's view toggle: `icon-view-list`, `icon-view-month`, `icon-view-grid`.
+- **Status:** `icon-alert-triangle`, `icon-alert-circle`, `icon-info`, `icon-check-circle`, `icon-x-circle`, plus `icon-file`, `icon-party` and `icon-cookie` for their own dialogs and bars. They carry status in dialogs, toasts and the notification bar, always in that status's color.
+- **Objects:** `icon-image`, `icon-user` and `icon-mic`.
+- Redrawn in December 2026 to match Hugeicons; they replace the filled glyphs first taken from the Figma Buttons, Inputs, Cards, Filters, Navigation, Calendar and Modals sheets.
+- Drawn through `Icon`, the stroke keeps the Hugeicons weight for the size: 1px at 12px, 1.25px at 16px, 1.5px at 20 and 24px, 2px at 32px. Scaling the file instead scales the stroke, so prefer the component.
+- 16px in buttons, text links and fields, 4px from a button label, 8px from field text; 24px for standalone controls such as the mobile menu and close buttons.

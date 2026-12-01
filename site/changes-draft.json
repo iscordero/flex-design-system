@@ -6,250 +6,505 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 6,
- "base": "1ff562eadcee1969981a07a545865f7f7917fa7d",
+ "commits": 0,
+ "base": "fa3806eebc280ff4c4ddd881976c5ec5f993ef57",
  "pr": null,
  "items": [
   {
    "type": "component",
    "action": "changed",
-   "name": "AccordionModule",
+   "name": "Icon",
    "what": [
     "look",
     "props",
     "docs"
    ],
-   "weight": 56,
+   "weight": 20,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Provide:** `items` (the same rows as Accordion: `{ id, title, icon, content, cta }`) and a `layout`. Add `title` for the heading; `eyebrow`, `body` and `actions` for the copy block; `media` for the image or video, or a `media` on each row for dynamic media. `defaultOpen` names the row that starts open. Give a row's `cta` as `{ label, href }` and the module draws the right control (see Row CTA).",
-     "was": "**Provide:** `items` (the same rows as Accordion: `{ id, title, icon, content, cta }`) and a `layout`. Add `title` for the heading; `eyebrow`, `body` and `actions` for the copy block; `media` for the image or video. `defaultOpen` names the row that starts open. Give a row's `cta` as `{ label, href }` and the module draws the right control (see Row CTA)."
+     "text": "Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons** the components are built with: line icons in the same Hugeicons style, plus the filled event, promo and social glyphs.",
+     "was": "Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons**, the filled glyphs drawn for specific components."
+    },
+    {
+     "kind": "changed",
+     "text": "`name=\"download\"` (no prefix) draws a Qualys utility icon (listed below). The line ones draw exactly like a Hugeicon, at the same stroke weights.",
+     "was": "`name=\"download\"` (no prefix) draws a Qualys utility icon (listed below)."
     },
     {
      "kind": "added",
-     "text": "**Fixed or dynamic media** (`media-left` and `media-right`):"
+     "text": "A number still works as `size` (px). Line icons (utility and Hugeicons) then take the stroke of the nearest preset: under 14px 1px, under 18px 1.25px, under 28px 1.5px, larger 2px. So every line icon on a page has one of the five weights; prefer the presets anyway."
+    },
+    {
+     "kind": "changed",
+     "text": "**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user` and `mic`, and `social-url`.",
+     "was": "`download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `filter`, `menu`, `time`, `chevron-right|left|up|down`, `plus`, `cross`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the five `event-*` icons, the three `general-*` icons and the `social-*` icons."
     },
     {
      "kind": "added",
-     "text": "**Fixed:** one `media` for the module. The picture stays the same whichever row is open. Use it when one image sums up the whole section."
+     "text": "**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`."
     },
     {
-     "kind": "added",
-     "text": "**Dynamic:** give each row its own `media`. The picture changes to the open row's, fading in over the last one in 300ms (at once for people who prefer reduced motion). With every row closed, the last picture stays. A row without its own `media` shows the module's. Use it when each row has something to show: a screen, a diagram or a product view."
-    },
-    {
-     "kind": "added",
-     "text": "Use the same size and crop for every row's picture, so the frame doesn't jump, and give each image `alt` text that says what it shows."
-    },
-    {
-     "kind": "added",
-     "text": "**Tablet and mobile:** dynamic media leaves the side and moves into the open row, above its text (same width and ratio as the stacked media), so the picture stays next to the row it belongs to. Fixed media stacks as described below."
+     "kind": "changed",
+     "text": "`social-*` are the 24px social glyphs; use them through SocialButton.",
+     "was": "`social-*` are the 24px social glyphs; use them through SocialButton. `menu` is 20 × 16: `size` sets its height."
     }
    ],
-   "moreNotes": 1
+   "moreNotes": 2
   },
   {
    "type": "component",
    "action": "changed",
-   "name": "AppGrid",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 41,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "The app suite: one card per product family, each with its icon, name and an optional subtext over a blue rule, and its apps listed as links. An optional copy block (title, paragraph, text link) sits above the cards. Everything is centered, or left-aligned.",
-     "was": "The app suite: one card per product family, each with its icon and name over a blue rule and its apps listed as links. An optional centered copy block (title, paragraph, text link) sits above the cards."
-    },
-    {
-     "kind": "changed",
-     "text": "**Provide:** `groups` (`{ title, description, icon, links }`, where `description` is the card's subtext and each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `align`, `eyebrow` and `label`.",
-     "was": "**Provide:** `groups` (`{ title, icon, links }`, where each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `eyebrow` and `label`."
-    },
-    {
-     "kind": "changed",
-     "text": "**Copy:** 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow. 48px below it, the cards.",
-     "was": "**Copy:** centered, 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow, centered. 48px below it, the cards."
-    },
-    {
-     "kind": "added",
-     "text": "**Alignment:** `align=\"center\"` (default) centers the copy over the cards and each card's icon, name and subtext. `align=\"left\"` sets them all on the left: the copy lines up with the left edge of the first card, and in each card the icon sits over the name and subtext at the card's left padding. Use it where the sections around it are left-aligned. The apps and the rule are the same either way."
-    },
-    {
-     "kind": "changed",
-     "text": "**Card head:** an 80px Feature Icon over the family name in `h3` (SemiBold 24px), 16px apart.",
-     "was": "**Card head:** an 80px Feature Icon centered over the family name in `h3` (SemiBold 24px), 16px apart. Names get three lines' room, so the rules line up across the row."
-    },
-    {
-     "kind": "added",
-     "text": "**Subtext** (optional, `description` on a group): a short line under the family name, 8px below it, in IBM Plex Sans 16px, `text-secondary`, above the rule. Give every card in the module a subtext, or none."
-    }
-   ],
-   "moreNotes": 5,
-   "propsAdded": [
-    {
-     "name": "align",
-     "doc": "'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext"
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Avatar",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 11,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Provide:** `image` and `size` (`sm`, `md`, `featured` or `lg`); add `alt` with the person's name only when the avatar stands alone. Beside a written name, leave `alt` out so the name isn't read twice.",
-     "was": "**Provide:** `image` and `size` (`sm`, `md` or `lg`); add `alt` with the person's name only when the avatar stands alone. Beside a written name, leave `alt` out so the name isn't read twice."
-    },
-    {
-     "kind": "added",
-     "text": "Size: Featured, 200px · Shape: Square, `radius-md` · Use it for: Featured speakers: the photo in a featured ProfileGrid profile, and anywhere that size is needed on its own"
-    },
-    {
-     "kind": "changed",
-     "text": "Size: Large, 300px · Use it for: Profile cards (ProfileCard) and other large profiles",
-     "was": "Use it for: Featured speakers and profile cards"
-    },
-    {
-     "kind": "changed",
-     "text": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px wide in small, 24px in medium, 80px in featured and large). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.",
-     "was": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px, 24px and 80px wide). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Carousel",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 24,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. A `link` without a `title` sits at the left end of the controls row instead, opposite the progress bar and buttons (on phones, centered under the buttons). The heading also names the carousel for screen readers when there is no `label`.",
-     "was": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. The heading also names the carousel for screen readers when there is no `label`."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Form",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 6,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Variant: `full` · What it shows: Shield and centered heading, with optional subcopy centered under it; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\"",
-     "was": "What it shows: Shield and centered heading; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\""
-    },
-    {
-     "kind": "changed",
-     "text": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it.",
-     "was": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it. The subtitle is `paragraph-rg` (16px), 16px below."
-    },
-    {
-     "kind": "added",
-     "text": "**Subcopy:** `subtitle` adds a line or two under the heading in `paragraph-rg` (16px), 16px below it, in every variant; in `full` it is centered with the heading. Use it to say what people get for filling in the form; keep it under about 150 characters. Without it, the fields follow the heading directly."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "LogoCarousel",
+   "name": "Nav",
    "what": [
     "look"
    ],
-   "weight": 8
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TestimonialCard",
-   "what": [
-    "look",
-    "docs"
-   ],
    "weight": 2,
-   "notes": [
-    {
-     "kind": "added",
-     "text": "**More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it at the right of the heading, or under the cards at the left when there is no heading. The card's own link stays \"Read the Story\"."
-    }
+   "follows": [
+    "Icon"
    ]
   },
   {
-   "type": "component",
+   "type": "guide",
+   "name": "Tiers",
+   "guide": "Buttons and Links",
+   "gid": "guide-8",
+   "section": "Tiers",
    "action": "changed",
-   "name": "TestimonialCarousel",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 45,
+   "big": true,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Provide:** `items` (TestimonialCard props) and `size`; optionally a `title` and a `link`.",
-     "was": "**Provide:** `items` (TestimonialCard props) and `size`."
-    },
-    {
-     "kind": "added",
-     "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most), on the content column; the cards start 32px below. Leave it out when the quotes speak for themselves."
-    },
-    {
-     "kind": "added",
-     "text": "**More success stories:** `link` (`\"Read More Success Stories\"` or `{ label, href }`) adds a neutral TextLink with the arrow that leads to all the customer stories. Where it goes depends on the heading:"
-    },
-    {
-     "kind": "added",
-     "text": "**With a heading:** at the right of the heading, on its last line, like Carousel's View All link. On phones it wraps under the heading."
-    },
-    {
-     "kind": "added",
-     "text": "**Without a heading:** under the cards, at the left end of the controls row, opposite the progress bar and buttons. On phones it sits centered under the buttons."
-    },
-    {
-     "kind": "added",
-     "text": "One link per module; each card keeps its own \"Read the Story\" link."
-    }
-   ],
-   "moreNotes": 1,
-   "propsAdded": [
-    {
-     "name": "title",
-     "doc": "a heading above the cards (it also names the module when there is no label)"
-    },
-    {
-     "name": "titleLevel",
-     "doc": "heading level, default 2"
-    },
-    {
-     "name": "link",
-     "doc": "a \"Read More Success Stories\" text link: at the right of the heading, or without a title, under the cards at the left"
+     "text": "Picture: Three tiers: Tier 1 primary, red filled Get a Demo and Download buttons; Tier 2 secondary, red and blue outlined Learn More and Join Waitlist; Tier 3 utility, blue text links Show All and Next."
     }
    ]
+  },
+  {
+   "type": "guide",
+   "name": "Say where it goes",
+   "guide": "Buttons and Links",
+   "gid": "guide-8",
+   "section": "Say where it goes",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Do: the link is on the words Hero Group. Do not: a link on the words click here."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Outside the paragraph",
+   "guide": "Buttons and Links",
+   "gid": "guide-8",
+   "section": "Outside the paragraph",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Do: a card with a text link button at its foot. Do not: a text link button with its arrow inside a sentence."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Actions",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Actions",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: A primary button in its three colors: Qualys Red by default, Crimson on hover, Pepper when pressed. Below, a blue page link that turns Cobalt on hover, an underlined inline link and a red button text link."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Strokes",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Strokes",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Three strokes in use: Ash around a text field, Rhino on a checkbox and a radio, White as the outline of a button on blue."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Icons",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Icons",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: An icon in charcoal on a light tile, in white on a dark tile, and a blue feature icon; below, an icon container in its default, hover and pressed blues."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Gradient",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Gradient",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: A promo strip on the blue gradient, lighter blue on the left to darker on the right, with a white heading and a red button."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "CTAs",
+   "guide": "Content",
+   "gid": "guide-1",
+   "section": "CTAs",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Buttons and text links that start with a verb: Get a Demo, Get Started, Register Now, Learn More, Explore the Platform, and Download Report with a download icon. Passive labels such as More Information and Demo Request are marked wrong."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Iconography",
+   "guide": "Icons and Logos",
+   "gid": "guide-6",
+   "section": "Iconography",
+   "action": "changed",
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Type: Utility icons · What it is: The icons Flex's components are built with: arrows, chevrons, search, close, filter, menu, status and link icons · Drawn as: Line icons in the Hugeicons style, drawn for Flex: 24px grid, round caps and joins, single ink",
+     "was": "What it is: The glyphs Flex's components are built with: arrows, chevrons, search, close, filter, menu, status and link icons · Drawn as: Qualys-drawn, single ink"
+    }
+   ],
+   "minor": true
+  },
+  {
+   "type": "guide",
+   "name": "Utility icons",
+   "guide": "Icons and Logos",
+   "gid": "guide-6",
+   "section": "Utility icons",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user and mic are drawn too, ready for new components.",
+     "was": "**Utility icons** are the glyphs Flex's components are built with, drawn for Qualys and kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross and the calendar's view icons (list, month, grid)."
+    },
+    {
+     "kind": "changed",
+     "text": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. An info icon (an i in a circle) is drawn too, but components still use alert-circle for information. They always use their status color and always sit beside text that says the same thing.",
+     "was": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. They always use their status color and always sit beside text that says the same thing."
+    },
+    {
+     "kind": "changed",
+     "text": "Picture: The 30 utility icons in a grid, line icons in the Hugeicons style: download and arrows, chevrons, view icons, the status icons, and info, image, more, user and mic."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Social icons",
+   "guide": "Icons and Logos",
+   "gid": "guide-6",
+   "section": "Social icons",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Social icons** are the networks' own marks: LinkedIn, X, Facebook, Instagram, Vimeo and YouTube, plus a link icon for any other website. The network marks are single-ink glyphs, kept as supplied; the website link is a line icon like the utility icons. All are 24px in the 52px blue `SocialButton`, 16px in `text-secondary` in plain rows, and 24px in Rhino in the footer.",
+     "was": "**Social icons** are the networks' own marks: LinkedIn, X, Facebook, Instagram, Vimeo and YouTube, plus a link icon for any other website. They are single-ink glyphs, 24px in the 52px blue `SocialButton`, 16px in `text-secondary` in plain rows, and 24px in Rhino in the footer."
+    },
+    {
+     "kind": "changed",
+     "text": "Picture: The three social icon sizes: 24px in the 52px blue button, 15px in plain rows, 25px in Rhino in the footer."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Link icons",
+   "guide": "Icons and Logos",
+   "gid": "guide-6",
+   "section": "Link icons",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Three icons and their meaning: outlink on a link that leaves qualys.com, arrow-right on a link that stays, download on a download button."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Text links",
+   "guide": "States and Motion",
+   "gid": "guide-5",
+   "section": "Text links",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: A text link by default, on hover with its arrow moved 4px and a darker color, and disabled at 50% opacity."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Tabs, menus and list rows",
+   "guide": "States and Motion",
+   "gid": "guide-5",
+   "section": "Tabs, menus and list rows",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: One row in three states: default with no fill, hover with a neutral 5% Charcoal tint, and active on Misty Blue with the blue marker on its left edge."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Toasts",
+   "guide": "States and Motion",
+   "gid": "guide-5",
+   "section": "Toasts",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: How long toasts stay: success and info 5 seconds, warning 8 seconds, error until dismissed."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Carousels",
+   "guide": "States and Motion",
+   "gid": "guide-5",
+   "section": "Carousels",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: A row of cards running off the edge, a progress bar and previous and next buttons: it moves one card at a time, only when asked."
+    }
+   ]
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-alert-circle.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-alert-triangle.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-arrow-left.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-arrow-right.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-check-circle.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-check.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-chevron-down.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-chevron-left.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-chevron-right.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-chevron-up.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-cookie.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-cross.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-download.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-file.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-filter.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-image.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-info.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-menu.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-mic.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-more.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-outlink.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-party.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-plus.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-search.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-time.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-user.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-view-grid.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-view-list.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-view-month.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-x-circle.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "changed",
+   "name": "icon-url.svg",
+   "group": "Social Icons"
   },
   {
    "type": "site",
@@ -260,35 +515,12 @@
  ],
  "shots": [],
  "v": 2,
- "why": [
-  {
-   "about": "Avatar",
-   "text": "the 200px profile photo used for featured speakers wasn't one of the Avatar sizes; it now sits between medium and large."
-  },
-  {
-   "about": "AppGrid",
-   "text": "the module needs a subtext under the heading, and centered and left-aligned versions to match the sections around it."
-  },
-  {
-   "about": "AppGrid",
-   "text": "the cards need a subtext under the family name, above the divider, shown centered and left-aligned, with and without it."
-  },
-  {
-   "about": "TestimonialCarousel",
-   "text": "the module needed a place for a link to more success stories, shown with and without a heading."
-  },
-  {
-   "about": "Carousel",
-   "text": "a link without a heading had no set place; it now sits at the left of the controls, opposite the progress bar."
-  },
-  {
-   "about": "AccordionModule",
-   "text": "split media needs a dynamic version where the picture changes with the open row, beside the fixed one."
-  }
- ],
- "headline": "Updated 8 components",
+ "headline": "Updated icons and social icons · Updated Icon and Nav · Updated 5 guides",
  "highlights": [
-  "Updated components: 8, including AccordionModule, TestimonialCarousel and AppGrid"
+  "Icons: 5 added, 25 updated",
+  "Social Icons: 1 updated",
+  "Updated Icon and Nav",
+  "Updated guides: 5, including Color, States and Motion and Buttons and Links"
  ],
  "minor": false
 }

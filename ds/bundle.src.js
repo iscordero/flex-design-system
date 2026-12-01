@@ -2,7 +2,9 @@
 (function () {
   var React = window.React;
   var h = React.createElement;
-  var ICONS = __ICONS__;
+  /* The Qualys utility icons as line icons in the Hugeicons style: 24px grid, 1.5px round-capped strokes, drawn by Flex. */
+  var LINE_ICONS = __LINE_ICONS__;
+  /* The filled glyphs kept as drawn in Figma: the event types, the hub promo icons and the social logos. */
   var FIGMA_ICONS = __FIGMA_ICONS__;
   /* Hugeicons (free, stroke rounded, MIT): the Arrows, Alert, AI, Bookmarks and Add and remove sets, named in kebab case (Alert01Icon -> "hi:alert-01"). */
   var HUGEICONS = __HUGEICONS__;
@@ -72,10 +74,12 @@
       role: p.title ? 'img' : undefined, 'aria-hidden': p.title ? undefined : 'true'
     };
     var title = p.title ? h('title', null, p.title) : null;
-    /* Hugeicons: by name ("hi:arrow-right-01") from the bundled sets, or any icon from @hugeicons/core-free-icons passed as `icon`. */
-    var huge = Array.isArray(p.icon) ? p.icon : (typeof p.name === 'string' && p.name.indexOf('hi:') === 0 ? HUGEICONS.icons[p.name.slice(3)] : null);
+    /* Hugeicons: by name ("hi:arrow-right-01") from the bundled sets, or any icon from @hugeicons/core-free-icons passed as `icon`.
+       The utility line icons ("download", "cross"…) draw the same way. Every stroke icon keeps one weight per size: a preset's,
+       or for a size in px the nearest preset's (under 14px 1, under 18px 1.25, under 28px 1.5, then 2), so lines match across a page. */
+    var huge = Array.isArray(p.icon) ? p.icon : (typeof p.name === 'string' ? (p.name.indexOf('hi:') === 0 ? HUGEICONS.icons[p.name.slice(3)] : LINE_ICONS[p.name]) : null);
     if (huge) {
-      var sw = p.strokeWidth != null ? p.strokeWidth : (preset ? preset[1] : null);
+      var sw = p.strokeWidth != null ? p.strokeWidth : (preset ? preset[1] : (size < 14 ? 1 : size < 18 ? 1.25 : size < 28 ? 1.5 : 2));
       return h('svg', Object.assign({ viewBox: '0 0 24 24' }, common), title, hugeEls(huge, sw));
     }
     var f = FIGMA_ICONS[p.name];
@@ -90,11 +94,7 @@
               : h('path', { key: i, d: d, fill: 'currentColor', fillRule: 'nonzero' });
           })));
     }
-    var g = ICONS[p.name];
-    if (!g) return null;
-    return h('svg', Object.assign({ viewBox: '0 0 24 24' }, common), title,
-      h('g', { transform: g.rot ? 'rotate(' + g.rot + ' 12 12)' : undefined },
-        h('path', { d: g.d, fill: 'currentColor', fillRule: 'nonzero', transform: 'translate(' + g.tx + ' ' + g.ty + ')' })));
+    return null;
   }
   /* The bundled Hugeicons sets, for documentation: [[set name, [names]]]. */
   Icon.hugeicons = HUGEICONS.groups;
@@ -1521,7 +1521,7 @@
     }
     var mobileBar = h('div', { className: 'q-nav__mobilebar', inert: inline && mobileOpen ? '' : undefined }, logo,
       h('button', { type: 'button', className: 'q-nav__menubtn', 'aria-label': p.menuLabel || 'Menu', 'aria-haspopup': 'dialog', 'aria-expanded': mobileOpen ? 'true' : 'false', onClick: function () { setMobileOpen(true); } },
-        h(Icon, { name: 'menu', size: 16 })));
+        h(Icon, { name: 'menu', size: 'lg' })));
     var panelShown = mobileOpen || mobileClosing;
     var mobilePanel = panelShown ? h('div', { ref: panel, className: cx('q-navpanel', inline && 'q-navpanel--inline', mobileClosing ? 'is-closing' : (ms[0].moved && 'is-opening')), role: inline ? undefined : 'dialog', 'aria-modal': inline ? undefined : 'true', 'aria-label': p.menuLabel || 'Menu' },
       h('div', { className: 'q-navpanel__bar' }, logo,
