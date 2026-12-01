@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=2046 width=1440 subtitle="Block module · The app suite: a card per product family, its apps as links, under centered copy." -->
+<!-- @dsCard group="Page modules · Content sections" height=4898 width=1440 subtitle="Block module · The app suite: a card per product family, with or without a subtext, its apps as links. Centered or left-aligned." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -20,9 +20,18 @@ var G = [
   {title: 'Compliance', icon: I.compliance, links: ['Policy Audit', 'File Integrity Monitoring (FIM)']},
   {title: 'Cloud Security', icon: I.cloud, links: ['TotalCloud (CNAPP)', 'Cloud Detection and Response (CDR)', 'Kubernetes and Container Security (KCS)']}];
 var COPY = {title: 'A Powerful Suite of Apps on a Single, Unified Platform', body: 'Enterprise TruRisk Platform apps are fully integrated and natively share the data they collect, so you can articulate the financial impact of your security posture in real time.', link: {label: 'Explore the Platform', href: '#'}};
+/* Each card can carry a subtext under its name, above the blue rule. */
+var SUB = ['Discover and inventory every asset you own', 'Find, prioritize and fix vulnerabilities and misconfigurations', 'Patch and mitigate risk from one place', 'Prove compliance with audit-ready evidence', 'Secure cloud workloads, containers and Kubernetes'];
+var GS = G.map(function (g, i) { return Object.assign({description: SUB[i]}, g); });
+function grid(groups, extra) { return h(Q.AppGrid, Object.assign({groups: groups, label: 'Enterprise TruRisk Platform apps'}, COPY, extra)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
-  cap('Five product families under centered copy (hover an app)'), h('div', {className: 'ground'}, h(Q.AppGrid, Object.assign({groups: G, label: 'Enterprise TruRisk Platform apps'}, COPY))),
-  cap('Mobile'), h('div', {className: 'phones'}, h('div', {className: 'phone'}, h(Q.AppGrid, Object.assign({groups: G.slice(0, 3), label: 'Enterprise TruRisk Platform apps'}, COPY))))));
+  cap('Centered, with a subtext in each card (hover an app)'), h('div', {className: 'ground'}, grid(GS)),
+  cap('Centered, no subtext (default)'), h('div', {className: 'ground'}, grid(G)),
+  cap('Left-aligned, with a subtext in each card'), h('div', {className: 'ground'}, grid(GS, {align: 'left'})),
+  cap('Left-aligned, no subtext'), h('div', {className: 'ground'}, grid(G, {align: 'left'})),
+  cap('Mobile — centered and left-aligned, with subtext'), h('div', {className: 'phones'},
+    h('div', {className: 'phone'}, grid(GS.slice(0, 3))),
+    h('div', {className: 'phone'}, grid(GS.slice(0, 3), {align: 'left'})))));
 </script>
 </body>
 </html>

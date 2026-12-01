@@ -720,7 +720,7 @@
 
   /* Avatar — a person's photo: small and medium circles, large square. Falls back to the default silhouette. */
   function Avatar(p) {
-    var size = p.size === 'md' || p.size === 'lg' ? p.size : 'sm';
+    var size = p.size === 'md' || p.size === 'featured' || p.size === 'lg' ? p.size : 'sm';
     var st = React.useState(false), failed = st[0], setFailed = st[1];
     var show = p.image && !failed;
     return h('span', { className: cx('q-avatar', 'q-avatar--' + size, p.className), role: p.alt ? 'img' : undefined, 'aria-label': p.alt || undefined, 'aria-hidden': p.alt ? undefined : 'true' },
@@ -1782,7 +1782,7 @@
      or as a list with the open item's content beside it. layout: 'full' | 'split' | 'media-left' | 'media-right' | 'list'.
      In the list a blue Marker slides to the open row; a row's cta may be { label, href } and the module picks Button or TextLink. */
   function AccordionModule(p) {
-    var layout = p.layout || (p.media !== undefined ? 'media-right' : (p.body != null || p.actions || p.eyebrow ? 'split' : 'full'));
+    var layout = p.layout || (p.media !== undefined || (p.items || []).some(function (it) { return it && it.media != null; }) ? 'media-right' : (p.body != null || p.actions || p.eyebrow ? 'split' : 'full'));
     var list = layout === 'list', items = p.items || [];
     var level = p.titleLevel || 2;
     var hasCopy = !!(p.eyebrow || p.title || p.body != null || p.subtitle != null || p.actions);
@@ -1797,6 +1797,21 @@
       return quiet ? h(TextLink, Object.assign({ tone: 'neutral', arrow: true }, rest), label) : h(Button, Object.assign({ size: 'sm' }, rest), label);
     }
     items = items.map(function (it) { return it && it.cta != null ? Object.assign({}, it, { cta: rowCta(it.cta) }) : it; });
+    /* Media, fixed or dynamic. Fixed: one `media` for the module, which stays as rows open and close. Dynamic: rows that bring their
+       own `media` swap the picture beside the accordion as they open (a 300ms fade); with every row closed, the last one stays.
+       Under 1024px the side picture gives way to a copy inside the open row, above its text, so it stays next to what it shows. */
+    var sideMedia = layout === 'media-left' || layout === 'media-right';
+    var dynamic = sideMedia && items.some(function (it) { return it && it.media != null; });
+    function rowKey(it, i) { return it && it.id != null ? String(it.id) : String(i); }
+    function rowMedia(it) { return it && it.media != null ? it.media : p.media; }
+    var as = React.useState(function () {
+      var d = p.defaultOpen; d = Array.isArray(d) ? d[d.length - 1] : d;
+      return d == null || d === false ? null : (typeof d === 'number' ? (items[d] ? rowKey(items[d], d) : null) : String(d));
+    }), active = as[0], setActive = as[1];
+    if (dynamic) items = items.map(function (it) {
+      var m = rowMedia(it);
+      return m == null ? it : Object.assign({}, it, { content: [h('div', { key: 'm', className: 'q-accmod__media q-accmod__inline' }, mediaOf(m)), h(React.Fragment, { key: 'c' }, it.content)] });
+    });
     /* List: one Marker on the left edge that slides to the open row, like the bar under the Nav links. */
     var tone = list && p.marker !== false ? (p.marker || 'default') : null;
     var listRef = React.useRef(null);
@@ -1820,18 +1835,24 @@
       items: items, multiple: list ? false : p.multiple, collapsible: list ? false : p.collapsible,
       defaultOpen: p.defaultOpen != null ? p.defaultOpen : (list && items.length ? 0 : undefined),
       headingLevel: p.headingLevel || (p.title ? level + 1 : 3), className: 'q-accmod__accordion',
-      onChange: function (v) { setChanges(function (c) { return c + 1; }); if (p.onChange) p.onChange(v); }
+      onChange: function (v) { setChanges(function (c) { return c + 1; }); if (v && v.length) setActive(v[v.length - 1]); if (p.onChange) p.onChange(v); }
     });
     if (list) acc = h('div', { className: 'q-accmod__list', ref: listRef }, acc,
       tone && markY != null ? h(Marker, { tone: tone, className: 'q-accmod__marker', style: { transform: 'translateY(' + markY + 'px)' } }) : null);
     var inner;
     if (layout === 'split') inner = h('div', { className: 'q-accmod__row' }, copy, h('div', { className: 'q-accmod__main' }, acc));
-    else if (layout === 'media-left' || layout === 'media-right') {
-      var media = h('div', { key: 'm', className: 'q-accmod__media' }, mediaOf(p.media));
+    else if (sideMedia) {
+      var shown = active != null ? active : (items.length ? rowKey(items[0], 0) : null);
+      var media = h('div', { key: 'm', className: 'q-accmod__media' }, dynamic
+        ? h('div', { className: 'q-accmod__frames' }, items.map(function (it, i) {
+            var k = rowKey(it, i), on = k === shown;
+            return h('div', { key: k, className: cx('q-accmod__frame', on && 'is-active'), 'aria-hidden': on ? undefined : 'true' }, mediaOf(rowMedia(it)));
+          }))
+        : mediaOf(p.media));
       var main = h('div', { key: 'a', className: 'q-accmod__main' }, copy, acc);
       inner = h('div', { className: 'q-accmod__row' }, layout === 'media-left' ? [media, main] : [main, media]);
     } else inner = h('div', { className: 'q-accmod__main' }, copy, acc);
-    return h('section', { className: cx('q-section', 'q-accmod', 'q-accmod--' + layout, tone && 'has-marker', p.className), id: p.id, style: list ? { '--q-accmod-n': items.length } : undefined },
+    return h('section', { className: cx('q-section', 'q-accmod', 'q-accmod--' + layout, tone && 'has-marker', dynamic && 'q-accmod--dynamic', p.className), id: p.id, style: list ? { '--q-accmod-n': items.length } : undefined },
       h('div', { className: 'q-section__inner' }, inner));
   }
 
@@ -1880,20 +1901,24 @@
       el.scrollBy({ left: dir * (first.offsetWidth + gap), behavior: prefersStill() ? 'auto' : 'smooth' });
     }
     var w = p.slideWidth, style = w ? { '--q-slide': typeof w === 'number' ? w + 'px' : w } : undefined;
-    /* title and link: a heading row above the cards, with a "View All" text link at its right. */
+    /* title and link: a heading row above the cards, with a "View All" text link at its right.
+       A link without a title sits at the left end of the controls row instead, opposite the progress bar and buttons. */
     var headId = useId(p.id && p.id + '-title'), link = typeof p.link === 'string' ? { label: p.link } : p.link;
-    var head = p.title || link ? h('div', { className: 'q-section__inner q-carousel__head' },
-      p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null,
-      link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null) : null;
+    var linkNode = link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null;
+    var head = p.title ? h('div', { className: 'q-section__inner q-carousel__head' },
+      heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title), linkNode) : null;
+    var footLink = p.title ? null : linkNode;
     return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
       head,
       h('div', { className: 'q-carousel__viewport', ref: vp, onScroll: measure, tabIndex: 0, role: 'group', 'aria-label': p.label ? p.label + ', scrollable' : 'Scrollable' },
         h('ul', { className: 'q-carousel__track' }, slides.map(function (c, i) { return h('li', { key: i, className: 'q-carousel__slide' }, c); }))),
       slides.length > 1 ? h('div', { className: 'q-section__inner q-carousel__controls' },
+        footLink,
         h('div', { className: 'q-carousel__progress', 'aria-hidden': 'true' }, h('span', { style: { width: (s.progress * 100) + '%' } })),
         h('div', { className: 'q-carousel__nav' },
           h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.prevLabel || 'Previous', disabled: s.atStart, onClick: function () { step(-1); } }, h(Icon, { name: 'chevron-left', size: 16 })),
-          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) : null);
+          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) :
+        footLink ? h('div', { className: 'q-section__inner q-carousel__controls' }, footLink) : null);
   }
 
   /* Hanging punctuation: an opening quotation mark at the start of a quote goes in <span class="q-hang">, which sets it in the
@@ -1924,16 +1949,24 @@
       video ? h('div', { className: 'q-tcard__video' }, mediaOf(video === true ? { video: true } : video)) : null);
   }
   /* TestimonialCarousel — TestimonialCards in the Carousel, with the roomier 100px section padding. */
+  /* title and link ("More Success Stories"): with a title, the link sits at the heading's right, as in Carousel; without one,
+     it sits under the cards at the left, on the controls row. */
   function TestimonialCarousel(p) {
     var items = p.items || [], size = p.size || 'lg';
+    var label = p.label || (p.title ? undefined : 'Customer stories');
+    var headId = useId(p.id && p.id + '-title');
     /* Fewer than three quotes: no carousel (Flex rule). The cards share one row and fill the content column. */
     if (items.length < 3) {
-      return h('section', { className: cx('q-section', 'q-tcarousel', 'q-tcarousel--' + size, 'q-tcarousel--row', p.className), id: p.id, 'aria-label': p.label || 'Customer stories' },
+      var link = typeof p.link === 'string' ? { label: p.link } : p.link;
+      var linkNode = link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null;
+      return h('section', { className: cx('q-section', 'q-tcarousel', 'q-tcarousel--' + size, 'q-tcarousel--row', p.className), id: p.id, 'aria-label': label, 'aria-labelledby': label ? undefined : headId },
         h('div', { className: 'q-section__inner' },
+          p.title ? h('div', { className: 'q-carousel__head q-tcarousel__head' }, heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title), linkNode) : null,
           h('div', { className: 'q-tcarousel__row' },
-            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }))));
+            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); })),
+          !p.title && linkNode ? h('div', { className: 'q-tcarousel__foot' }, linkNode) : null));
     }
-    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: p.label || 'Customer stories', id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
+    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
       items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }));
   }
 
@@ -3083,10 +3116,12 @@
   /* AppGrid — the app suite: one card per product family (its icon and name over a blue rule), each listing its apps as links.
      An optional centered copy block (title, body, link) sits above the cards. */
   function AppGrid(p) {
+    /* align 'left' sets the copy block and each card's head (icon, name, subtext) on the left; centered by default.
+       A group's `description` is the subtext under its name, above the blue rule. */
     var groups = p.groups || p.apps || [];
     var link = typeof p.link === 'string' ? { label: p.link } : p.link;
     var hasCopy = p.title || p.body || link;
-    return h('section', { className: cx('q-section', 'q-appgrid', p.className), id: p.id, 'aria-label': hasCopy ? undefined : p.label },
+    return h('section', { className: cx('q-section', 'q-appgrid', p.align === 'left' && 'q-appgrid--left', p.className), id: p.id, 'aria-label': hasCopy ? undefined : p.label },
       h('div', { className: 'q-section__inner' },
         hasCopy ? h('div', { className: 'q-copy q-appgrid__copy' }, copyParts({ eyebrow: p.eyebrow, title: p.title, titleLevel: p.titleLevel, body: p.body,
           actions: link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick }, link.label) : null }, 2)) : null,
@@ -3094,7 +3129,9 @@
           return h('li', { key: i, className: 'q-appgrid__item' },
             h('div', { className: 'q-appgrid__head' },
               g.icon ? h('img', { className: 'q-appgrid__icon', src: g.icon, alt: '' }) : null,
-              heading(p.titleLevel ? p.titleLevel + 1 : 3, { className: 'q-appgrid__title' }, g.title)),
+              h('div', { className: 'q-appgrid__text' },
+                heading(p.titleLevel ? p.titleLevel + 1 : 3, { className: 'q-appgrid__title' }, g.title),
+                g.description ? h('p', { className: 'q-appgrid__desc' }, g.description) : null)),
             h('div', { className: 'q-appgrid__rule', 'aria-hidden': 'true' }),
             h('ul', { className: 'q-appgrid__links' }, (g.links || []).map(function (l, k) {
               var a = typeof l === 'string' ? { label: l } : l;

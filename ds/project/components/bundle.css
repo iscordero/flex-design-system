@@ -237,6 +237,8 @@
 .q-avatar__glyph { display: block; flex: none; width: 15px; height: 15px; }
 .q-avatar--md { width: 56px; height: 56px; }
 .q-avatar--md .q-avatar__glyph { width: 24px; height: 24px; }
+.q-avatar--featured { width: 200px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-md); }
+.q-avatar--featured .q-avatar__glyph { width: 80px; height: 80px; }
 .q-avatar--lg { width: 300px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-md); }
 .q-avatar--lg .q-avatar__glyph { width: 80px; height: 80px; }
 
@@ -924,6 +926,8 @@ a.q-promo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .q-form--gate .q-form__body, .q-form--minimal .q-form__body { padding-block: var(--spacing-xl); }
 .q-form__head { display: flex; flex-direction: column; gap: var(--spacing-rg); margin-bottom: var(--spacing-3xs); }
 .q-form--full .q-form__head { align-items: center; gap: var(--spacing-2xs); margin-bottom: var(--spacing-4xs); text-align: center; }
+/* Subcopy under a centered heading: 16px below it, as in the other variants (the head's gap is 10px, for the shield). */
+.q-form--full .q-form__subtitle { margin-top: calc(var(--spacing-rg) - var(--spacing-2xs)); }
 .q-form__logo { display: block; flex: none; width: auto; height: 54.5px; }
 .q-form__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; letter-spacing: -2%; text-wrap: balance; }
 .q-form__subtitle { margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; }
@@ -1311,6 +1315,13 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-accmod__media { max-width: 560px; }
 .q-accmod__media .q-media { aspect-ratio: 273 / 230; }
 .q-accmod__media .q-media--video { aspect-ratio: 16 / 9; }
+/* Dynamic media: every row's picture is stacked in one frame; the open row's fades in over the last one (300ms). */
+.q-accmod__frames { display: grid; }
+.q-accmod__frame { grid-area: 1 / 1; min-width: 0; visibility: hidden; transition: visibility 0s linear 300ms; }
+.q-accmod__frame.is-active { position: relative; z-index: 1; visibility: visible; transition: none; animation: q-accmod-in 300ms ease-in-out; }
+@keyframes q-accmod-in { from { opacity: 0; } }
+.q-accmod__inline { display: none; }
+@media (prefers-reduced-motion: reduce) { .q-accmod__frame, .q-accmod__frame.is-active { transition: none; animation: none; } }
 @container (min-width: 1024px) {
   /* List: the rows on the left, the open item's content on the right. The last grid row takes any extra height so the rows keep their size. */
   .q-accmod--list .q-accordion { display: grid; grid-template-columns: minmax(0, 558fr) minmax(0, 526fr); grid-template-rows: repeat(var(--q-accmod-n, 1), auto) 1fr; column-gap: var(--spacing-5xl); }
@@ -1343,6 +1354,9 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-accmod .q-drawer__icon img, .q-accmod .q-drawer__icon svg { width: 30px; height: 30px; }
   .q-accmod .q-drawer__body { padding: 0 0 var(--spacing-xs); }
   .q-accmod .q-drawer__cta { margin-top: var(--spacing-rg); }
+  /* Dynamic media under 1024px: the picture moves into the open row, above its text. */
+  .q-accmod--dynamic .q-accmod__row > .q-accmod__media { display: none; }
+  .q-accmod__inline { display: block; padding-bottom: var(--spacing-rg); }
 }
 @container (max-width: 767px) {
   .q-accmod__media .q-media { aspect-ratio: 67 / 50; }
@@ -2259,8 +2273,23 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-statcard--plain .q-stat__desc { margin-top: var(--spacing-xs); color: var(--text-primary); }
 
 /* ── Carousel: heading row with a "View All" link above the cards ── */
-.q-carousel__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--spacing-rg); padding-bottom: 0; }
+.q-carousel__head { display: flex; flex-wrap: wrap; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: var(--spacing-rg); padding-bottom: 0; }
 .q-carousel__title { max-width: 740px; margin: 0; }
+/* A link without a heading sits at the left end of the controls row, opposite the progress bar and buttons; on phones, under the buttons. */
+.q-carousel__controls > .q-carousel__link { margin-right: auto; }
+/* A heading in a roomy carousel (TestimonialCarousel) starts where the cards would, and the cards follow 32px below it, as in Carousel. */
+.q-carousel--roomy.q-carousel--head .q-carousel__head { padding-top: calc(var(--spacing-5xl) + var(--spacing-rg)); }
+.q-carousel--roomy.q-carousel--head .q-carousel__viewport { margin-top: var(--spacing-2xl); }
+/* TestimonialCarousel with one or two quotes (no carousel): the heading row 32px above the cards, or the link 36px under them at the left. */
+.q-tcarousel__head { margin-bottom: var(--spacing-2xl); }
+.q-tcarousel__foot { display: flex; margin-top: var(--spacing-3xl); }
+@container (max-width: 767px) {
+  .q-carousel__controls > .q-carousel__link { order: 1; margin-right: 0; }
+  .q-carousel--roomy.q-carousel--head .q-carousel__head { padding-top: var(--spacing-xl-static); }
+  .q-carousel--roomy.q-carousel--head .q-carousel__viewport { margin-top: var(--spacing-3xs); }
+  .q-tcarousel__head { margin-bottom: var(--spacing-xl-static); }
+  .q-tcarousel__foot { justify-content: center; margin-top: var(--spacing-xl-static); }
+}
 
 /* ── Form: submitted. The card keeps its banner; the inline SuccessConfirmation fills the rest on the card's own ground ── */
 .q-form__done > .q-modal--inline { width: 100%; }
@@ -2288,15 +2317,30 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-appgrid__copy { max-width: 800px; margin: 0 auto var(--spacing-4xl); text-align: center; }
 .q-appgrid__copy .q-copy__body { margin-top: var(--spacing-rg); }
 .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
+.q-appgrid--left .q-appgrid__copy { margin-inline: 0; text-align: left; }
+/* Left-aligned: the link row starts at the left too, on phones as well, and so does each card's head. */
+.q-appgrid.q-appgrid--left .q-appgrid__copy > * { justify-content: flex-start; }
+.q-appgrid--left .q-appgrid__head { align-items: flex-start; }
+.q-appgrid--left .q-appgrid__text { text-align: left; }
 .q-appgrid__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
 .q-appgrid__item { display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); }
 .q-appgrid__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-rg); }
+.q-appgrid__text { display: flex; flex-direction: column; gap: var(--spacing-3xs); min-width: 0; text-align: center; }
+.q-appgrid__desc { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-secondary); }
 .q-appgrid__icon { display: block; flex: none; width: calc(var(--spacing-2xl) + var(--spacing-4xl)); height: calc(var(--spacing-2xl) + var(--spacing-4xl)); }
-.q-appgrid__title { min-height: 3.6em; margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; letter-spacing: -2%; text-align: center; color: var(--text-primary); }
+.q-appgrid__title { min-height: 3.6em; margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; letter-spacing: -2%; color: var(--text-primary); }
 .q-appgrid__rule { height: var(--spacing-5xs); margin: var(--spacing-xl) calc(var(--spacing-xl) * -1); background: var(--qualys-blue); }
 .q-appgrid__links { display: flex; flex-direction: column; gap: var(--spacing-rg); margin: 0; padding: 0; list-style: none; }
 .q-appgrid__link { font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-primary); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .q-appgrid__link:hover, .q-appgrid__link:focus-visible { color: var(--hyperlink-default); text-decoration-line: underline; }
+/* Where the browser can, the cards in a row share their row lines (subgrid): the heads take the tallest head's height, so the
+   blue rules line up whatever the names and subtexts, with no empty lines reserved under short names. */
+@supports (grid-template-rows: subgrid) {
+  .q-appgrid__list { row-gap: 0; margin-bottom: calc(var(--gutter) * -1); }
+  .q-appgrid__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--gutter); }
+  .q-appgrid__head { justify-content: flex-start; }
+  .q-appgrid__title { min-height: 0; }
+}
 
 /* ── EventBanner: series name beside a rule, a blue Tag and the title, one Button at the right, over a light picture or video ── */
 .q-eventbanner__card { position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden; box-sizing: border-box; min-height: 230px; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); color: var(--text-primary); }
@@ -2317,9 +2361,11 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .q-featurelist--card { padding: var(--spacing-lg); }
   .q-appgrid__copy { margin-bottom: var(--spacing-xl-static); }
   .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
-  .q-appgrid__head { flex-direction: row; }
+  .q-appgrid__head, .q-appgrid--left .q-appgrid__head { flex-direction: row; align-items: center; }
+  .q-appgrid__head:has(.q-appgrid__desc) { align-items: flex-start; }
   .q-appgrid__icon { width: var(--spacing-4xl-static); height: var(--spacing-4xl-static); }
-  .q-appgrid__title { min-height: 0; text-align: left; }
+  .q-appgrid__title { min-height: 0; }
+  .q-appgrid__text { text-align: left; }
   .q-eventbanner__card { min-height: 220px; padding: var(--spacing-rg); }
   .q-eventbanner__row { flex-direction: column; align-items: flex-start; align-self: stretch; gap: var(--spacing-rg); }
   .q-eventbanner__copy { flex: none; }

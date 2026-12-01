@@ -636,8 +636,8 @@ export declare function SocialButton(props: SocialButtonProps): React.ReactEleme
 export interface AvatarProps {
   /** photo URL; the default silhouette shows without one or if it fails to load */
   image?: string;
-  /** "sm" 40px circle (default), "md" 56px circle, "lg" 300px square */
-  size?: 'sm' | 'md' | 'lg';
+  /** "sm" 40px circle (default), "md" 56px circle, "featured" 200px square (a ProfileGrid featured profile), "lg" 300px square */
+  size?: 'sm' | 'md' | 'featured' | 'lg';
   /** the person's name, when the avatar stands alone; leave out when the name is written beside it */
   alt?: string;
   className?: string;
@@ -907,17 +907,19 @@ export interface AccordionModuleCta { label: React.ReactNode; href?: string; onC
 export interface AccordionModuleItem extends Omit<AccordionItem, 'cta' | 'time' | 'speakers'> {
   /** { label, href }, or a node. A primary Button passed here is redrawn as a TextLink when the copy block already has one */
   cta?: AccordionModuleCta | React.ReactNode;
+  /** media-left and media-right only: this row's own image or video. Give rows media and the picture changes to the open row's (dynamic); a row without one shows the module's media */
+  media?: MediaProps | string | React.ReactElement;
 }
 export interface AccordionModuleProps extends ModuleCopy {
   /** 'full' = heading over a full-width accordion; 'split' = copy block beside it; 'media-left' | 'media-right' = image or video beside it;
       'list' = rows on the left with the open item's content on the right (an accordion under 1024px).
-      Default: 'media-right' with media, 'split' with an eyebrow, body or actions, otherwise 'full' */
+      Default: 'media-right' with media (on the module or its rows), 'split' with an eyebrow, body or actions, otherwise 'full' */
   layout?: 'full' | 'split' | 'media-left' | 'media-right' | 'list';
   /** 4 to 12 standard drawers: { id, title, icon, content, cta } */
   items: AccordionModuleItem[];
   /** 'list' only: tone of the Marker that slides to the open row (default 'default'); false hides it */
   marker?: 1 | 2 | 3 | 'default' | 'blue' | false;
-  /** media-left and media-right only; shown at 546 x 460 (max 560px wide) */
+  /** media-left and media-right only; shown at 546 x 460 (max 560px wide). Fixed: it stays as rows open and close. With media on the rows, it fills in for a row without its own */
   media?: MediaProps | string | React.ReactElement;
   /** item id or index to start open; 'list' opens the first */
   defaultOpen?: string | number | Array<string | number>;
@@ -1050,7 +1052,7 @@ export interface CarouselProps {
   title?: React.ReactNode;
   /** heading level, default 2 */
   titleLevel?: number;
-  /** a "View All" text link at the right of the heading: a label, or { label, href, onClick } */
+  /** a "View All" text link at the right of the heading (without a title, at the left of the controls): a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   prevLabel?: string;
   nextLabel?: string;
@@ -1085,6 +1087,12 @@ export interface TestimonialCarouselProps {
   items: TestimonialCardProps[];
   /** card width and quote size: 'lg' 939px, 'sm' 500px, 'video' 836px */
   size?: 'lg' | 'sm' | 'video';
+  /** a heading above the cards (it also names the module when there is no label) */
+  title?: React.ReactNode;
+  /** heading level, default 2 */
+  titleLevel?: number;
+  /** a "Read More Success Stories" text link: at the right of the heading, or without a title, under the cards at the left */
+  link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   label?: string;
   prevLabel?: string;
   nextLabel?: string;
@@ -1417,6 +1425,8 @@ export declare function FeatureList(props: FeatureListProps): React.ReactElement
 
 export interface AppGroup {
   title: React.ReactNode;
+  /** the subtext under the family name, above the blue rule (optional, one short line) */
+  description?: React.ReactNode;
   /** a Feature Icon's address */
   icon?: string;
   links: Array<string | { label: React.ReactNode; href?: string }>;
@@ -1430,6 +1440,8 @@ export interface AppGridProps {
   body?: React.ReactNode;
   /** a text link under the copy: a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
+  /** 'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext */
+  align?: 'center' | 'left';
   /** names the list of apps, default "Apps" */
   label?: string;
   id?: string;
