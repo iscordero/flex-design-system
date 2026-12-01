@@ -3116,7 +3116,8 @@
   /* AppGrid — the app suite: one card per product family (its icon and name over a blue rule), each listing its apps as links.
      An optional centered copy block (title, body, link) sits above the cards. */
   function AppGrid(p) {
-    /* The copy block (title, subtext in body, link) is centered, or left-aligned with align 'left'. */
+    /* align 'left' sets the copy block and each card's head (icon, name, subtext) on the left; centered by default.
+       A group's `description` is the subtext under its name, above the blue rule. */
     var groups = p.groups || p.apps || [];
     var link = typeof p.link === 'string' ? { label: p.link } : p.link;
     var hasCopy = p.title || p.body || link;
@@ -3128,7 +3129,9 @@
           return h('li', { key: i, className: 'q-appgrid__item' },
             h('div', { className: 'q-appgrid__head' },
               g.icon ? h('img', { className: 'q-appgrid__icon', src: g.icon, alt: '' }) : null,
-              heading(p.titleLevel ? p.titleLevel + 1 : 3, { className: 'q-appgrid__title' }, g.title)),
+              h('div', { className: 'q-appgrid__text' },
+                heading(p.titleLevel ? p.titleLevel + 1 : 3, { className: 'q-appgrid__title' }, g.title),
+                g.description ? h('p', { className: 'q-appgrid__desc' }, g.description) : null)),
             h('div', { className: 'q-appgrid__rule', 'aria-hidden': 'true' }),
             h('ul', { className: 'q-appgrid__links' }, (g.links || []).map(function (l, k) {
               var a = typeof l === 'string' ? { label: l } : l;

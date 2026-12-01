@@ -2316,17 +2316,29 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-appgrid__copy .q-copy__body { margin-top: var(--spacing-rg); }
 .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
 .q-appgrid--left .q-appgrid__copy { margin-inline: 0; text-align: left; }
-/* Left-aligned copy: the link row starts at the left too, on phones as well. */
+/* Left-aligned: the link row starts at the left too, on phones as well, and so does each card's head. */
 .q-appgrid.q-appgrid--left .q-appgrid__copy > * { justify-content: flex-start; }
+.q-appgrid--left .q-appgrid__head { align-items: flex-start; }
+.q-appgrid--left .q-appgrid__text { text-align: left; }
 .q-appgrid__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
 .q-appgrid__item { display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); }
 .q-appgrid__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-rg); }
+.q-appgrid__text { display: flex; flex-direction: column; gap: var(--spacing-3xs); min-width: 0; text-align: center; }
+.q-appgrid__desc { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-secondary); }
 .q-appgrid__icon { display: block; flex: none; width: calc(var(--spacing-2xl) + var(--spacing-4xl)); height: calc(var(--spacing-2xl) + var(--spacing-4xl)); }
-.q-appgrid__title { min-height: 3.6em; margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; letter-spacing: -2%; text-align: center; color: var(--text-primary); }
+.q-appgrid__title { min-height: 3.6em; margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; letter-spacing: -2%; color: var(--text-primary); }
 .q-appgrid__rule { height: var(--spacing-5xs); margin: var(--spacing-xl) calc(var(--spacing-xl) * -1); background: var(--qualys-blue); }
 .q-appgrid__links { display: flex; flex-direction: column; gap: var(--spacing-rg); margin: 0; padding: 0; list-style: none; }
 .q-appgrid__link { font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-primary); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .q-appgrid__link:hover, .q-appgrid__link:focus-visible { color: var(--hyperlink-default); text-decoration-line: underline; }
+/* Where the browser can, the cards in a row share their row lines (subgrid): the heads take the tallest head's height, so the
+   blue rules line up whatever the names and subtexts, with no empty lines reserved under short names. */
+@supports (grid-template-rows: subgrid) {
+  .q-appgrid__list { row-gap: 0; margin-bottom: calc(var(--gutter) * -1); }
+  .q-appgrid__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--gutter); }
+  .q-appgrid__head { justify-content: flex-start; }
+  .q-appgrid__title { min-height: 0; }
+}
 
 /* ── EventBanner: series name beside a rule, a blue Tag and the title, one Button at the right, over a light picture or video ── */
 .q-eventbanner__card { position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden; box-sizing: border-box; min-height: 230px; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); color: var(--text-primary); }
@@ -2347,9 +2359,11 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .q-featurelist--card { padding: var(--spacing-lg); }
   .q-appgrid__copy { margin-bottom: var(--spacing-xl-static); }
   .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
-  .q-appgrid__head { flex-direction: row; }
+  .q-appgrid__head, .q-appgrid--left .q-appgrid__head { flex-direction: row; align-items: center; }
+  .q-appgrid__head:has(.q-appgrid__desc) { align-items: flex-start; }
   .q-appgrid__icon { width: var(--spacing-4xl-static); height: var(--spacing-4xl-static); }
-  .q-appgrid__title { min-height: 0; text-align: left; }
+  .q-appgrid__title { min-height: 0; }
+  .q-appgrid__text { text-align: left; }
   .q-eventbanner__card { min-height: 220px; padding: var(--spacing-rg); }
   .q-eventbanner__row { flex-direction: column; align-items: flex-start; align-self: stretch; gap: var(--spacing-rg); }
   .q-eventbanner__copy { flex: none; }

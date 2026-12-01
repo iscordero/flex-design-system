@@ -1425,6 +1425,8 @@ export declare function FeatureList(props: FeatureListProps): React.ReactElement
 
 export interface AppGroup {
   title: React.ReactNode;
+  /** the subtext under the family name, above the blue rule (optional, one short line) */
+  description?: React.ReactNode;
   /** a Feature Icon's address */
   icon?: string;
   links: Array<string | { label: React.ReactNode; href?: string }>;
@@ -1435,11 +1437,10 @@ export interface AppGridProps {
   title?: React.ReactNode;
   /** heading level of the title, default 2; card titles are one level below */
   titleLevel?: number;
-  /** the subtext under the heading (optional) */
   body?: React.ReactNode;
   /** a text link under the copy: a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
-  /** 'center' (default) or 'left': where the copy block sits above the cards */
+  /** 'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext */
   align?: 'center' | 'left';
   /** names the list of apps, default "Apps" */
   label?: string;
