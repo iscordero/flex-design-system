@@ -1782,7 +1782,7 @@
      or as a list with the open item's content beside it. layout: 'full' | 'split' | 'media-left' | 'media-right' | 'list'.
      In the list a blue Marker slides to the open row; a row's cta may be { label, href } and the module picks Button or TextLink. */
   function AccordionModule(p) {
-    var layout = p.layout || (p.media !== undefined ? 'media-right' : (p.body != null || p.actions || p.eyebrow ? 'split' : 'full'));
+    var layout = p.layout || (p.media !== undefined || (p.items || []).some(function (it) { return it && it.media != null; }) ? 'media-right' : (p.body != null || p.actions || p.eyebrow ? 'split' : 'full'));
     var list = layout === 'list', items = p.items || [];
     var level = p.titleLevel || 2;
     var hasCopy = !!(p.eyebrow || p.title || p.body != null || p.subtitle != null || p.actions);
@@ -1797,6 +1797,21 @@
       return quiet ? h(TextLink, Object.assign({ tone: 'neutral', arrow: true }, rest), label) : h(Button, Object.assign({ size: 'sm' }, rest), label);
     }
     items = items.map(function (it) { return it && it.cta != null ? Object.assign({}, it, { cta: rowCta(it.cta) }) : it; });
+    /* Media, fixed or dynamic. Fixed: one `media` for the module, which stays as rows open and close. Dynamic: rows that bring their
+       own `media` swap the picture beside the accordion as they open (a 300ms fade); with every row closed, the last one stays.
+       Under 1024px the side picture gives way to a copy inside the open row, above its text, so it stays next to what it shows. */
+    var sideMedia = layout === 'media-left' || layout === 'media-right';
+    var dynamic = sideMedia && items.some(function (it) { return it && it.media != null; });
+    function rowKey(it, i) { return it && it.id != null ? String(it.id) : String(i); }
+    function rowMedia(it) { return it && it.media != null ? it.media : p.media; }
+    var as = React.useState(function () {
+      var d = p.defaultOpen; d = Array.isArray(d) ? d[d.length - 1] : d;
+      return d == null || d === false ? null : (typeof d === 'number' ? (items[d] ? rowKey(items[d], d) : null) : String(d));
+    }), active = as[0], setActive = as[1];
+    if (dynamic) items = items.map(function (it) {
+      var m = rowMedia(it);
+      return m == null ? it : Object.assign({}, it, { content: [h('div', { key: 'm', className: 'q-accmod__inline' }, mediaOf(m)), h(React.Fragment, { key: 'c' }, it.content)] });
+    });
     /* List: one Marker on the left edge that slides to the open row, like the bar under the Nav links. */
     var tone = list && p.marker !== false ? (p.marker || 'default') : null;
     var listRef = React.useRef(null);
@@ -1820,18 +1835,24 @@
       items: items, multiple: list ? false : p.multiple, collapsible: list ? false : p.collapsible,
       defaultOpen: p.defaultOpen != null ? p.defaultOpen : (list && items.length ? 0 : undefined),
       headingLevel: p.headingLevel || (p.title ? level + 1 : 3), className: 'q-accmod__accordion',
-      onChange: function (v) { setChanges(function (c) { return c + 1; }); if (p.onChange) p.onChange(v); }
+      onChange: function (v) { setChanges(function (c) { return c + 1; }); if (v && v.length) setActive(v[v.length - 1]); if (p.onChange) p.onChange(v); }
     });
     if (list) acc = h('div', { className: 'q-accmod__list', ref: listRef }, acc,
       tone && markY != null ? h(Marker, { tone: tone, className: 'q-accmod__marker', style: { transform: 'translateY(' + markY + 'px)' } }) : null);
     var inner;
     if (layout === 'split') inner = h('div', { className: 'q-accmod__row' }, copy, h('div', { className: 'q-accmod__main' }, acc));
-    else if (layout === 'media-left' || layout === 'media-right') {
-      var media = h('div', { key: 'm', className: 'q-accmod__media' }, mediaOf(p.media));
+    else if (sideMedia) {
+      var shown = active != null ? active : (items.length ? rowKey(items[0], 0) : null);
+      var media = h('div', { key: 'm', className: 'q-accmod__media' }, dynamic
+        ? h('div', { className: 'q-accmod__frames' }, items.map(function (it, i) {
+            var k = rowKey(it, i), on = k === shown;
+            return h('div', { key: k, className: cx('q-accmod__frame', on && 'is-active'), 'aria-hidden': on ? undefined : 'true' }, mediaOf(rowMedia(it)));
+          }))
+        : mediaOf(p.media));
       var main = h('div', { key: 'a', className: 'q-accmod__main' }, copy, acc);
       inner = h('div', { className: 'q-accmod__row' }, layout === 'media-left' ? [media, main] : [main, media]);
     } else inner = h('div', { className: 'q-accmod__main' }, copy, acc);
-    return h('section', { className: cx('q-section', 'q-accmod', 'q-accmod--' + layout, tone && 'has-marker', p.className), id: p.id, style: list ? { '--q-accmod-n': items.length } : undefined },
+    return h('section', { className: cx('q-section', 'q-accmod', 'q-accmod--' + layout, tone && 'has-marker', dynamic && 'q-accmod--dynamic', p.className), id: p.id, style: list ? { '--q-accmod-n': items.length } : undefined },
       h('div', { className: 'q-section__inner' }, inner));
   }
 

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=4600 width=1440 subtitle="Block module · An Accordion as a page section: full width, beside copy or media, or as a list. Click a row." -->
+<!-- @dsCard group="Page modules · Content sections" height=5981 width=1440 subtitle="Block module · An Accordion as a page section: full width, beside copy or media (fixed, or dynamic: it changes with the open row), or as a list. Click a row." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,6 +22,9 @@ var TITLES = ['Cloud Security', 'Threat Detection', 'Risk Measurement', 'Priorit
 var MORE = {label: 'Learn More', href: '#'};
 /* Six rows that share the cloud icon, as the Figma frames draw them. */
 function rows() { return TITLES.map(function (t, i) { return {id: 'r' + i, title: t, icon: ICON.cloud, content: COPY, cta: MORE}; }); }
+/* Dynamic media: each row brings its own picture (placeholder photos here), and the frame shows the open row's. */
+var PHOTO = [['/_blob/0d022f9bddd95029144a197b97432323', 'A presenter and audience in a bright office'], ['/_blob/030f664385156a91a5802ce5e6424bd4', 'A glass tower against a blue sky'], ['/_blob/e4dd55799ef75137d2cf0fa4e5287f9d', 'A handshake across a meeting table'], ['/_blob/34746d9de197742e629cf55fcd5ebc07', 'The United States Capitol from below']];
+function dynRows() { return rows().map(function (r, i) { var ph = PHOTO[i % PHOTO.length]; return Object.assign(r, {media: {src: ph[0], alt: ph[1]}}); }); }
 /* The list rows each have their own Feature Icon; the content is two paragraphs and a text link. */
 var LIST = [['AI Security', ICON.ai], ['Cloud Security', ICON.cloud], ['Web Application Scanning', ICON.web], ['Application Security', ICON.app], ['Threat Detection', ICON.threat], ['Compliance', ICON.compliance]].map(function (r, i) {
   return {id: 'l' + i, title: r[0], icon: r[1], content: [h('p', {key: 1}, COPY), h('p', {key: 2}, COPY)], cta: MORE};
@@ -37,14 +40,17 @@ function split(actions) { return h(Q.AccordionModule, Object.assign({layout: 'sp
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Full width'), h(Q.AccordionModule, {title: 'One Platform for Every Attack Surface', items: rows(), defaultOpen: 0}),
   cap('Split content — the copy block has the primary Button, so rows end in a TextLink'), split(two()),
-  cap('Split media, left — no heading: the media and the rows carry the section'), h(Q.AccordionModule, {layout: 'media-left', media: {}, items: rows(), defaultOpen: 0}),
-  cap('Split media, right'), h(Q.AccordionModule, {layout: 'media-right', media: {}, items: rows(), defaultOpen: 0}),
+  cap('Split media, left, fixed — one picture for every row; no heading: the media and the rows carry the section'), h(Q.AccordionModule, {layout: 'media-left', media: {}, items: rows(), defaultOpen: 0}),
+  cap('Split media, left, dynamic — each row has its own picture, which changes as you open a row (click a row)'), h(Q.AccordionModule, {layout: 'media-left', items: dynRows(), defaultOpen: 0}),
+  cap('Split media, right, fixed'), h(Q.AccordionModule, {layout: 'media-right', media: {}, items: rows(), defaultOpen: 0}),
+  cap('Split media, right, dynamic'), h(Q.AccordionModule, {layout: 'media-right', items: dynRows(), defaultOpen: 1}),
   cap('List — a blue Marker slides to the open row, which also keeps the arrow; hover tints a row'), h(Q.AccordionModule, {layout: 'list', items: LIST}),
-  cap('Mobile — split content, media left, media right, list'), h('div', {className: 'phones'},
+  cap('Mobile — split content, media left (fixed), media right (fixed), list, and dynamic media, which moves into the open row above its text'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, split(withLink())),
     h('div', {className: 'phone'}, h(Q.AccordionModule, {layout: 'media-left', media: {}, items: rows(), defaultOpen: 0})),
     h('div', {className: 'phone'}, h(Q.AccordionModule, {layout: 'media-right', media: {}, items: rows(), defaultOpen: 0})),
-    h('div', {className: 'phone'}, h(Q.AccordionModule, {layout: 'list', items: LIST})))));
+    h('div', {className: 'phone'}, h(Q.AccordionModule, {layout: 'list', items: LIST})),
+    h('div', {className: 'phone'}, h(Q.AccordionModule, {layout: 'media-left', items: dynRows(), defaultOpen: 0})))));
 </script>
 </body>
 </html>

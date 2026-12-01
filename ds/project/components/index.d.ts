@@ -907,17 +907,19 @@ export interface AccordionModuleCta { label: React.ReactNode; href?: string; onC
 export interface AccordionModuleItem extends Omit<AccordionItem, 'cta' | 'time' | 'speakers'> {
   /** { label, href }, or a node. A primary Button passed here is redrawn as a TextLink when the copy block already has one */
   cta?: AccordionModuleCta | React.ReactNode;
+  /** media-left and media-right only: this row's own image or video. Give rows media and the picture changes to the open row's (dynamic); a row without one shows the module's media */
+  media?: MediaProps | string | React.ReactElement;
 }
 export interface AccordionModuleProps extends ModuleCopy {
   /** 'full' = heading over a full-width accordion; 'split' = copy block beside it; 'media-left' | 'media-right' = image or video beside it;
       'list' = rows on the left with the open item's content on the right (an accordion under 1024px).
-      Default: 'media-right' with media, 'split' with an eyebrow, body or actions, otherwise 'full' */
+      Default: 'media-right' with media (on the module or its rows), 'split' with an eyebrow, body or actions, otherwise 'full' */
   layout?: 'full' | 'split' | 'media-left' | 'media-right' | 'list';
   /** 4 to 12 standard drawers: { id, title, icon, content, cta } */
   items: AccordionModuleItem[];
   /** 'list' only: tone of the Marker that slides to the open row (default 'default'); false hides it */
   marker?: 1 | 2 | 3 | 'default' | 'blue' | false;
-  /** media-left and media-right only; shown at 546 x 460 (max 560px wide) */
+  /** media-left and media-right only; shown at 546 x 460 (max 560px wide). Fixed: it stays as rows open and close. With media on the rows, it fills in for a row without its own */
   media?: MediaProps | string | React.ReactElement;
   /** item id or index to start open; 'list' opens the first */
   defaultOpen?: string | number | Array<string | number>;
