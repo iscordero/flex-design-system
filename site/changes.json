@@ -8479,6 +8479,398 @@
    ],
    "minor": false,
    "order": 179607312000
+  },
+  {
+   "id": "ab24a0d",
+   "sha": "ab24a0da3f7103334e14ebd28f73da7a1cec0086",
+   "date": "2026-12-01",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 4,
+    "url": "https://github.com/iscordero/flex-design-system/pull/4"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "AccordionModule",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 56,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Provide:** `items` (the same rows as Accordion: `{ id, title, icon, content, cta }`) and a `layout`. Add `title` for the heading; `eyebrow`, `body` and `actions` for the copy block; `media` for the image or video, or a `media` on each row for dynamic media. `defaultOpen` names the row that starts open. Give a row's `cta` as `{ label, href }` and the module draws the right control (see Row CTA).",
+       "was": "**Provide:** `items` (the same rows as Accordion: `{ id, title, icon, content, cta }`) and a `layout`. Add `title` for the heading; `eyebrow`, `body` and `actions` for the copy block; `media` for the image or video. `defaultOpen` names the row that starts open. Give a row's `cta` as `{ label, href }` and the module draws the right control (see Row CTA)."
+      },
+      {
+       "kind": "added",
+       "text": "**Fixed or dynamic media** (`media-left` and `media-right`):"
+      },
+      {
+       "kind": "added",
+       "text": "**Fixed:** one `media` for the module. The picture stays the same whichever row is open. Use it when one image sums up the whole section."
+      },
+      {
+       "kind": "added",
+       "text": "**Dynamic:** give each row its own `media`. The picture changes to the open row's, fading in over the last one in 300ms (at once for people who prefer reduced motion). With every row closed, the last picture stays. A row without its own `media` shows the module's. Use it when each row has something to show: a screen, a diagram or a product view."
+      },
+      {
+       "kind": "added",
+       "text": "Use the same size and crop for every row's picture, so the frame doesn't jump, and give each image `alt` text that says what it shows."
+      },
+      {
+       "kind": "added",
+       "text": "**Tablet and mobile:** dynamic media leaves the side and moves into the open row, above its text (same width and ratio as the stacked media), so the picture stays next to the row it belongs to. Fixed media stacks as described below."
+      }
+     ],
+     "moreNotes": 1
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "AppGrid",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 41,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "The app suite: one card per product family, each with its icon, name and an optional subtext over a blue rule, and its apps listed as links. An optional copy block (title, paragraph, text link) sits above the cards. Everything is centered, or left-aligned.",
+       "was": "The app suite: one card per product family, each with its icon and name over a blue rule and its apps listed as links. An optional centered copy block (title, paragraph, text link) sits above the cards."
+      },
+      {
+       "kind": "changed",
+       "text": "**Provide:** `groups` (`{ title, description, icon, links }`, where `description` is the card's subtext and each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `align`, `eyebrow` and `label`.",
+       "was": "**Provide:** `groups` (`{ title, icon, links }`, where each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `eyebrow` and `label`."
+      },
+      {
+       "kind": "changed",
+       "text": "**Copy:** 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow. 48px below it, the cards.",
+       "was": "**Copy:** centered, 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow, centered. 48px below it, the cards."
+      },
+      {
+       "kind": "added",
+       "text": "**Alignment:** `align=\"center\"` (default) centers the copy over the cards and each card's icon, name and subtext. `align=\"left\"` sets them all on the left: the copy lines up with the left edge of the first card, and in each card the icon sits over the name and subtext at the card's left padding. Use it where the sections around it are left-aligned. The apps and the rule are the same either way."
+      },
+      {
+       "kind": "changed",
+       "text": "**Card head:** an 80px Feature Icon over the family name in `h3` (SemiBold 24px), 16px apart.",
+       "was": "**Card head:** an 80px Feature Icon centered over the family name in `h3` (SemiBold 24px), 16px apart. Names get three lines' room, so the rules line up across the row."
+      },
+      {
+       "kind": "added",
+       "text": "**Subtext** (optional, `description` on a group): a short line under the family name, 8px below it, in IBM Plex Sans 16px, `text-secondary`, above the rule. Give every card in the module a subtext, or none."
+      }
+     ],
+     "moreNotes": 5,
+     "propsAdded": [
+      {
+       "name": "align",
+       "doc": "'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext"
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Avatar",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 11,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Provide:** `image` and `size` (`sm`, `md`, `featured` or `lg`); add `alt` with the person's name only when the avatar stands alone. Beside a written name, leave `alt` out so the name isn't read twice.",
+       "was": "**Provide:** `image` and `size` (`sm`, `md` or `lg`); add `alt` with the person's name only when the avatar stands alone. Beside a written name, leave `alt` out so the name isn't read twice."
+      },
+      {
+       "kind": "added",
+       "text": "Size: Featured, 200px · Shape: Square, `radius-md` · Use it for: Featured speakers: the photo in a featured ProfileGrid profile, and anywhere that size is needed on its own"
+      },
+      {
+       "kind": "changed",
+       "text": "Size: Large, 300px · Use it for: Profile cards (ProfileCard) and other large profiles",
+       "was": "Use it for: Featured speakers and profile cards"
+      },
+      {
+       "kind": "changed",
+       "text": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px wide in small, 24px in medium, 80px in featured and large). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.",
+       "was": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px, 24px and 80px wide). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Carousel",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 24,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. A `link` without a `title` sits at the left end of the controls row instead, opposite the progress bar and buttons (on phones, centered under the buttons). The heading also names the carousel for screen readers when there is no `label`.",
+       "was": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. The heading also names the carousel for screen readers when there is no `label`."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Form",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 6,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Variant: `full` · What it shows: Shield and centered heading, with optional subcopy centered under it; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\"",
+       "was": "What it shows: Shield and centered heading; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\""
+      },
+      {
+       "kind": "changed",
+       "text": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it.",
+       "was": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it. The subtitle is `paragraph-rg` (16px), 16px below."
+      },
+      {
+       "kind": "added",
+       "text": "**Subcopy:** `subtitle` adds a line or two under the heading in `paragraph-rg` (16px), 16px below it, in every variant; in `full` it is centered with the heading. Use it to say what people get for filling in the form; keep it under about 150 characters. Without it, the fields follow the heading directly."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "TestimonialCard",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 2,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it at the right of the heading, or under the cards at the left when there is no heading. The card's own link stays \"Read the Story\"."
+      }
+     ]
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "TestimonialCarousel",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 45,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Provide:** `items` (TestimonialCard props) and `size`; optionally a `title` and a `link`.",
+       "was": "**Provide:** `items` (TestimonialCard props) and `size`."
+      },
+      {
+       "kind": "added",
+       "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most), on the content column; the cards start 32px below. Leave it out when the quotes speak for themselves."
+      },
+      {
+       "kind": "added",
+       "text": "**More success stories:** `link` (`\"Read More Success Stories\"` or `{ label, href }`) adds a neutral TextLink with the arrow that leads to all the customer stories. Where it goes depends on the heading:"
+      },
+      {
+       "kind": "added",
+       "text": "**With a heading:** at the right of the heading, on its last line, like Carousel's View All link. On phones it wraps under the heading."
+      },
+      {
+       "kind": "added",
+       "text": "**Without a heading:** under the cards, at the left end of the controls row, opposite the progress bar and buttons. On phones it sits centered under the buttons."
+      },
+      {
+       "kind": "added",
+       "text": "One link per module; each card keeps its own \"Read the Story\" link."
+      }
+     ],
+     "moreNotes": 1,
+     "propsAdded": [
+      {
+       "name": "title",
+       "doc": "a heading above the cards (it also names the module when there is no label)"
+      },
+      {
+       "name": "titleLevel",
+       "doc": "heading level, default 2"
+      },
+      {
+       "name": "link",
+       "doc": "a \"Read More Success Stories\" text link: at the right of the heading, or without a title, under the cards at the left"
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "name": "AccordionModule",
+     "label": "Split media, left, fixed — one picture for every row; no heading: the media and the rows c",
+     "before": "changes/ab24a0d/AccordionModule-0-before.webp",
+     "after": "changes/ab24a0d/AccordionModule-0-after.webp"
+    },
+    {
+     "name": "AccordionModule",
+     "label": "Split media, left, dynamic — each row has its own picture, which changes as you open a row",
+     "new": true,
+     "after": "changes/ab24a0d/AccordionModule-1-after.webp"
+    },
+    {
+     "name": "AccordionModule",
+     "label": "Split media, right, fixed",
+     "before": "changes/ab24a0d/AccordionModule-2-before.webp",
+     "after": "changes/ab24a0d/AccordionModule-2-after.webp",
+     "moreParts": 2
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "More success stories, with a heading: the link sits at the right of the heading",
+     "new": true,
+     "after": "changes/ab24a0d/TestimonialCarousel-0-after.webp"
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "More success stories, no heading: the link sits under the cards, at the left of the contro",
+     "new": true,
+     "after": "changes/ab24a0d/TestimonialCarousel-1-after.webp"
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "Two quotes: no carousel, the cards fill the row; without a heading, the link sits under th",
+     "before": "changes/ab24a0d/TestimonialCarousel-2-before.webp",
+     "after": "changes/ab24a0d/TestimonialCarousel-2-after.webp",
+     "moreParts": 1
+    },
+    {
+     "name": "TestimonialCarousel",
+     "label": "Mobile",
+     "before": "changes/ab24a0d/TestimonialCarousel-90-before.webp",
+     "removed": true
+    },
+    {
+     "name": "AppGrid",
+     "label": "Centered, with a subtext in each card (hover an app)",
+     "new": true,
+     "after": "changes/ab24a0d/AppGrid-0-after.webp"
+    },
+    {
+     "name": "AppGrid",
+     "label": "Centered, no subtext (default)",
+     "new": true,
+     "after": "changes/ab24a0d/AppGrid-1-after.webp"
+    },
+    {
+     "name": "AppGrid",
+     "label": "Left-aligned, with a subtext in each card",
+     "new": true,
+     "after": "changes/ab24a0d/AppGrid-2-after.webp",
+     "moreParts": 2
+    },
+    {
+     "name": "AppGrid",
+     "label": "Five product families under centered copy (hover an app)",
+     "before": "changes/ab24a0d/AppGrid-90-before.webp",
+     "removed": true
+    },
+    {
+     "name": "Carousel",
+     "label": "With a heading and a View All link",
+     "before": "changes/ab24a0d/Carousel-0-before.webp",
+     "after": "changes/ab24a0d/Carousel-0-after.webp"
+    },
+    {
+     "name": "Avatar",
+     "label": "Small · 40px / Medium · 56px / Featured · 200px / Large · 300px / In use",
+     "before": "changes/ab24a0d/Avatar-0-before.webp",
+     "after": "changes/ab24a0d/Avatar-0-after.webp"
+    },
+    {
+     "name": "Form",
+     "label": "Lead capture · full / Lead capture · full, with subcopy under the heading",
+     "new": true,
+     "after": "changes/ab24a0d/Form-0-after.webp"
+    },
+    {
+     "name": "Form",
+     "label": "Lead capture · extended (with subcopy) / Lead capture · extended, no subcopy",
+     "new": true,
+     "after": "changes/ab24a0d/Form-1-after.webp"
+    },
+    {
+     "name": "Form",
+     "label": "Mobile · full, with subcopy / Mobile · content gate / Mobile · minimal",
+     "before": "changes/ab24a0d/Form-2-before.webp",
+     "after": "changes/ab24a0d/Form-2-after.webp"
+    },
+    {
+     "name": "Form",
+     "label": "Lead capture · full / Lead capture · extended",
+     "before": "changes/ab24a0d/Form-90-before.webp",
+     "removed": true
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Avatar",
+     "text": "the 200px profile photo used for featured speakers wasn't one of the Avatar sizes; it now sits between medium and large."
+    },
+    {
+     "about": "AppGrid",
+     "text": "the module needs a subtext under the heading, and centered and left-aligned versions to match the sections around it."
+    },
+    {
+     "about": "AppGrid",
+     "text": "the cards need a subtext under the family name, above the divider, shown centered and left-aligned, with and without it."
+    },
+    {
+     "about": "TestimonialCarousel",
+     "text": "the module needed a place for a link to more success stories, shown with and without a heading."
+    },
+    {
+     "about": "Carousel",
+     "text": "a link without a heading had no set place; it now sits at the left of the controls, opposite the progress bar."
+    },
+    {
+     "about": "AccordionModule",
+     "text": "split media needs a dynamic version where the picture changes with the open row, beside the fixed one."
+    },
+    {
+     "about": "Form",
+     "text": "the forms need a version with subcopy below the heading."
+    }
+   ],
+   "headline": "Updated 7 components",
+   "highlights": [
+    "Updated components: 7, including AccordionModule, TestimonialCarousel and AppGrid"
+   ],
+   "minor": false,
+   "order": 179615897400
   }
  ]
 }
