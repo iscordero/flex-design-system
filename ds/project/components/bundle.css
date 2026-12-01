@@ -926,6 +926,8 @@ a.q-promo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .q-form--gate .q-form__body, .q-form--minimal .q-form__body { padding-block: var(--spacing-xl); }
 .q-form__head { display: flex; flex-direction: column; gap: var(--spacing-rg); margin-bottom: var(--spacing-3xs); }
 .q-form--full .q-form__head { align-items: center; gap: var(--spacing-2xs); margin-bottom: var(--spacing-4xs); text-align: center; }
+/* Subcopy under a centered heading: 16px below it, as in the other variants (the head's gap is 10px, for the shield). */
+.q-form--full .q-form__subtitle { margin-top: calc(var(--spacing-rg) - var(--spacing-2xs)); }
 .q-form__logo { display: block; flex: none; width: auto; height: 54.5px; }
 .q-form__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; letter-spacing: -2%; text-wrap: balance; }
 .q-form__subtitle { margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; }

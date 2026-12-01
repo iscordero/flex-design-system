@@ -7,7 +7,7 @@ The lead-capture card from the Figma Forms page (Ready for Dev): a heading, a sh
 
 | Variant | Figma name | Use it for | What it shows |
 |---|---|---|---|
-| `full` | Lead Capture – Full | Free-trial and demo sign-up | Shield and centered heading; Work Email, First Name, Last Name, Company Name; opt-in; "Sign Up" |
+| `full` | Lead Capture – Full | Free-trial and demo sign-up | Shield and centered heading, with optional subcopy centered under it; Work Email, First Name, Last Name, Company Name; opt-in; "Sign Up" |
 | `extended` | Lead Capture – Extended | Offers that need qualifying | Left heading and subtitle; adds Phone Number and dropdowns such as Company Size; the "Have an account?" link sits under the button |
 | `gate` | Content Gate – Basic | Gated reports and webinars | Left heading and subtitle; Work Email, First and Last Name, Company Name; the link sits beside the button |
 | `minimal` | Email Capture – Minimal | One-field asks | Left heading and subtitle; one field and the opt-in; the link sits beside the button |
@@ -15,7 +15,8 @@ The lead-capture card from the Figma Forms page (Ready for Dev): a heading, a sh
 **Card**
 
 - 600px at most, `surface-neutral-200`, `radius-lg`, `shadow-card`. Padding is 36px top and bottom and 24px at the sides (`full`, `extended`), or 24px all round (`gate`, `minimal`).
-- **Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it. The subtitle is `paragraph-rg` (16px), 16px below.
+- **Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it.
+- **Subcopy:** `subtitle` adds a line or two under the heading in `paragraph-rg` (16px), 16px below it, in every variant; in `full` it is centered with the heading. Use it to say what people get for filling in the form; keep it under about 150 characters. Without it, the fields follow the heading directly.
 - **Fields:** TextField and Select, 56px tall, 16px apart, starting 24px under the heading (22px in `full`). Mark two neighboring fields `half: true` to put them on one row, 16px apart — First Name and Last Name. A field with `options` is a Select.
 - **Opt-in:** a small Checkbox (16px) with its label in IBM Plex Sans Medium 16px, 10px apart.
 - **Button:** one primary Button, as wide as its label. Figma labels: "Sign Up", "See the Offer", "Check it Out", "Submit".

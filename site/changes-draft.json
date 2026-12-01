@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 4,
+ "commits": 6,
  "base": "1ff562eadcee1969981a07a545865f7f7917fa7d",
  "pr": null,
  "items": [
@@ -58,42 +58,42 @@
     "props",
     "docs"
    ],
-   "weight": 20,
+   "weight": 41,
    "notes": [
     {
      "kind": "changed",
-     "text": "The app suite: one card per product family, each with its icon and name over a blue rule and its apps listed as links. An optional copy block (heading, subtext, text link) sits above the cards, centered or left-aligned.",
+     "text": "The app suite: one card per product family, each with its icon, name and an optional subtext over a blue rule, and its apps listed as links. An optional copy block (title, paragraph, text link) sits above the cards. Everything is centered, or left-aligned.",
      "was": "The app suite: one card per product family, each with its icon and name over a blue rule and its apps listed as links. An optional centered copy block (title, paragraph, text link) sits above the cards."
     },
     {
      "kind": "changed",
-     "text": "**Provide:** `groups` (`{ title, icon, links }`, where each link is text or `{ label, href }`), and optionally `title`, `body` (the subtext), `link`, `align`, `eyebrow` and `label`.",
+     "text": "**Provide:** `groups` (`{ title, description, icon, links }`, where `description` is the card's subtext and each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `align`, `eyebrow` and `label`.",
      "was": "**Provide:** `groups` (`{ title, icon, links }`, where each link is text or `{ label, href }`), and optionally `title`, `body`, `link`, `eyebrow` and `label`."
     },
     {
      "kind": "changed",
-     "text": "**Copy:** 800px wide at most: the heading in `h2`; 16px below it, the subtext (`body`) in `paragraph-rg`; 32px below that, a neutral TextLink with an arrow. 48px below the copy, the cards. The subtext is optional: without it, the link sits 32px under the heading.",
+     "text": "**Copy:** 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow. 48px below it, the cards.",
      "was": "**Copy:** centered, 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a neutral TextLink with an arrow, centered. 48px below it, the cards."
     },
     {
      "kind": "added",
-     "text": "**Alignment:** `align=\"center\"` (default) centers the heading, subtext and link over the cards. `align=\"left\"` lines them up with the left edge of the first card, for pages where the sections around it are left-aligned. The cards look the same either way."
+     "text": "**Alignment:** `align=\"center\"` (default) centers the copy over the cards and each card's icon, name and subtext. `align=\"left\"` sets them all on the left: the copy lines up with the left edge of the first card, and in each card the icon sits over the name and subtext at the card's left padding. Use it where the sections around it are left-aligned. The apps and the rule are the same either way."
     },
     {
      "kind": "changed",
-     "text": "**Mobile:** one card per row. The icon (48px) sits left of the family name, which is left-aligned. The copy keeps its alignment: centered copy stays centered, left-aligned copy stays left, link included.",
-     "was": "**Mobile:** one card per row. The icon (48px) sits left of the family name, which is left-aligned; the copy's link stays centered."
+     "text": "**Card head:** an 80px Feature Icon over the family name in `h3` (SemiBold 24px), 16px apart.",
+     "was": "**Card head:** an 80px Feature Icon centered over the family name in `h3` (SemiBold 24px), 16px apart. Names get three lines' room, so the rules line up across the row."
     },
     {
      "kind": "added",
-     "text": "Do keep the subtext to one or two sentences; leave it out when the heading says enough."
+     "text": "**Subtext** (optional, `description` on a group): a short line under the family name, 8px below it, in IBM Plex Sans 16px, `text-secondary`, above the rule. Give every card in the module a subtext, or none."
     }
    ],
-   "moreNotes": 1,
+   "moreNotes": 5,
    "propsAdded": [
     {
      "name": "align",
-     "doc": "'center' (default) or 'left': where the copy block sits above the cards"
+     "doc": "'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext"
     }
    ]
   },
@@ -144,6 +144,32 @@
      "kind": "changed",
      "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. A `link` without a `title` sits at the left end of the controls row instead, opposite the progress bar and buttons (on phones, centered under the buttons). The heading also names the carousel for screen readers when there is no `label`.",
      "was": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. The heading also names the carousel for screen readers when there is no `label`."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Form",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 6,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Variant: `full` · What it shows: Shield and centered heading, with optional subcopy centered under it; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\"",
+     "was": "What it shows: Shield and centered heading; Work Email, First Name, Last Name, Company Name; opt-in; \"Sign Up\""
+    },
+    {
+     "kind": "changed",
+     "text": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it.",
+     "was": "**Heading:** `h2` (Wix Madefor Text SemiBold 38px, line height 1.1). In `full` it is centered, with the shield (54px tall) 10px above it. The subtitle is `paragraph-rg` (16px), 16px below."
+    },
+    {
+     "kind": "added",
+     "text": "**Subcopy:** `subtitle` adds a line or two under the heading in `paragraph-rg` (16px), 16px below it, in every variant; in `full` it is centered with the heading. Use it to say what people get for filling in the form; keep it under about 150 characters. Without it, the fields follow the heading directly."
     }
    ]
   },
@@ -244,6 +270,10 @@
    "text": "the module needs a subtext under the heading, and centered and left-aligned versions to match the sections around it."
   },
   {
+   "about": "AppGrid",
+   "text": "the cards need a subtext under the family name, above the divider, shown centered and left-aligned, with and without it."
+  },
+  {
    "about": "TestimonialCarousel",
    "text": "the module needed a place for a link to more success stories, shown with and without a heading."
   },
@@ -256,9 +286,9 @@
    "text": "split media needs a dynamic version where the picture changes with the open row, beside the fixed one."
   }
  ],
- "headline": "Updated 7 components",
+ "headline": "Updated 8 components",
  "highlights": [
-  "Updated components: 7, including AccordionModule, TestimonialCarousel and Carousel"
+  "Updated components: 8, including AccordionModule, TestimonialCarousel and AppGrid"
  ],
  "minor": false
 }
