@@ -1810,7 +1810,7 @@
     }), active = as[0], setActive = as[1];
     if (dynamic) items = items.map(function (it) {
       var m = rowMedia(it);
-      return m == null ? it : Object.assign({}, it, { content: [h('div', { key: 'm', className: 'q-accmod__inline' }, mediaOf(m)), h(React.Fragment, { key: 'c' }, it.content)] });
+      return m == null ? it : Object.assign({}, it, { content: [h('div', { key: 'm', className: 'q-accmod__media q-accmod__inline' }, mediaOf(m)), h(React.Fragment, { key: 'c' }, it.content)] });
     });
     /* List: one Marker on the left edge that slides to the open row, like the bar under the Nav links. */
     var tone = list && p.marker !== false ? (p.marker || 'default') : null;
@@ -3114,8 +3114,9 @@
   }
 
   /* AppGrid — the app suite: one card per product family (its icon and name over a blue rule), each listing its apps as links.
-     An optional copy block (title, subtext, link) sits above the cards: centered, or left-aligned with align 'left'. */
+     An optional centered copy block (title, body, link) sits above the cards. */
   function AppGrid(p) {
+    /* The copy block (title, subtext in body, link) is centered, or left-aligned with align 'left'. */
     var groups = p.groups || p.apps || [];
     var link = typeof p.link === 'string' ? { label: p.link } : p.link;
     var hasCopy = p.title || p.body || link;

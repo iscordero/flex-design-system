@@ -1353,13 +1353,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-accmod .q-drawer__body { padding: 0 0 var(--spacing-xs); }
   .q-accmod .q-drawer__cta { margin-top: var(--spacing-rg); }
   /* Dynamic media under 1024px: the picture moves into the open row, above its text. */
-  .q-accmod--dynamic .q-accmod__media { display: none; }
-  .q-accmod__inline { display: block; max-width: 560px; margin-bottom: var(--spacing-rg); }
-  .q-accmod__inline .q-media { aspect-ratio: 273 / 230; }
-  .q-accmod__inline .q-media--video { aspect-ratio: 16 / 9; }
+  .q-accmod--dynamic .q-accmod__row > .q-accmod__media { display: none; }
+  .q-accmod__inline { display: block; padding-bottom: var(--spacing-rg); }
 }
 @container (max-width: 767px) {
-  .q-accmod__media .q-media, .q-accmod__inline .q-media { aspect-ratio: 67 / 50; }
+  .q-accmod__media .q-media { aspect-ratio: 67 / 50; }
 }
 
 /* ── CTA module (Figma: CTAs) ── */
@@ -2318,7 +2316,8 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-appgrid__copy .q-copy__body { margin-top: var(--spacing-rg); }
 .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
 .q-appgrid--left .q-appgrid__copy { margin-inline: 0; text-align: left; }
-.q-appgrid--left .q-appgrid__copy .q-copy__actions { justify-content: flex-start; }
+/* Left-aligned copy: the link row starts at the left too, on phones as well. */
+.q-appgrid.q-appgrid--left .q-appgrid__copy > * { justify-content: flex-start; }
 .q-appgrid__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
 .q-appgrid__item { display: flex; flex-direction: column; box-sizing: border-box; padding: var(--spacing-xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); }
 .q-appgrid__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-rg); }
