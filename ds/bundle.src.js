@@ -3081,12 +3081,12 @@
   }
 
   /* AppGrid — the app suite: one card per product family (its icon and name over a blue rule), each listing its apps as links.
-     An optional centered copy block (title, body, link) sits above the cards. */
+     An optional copy block (title, subtext, link) sits above the cards: centered, or left-aligned with align 'left'. */
   function AppGrid(p) {
     var groups = p.groups || p.apps || [];
     var link = typeof p.link === 'string' ? { label: p.link } : p.link;
     var hasCopy = p.title || p.body || link;
-    return h('section', { className: cx('q-section', 'q-appgrid', p.className), id: p.id, 'aria-label': hasCopy ? undefined : p.label },
+    return h('section', { className: cx('q-section', 'q-appgrid', p.align === 'left' && 'q-appgrid--left', p.className), id: p.id, 'aria-label': hasCopy ? undefined : p.label },
       h('div', { className: 'q-section__inner' },
         hasCopy ? h('div', { className: 'q-copy q-appgrid__copy' }, copyParts({ eyebrow: p.eyebrow, title: p.title, titleLevel: p.titleLevel, body: p.body,
           actions: link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick }, link.label) : null }, 2)) : null,

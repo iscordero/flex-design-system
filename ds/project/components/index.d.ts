@@ -1427,9 +1427,12 @@ export interface AppGridProps {
   title?: React.ReactNode;
   /** heading level of the title, default 2; card titles are one level below */
   titleLevel?: number;
+  /** the subtext under the heading (optional) */
   body?: React.ReactNode;
   /** a text link under the copy: a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
+  /** 'center' (default) or 'left': where the copy block sits above the cards */
+  align?: 'center' | 'left';
   /** names the list of apps, default "Apps" */
   label?: string;
   id?: string;
