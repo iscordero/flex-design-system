@@ -1050,7 +1050,7 @@ export interface CarouselProps {
   title?: React.ReactNode;
   /** heading level, default 2 */
   titleLevel?: number;
-  /** a "View All" text link at the right of the heading: a label, or { label, href, onClick } */
+  /** a "View All" text link at the right of the heading (without a title, at the left of the controls): a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   prevLabel?: string;
   nextLabel?: string;
@@ -1085,6 +1085,12 @@ export interface TestimonialCarouselProps {
   items: TestimonialCardProps[];
   /** card width and quote size: 'lg' 939px, 'sm' 500px, 'video' 836px */
   size?: 'lg' | 'sm' | 'video';
+  /** a heading above the cards (it also names the module when there is no label) */
+  title?: React.ReactNode;
+  /** heading level, default 2 */
+  titleLevel?: number;
+  /** a "Read More Success Stories" text link: at the right of the heading, or without a title, under the cards at the left */
+  link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   label?: string;
   prevLabel?: string;
   nextLabel?: string;

@@ -1880,20 +1880,24 @@
       el.scrollBy({ left: dir * (first.offsetWidth + gap), behavior: prefersStill() ? 'auto' : 'smooth' });
     }
     var w = p.slideWidth, style = w ? { '--q-slide': typeof w === 'number' ? w + 'px' : w } : undefined;
-    /* title and link: a heading row above the cards, with a "View All" text link at its right. */
+    /* title and link: a heading row above the cards, with a "View All" text link at its right.
+       A link without a title sits at the left end of the controls row instead, opposite the progress bar and buttons. */
     var headId = useId(p.id && p.id + '-title'), link = typeof p.link === 'string' ? { label: p.link } : p.link;
-    var head = p.title || link ? h('div', { className: 'q-section__inner q-carousel__head' },
-      p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null,
-      link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null) : null;
+    var linkNode = link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null;
+    var head = p.title ? h('div', { className: 'q-section__inner q-carousel__head' },
+      heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title), linkNode) : null;
+    var footLink = p.title ? null : linkNode;
     return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
       head,
       h('div', { className: 'q-carousel__viewport', ref: vp, onScroll: measure, tabIndex: 0, role: 'group', 'aria-label': p.label ? p.label + ', scrollable' : 'Scrollable' },
         h('ul', { className: 'q-carousel__track' }, slides.map(function (c, i) { return h('li', { key: i, className: 'q-carousel__slide' }, c); }))),
       slides.length > 1 ? h('div', { className: 'q-section__inner q-carousel__controls' },
+        footLink,
         h('div', { className: 'q-carousel__progress', 'aria-hidden': 'true' }, h('span', { style: { width: (s.progress * 100) + '%' } })),
         h('div', { className: 'q-carousel__nav' },
           h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.prevLabel || 'Previous', disabled: s.atStart, onClick: function () { step(-1); } }, h(Icon, { name: 'chevron-left', size: 16 })),
-          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) : null);
+          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) :
+        footLink ? h('div', { className: 'q-section__inner q-carousel__controls' }, footLink) : null);
   }
 
   /* Hanging punctuation: an opening quotation mark at the start of a quote goes in <span class="q-hang">, which sets it in the
@@ -1924,16 +1928,24 @@
       video ? h('div', { className: 'q-tcard__video' }, mediaOf(video === true ? { video: true } : video)) : null);
   }
   /* TestimonialCarousel — TestimonialCards in the Carousel, with the roomier 100px section padding. */
+  /* title and link ("More Success Stories"): with a title, the link sits at the heading's right, as in Carousel; without one,
+     it sits under the cards at the left, on the controls row. */
   function TestimonialCarousel(p) {
     var items = p.items || [], size = p.size || 'lg';
+    var label = p.label || (p.title ? undefined : 'Customer stories');
+    var headId = useId(p.id && p.id + '-title');
     /* Fewer than three quotes: no carousel (Flex rule). The cards share one row and fill the content column. */
     if (items.length < 3) {
-      return h('section', { className: cx('q-section', 'q-tcarousel', 'q-tcarousel--' + size, 'q-tcarousel--row', p.className), id: p.id, 'aria-label': p.label || 'Customer stories' },
+      var link = typeof p.link === 'string' ? { label: p.link } : p.link;
+      var linkNode = link ? h(TextLink, { tone: 'neutral', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null;
+      return h('section', { className: cx('q-section', 'q-tcarousel', 'q-tcarousel--' + size, 'q-tcarousel--row', p.className), id: p.id, 'aria-label': label, 'aria-labelledby': label ? undefined : headId },
         h('div', { className: 'q-section__inner' },
+          p.title ? h('div', { className: 'q-carousel__head q-tcarousel__head' }, heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title), linkNode) : null,
           h('div', { className: 'q-tcarousel__row' },
-            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }))));
+            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); })),
+          !p.title && linkNode ? h('div', { className: 'q-tcarousel__foot' }, linkNode) : null));
     }
-    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: p.label || 'Customer stories', id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
+    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
       items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }));
   }
 

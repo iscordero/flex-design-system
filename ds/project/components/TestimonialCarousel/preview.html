@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Carousels and logos" height=4302 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video. Placeholders." -->
+<!-- @dsCard group="Page modules · Carousels and logos" height=5804 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video, with or without a heading and a More Success Stories link. Placeholders." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,16 +22,21 @@ function logo(n) {
 var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323';
 var QUOTE = '\u201cLorem ipsum dolor sit adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut et enim ad minim veniam, quis nostrud exercitation ullamco lorem.”';
 function item(n, extra) { return Object.assign({logo: logo(n), logoAlt: 'Customer ' + (n + 1), quote: QUOTE, name: 'Jonathan Doe', company: 'Qualys', link: {label: 'Read the Story', href: '#'}}, extra); }
-function tc(size, extra) { return h(Q.TestimonialCarousel, {size: size, items: [0, 1, 2, 3].map(function (n) { return item(n, extra); })}); }
+function tc(size, extra, mod) { return h(Q.TestimonialCarousel, Object.assign({size: size, items: [0, 1, 2, 3].map(function (n) { return item(n, extra); })}, mod)); }
+/* The module's link to all the customer stories: at the right of the heading, or without a heading, at the left of the controls. */
+var MORE = {label: 'Read More Success Stories', href: '#'};
+var HEAD = {title: 'Trusted by Security Teams Worldwide', link: MORE};
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Large'), tc('lg'),
   cap('Large, on a photo'), tc('lg', {image: OFFICE}),
   cap('Small'), tc('sm'),
   cap('Video'), tc('video', {video: true}),
-  cap('Two quotes: no carousel, the cards fill the row'), h(Q.TestimonialCarousel, {size: 'sm', items: [0, 1].map(function (n) { return item(n); })}),
-  cap('Mobile'), h('div', {className: 'phones'},
-    h('div', {className: 'phone'}, tc('sm')),
-    h('div', {className: 'phone'}, tc('lg', {image: OFFICE})),
+  cap('More success stories, with a heading: the link sits at the right of the heading'), tc('sm', null, HEAD),
+  cap('More success stories, no heading: the link sits under the cards, at the left of the controls'), tc('sm', null, {link: MORE}),
+  cap('Two quotes: no carousel, the cards fill the row; without a heading, the link sits under the cards'), h(Q.TestimonialCarousel, {size: 'sm', link: MORE, items: [0, 1].map(function (n) { return item(n); })}),
+  cap('Mobile — with a heading, without a heading, video'), h('div', {className: 'phones'},
+    h('div', {className: 'phone'}, tc('sm', null, HEAD)),
+    h('div', {className: 'phone'}, tc('lg', {image: OFFICE}, {link: MORE})),
     h('div', {className: 'phone'}, tc('video', {video: true})))));
 </script>
 </body>
