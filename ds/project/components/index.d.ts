@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
 /** Names in the Qualys utility icon set. download and the arrows come from the Figma Buttons sheet; chevrons, check and search from the Inputs sheet; event-* from the Tagging System (24px, colored by EventType); time and general-* from the Cards page (general-* are 56 x 43: size sets the height). */
-export type IconName = 'download' | 'arrow-right' | 'arrow-left' | 'outlink' | 'search' | 'check' | 'filter' | 'menu' | 'time' | 'general-events' | 'general-webinar' | 'general-resource' | 'social-linkedin' | 'social-x' | 'social-facebook' | 'social-instagram' | 'social-vimeo' | 'social-youtube' | 'social-url' | 'event-qualys' | 'event-webinar' | 'event-industry' | 'event-speaking' | 'event-training' | 'chevron-right' | 'chevron-left' | 'chevron-up' | 'chevron-down' | 'plus' | 'cross' | 'view-list' | 'view-month' | 'view-grid' | 'alert-triangle' | 'alert-circle' | 'check-circle' | 'x-circle' | 'file' | 'party' | 'cookie';
+export type IconName = 'download' | 'arrow-right' | 'arrow-left' | 'outlink' | 'search' | 'check' | 'filter' | 'menu' | 'time' | 'general-events' | 'general-webinar' | 'general-resource' | 'social-linkedin' | 'social-x' | 'social-facebook' | 'social-instagram' | 'social-vimeo' | 'social-youtube' | 'social-url' | 'event-qualys' | 'event-webinar' | 'event-industry' | 'event-speaking' | 'event-training' | 'chevron-right' | 'chevron-left' | 'chevron-up' | 'chevron-down' | 'plus' | 'cross' | 'view-list' | 'view-month' | 'view-grid' | 'alert-triangle' | 'alert-circle' | 'check-circle' | 'x-circle' | 'file' | 'party' | 'cookie' | 'info' | 'image' | 'user' | 'mic' | 'more' | 'browser' | 'link-square';
 
 /** A Hugeicons drawing as exported by @hugeicons/core-free-icons, e.g. `import { Alert01Icon } from '@hugeicons/core-free-icons'`. */
 export type HugeiconData = ReadonlyArray<readonly [string, Record<string, string | number>]>;
@@ -12,7 +12,7 @@ export interface IconProps {
   name?: IconName | `hi:${string}`;
   /** any Hugeicons free icon, passed as its data (instead of `name`) */
   icon?: HugeiconData;
-  /** a preset (xs–xl, recommended: sets the stroke weight too) or px; default 16 */
+  /** a preset (xs–xl, recommended: sets the stroke weight too) or px; default 16. In px, line icons take the nearest preset's stroke */
   size?: IconSize | number;
   /** approved colors: black (icon-default), blue (icon-feature), white (icon-inverted); default: the surrounding text color */
   tone?: 'black' | 'blue' | 'white';
