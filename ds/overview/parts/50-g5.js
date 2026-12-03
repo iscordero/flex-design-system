@@ -41,7 +41,7 @@ viz('g5-overlays', null, h('div', {className: 'tl', style: {gridTemplateColumns:
 function life(name, w, end, open) { return [h('span', {key: name, className: 'row', style: {gap: 6}}, name[1], sp('s', name[0], {color: 'var(--text-primary)'})), h('div', {className: 'trk', key: name[0] + 't'}, h('i', {style: {left: 0, width: w, background: name[2], borderRadius: open ? '6px 0 0 6px' : 6}}), open ? h('i', {style: {left: w, width: 40, background: 'linear-gradient(90deg,' + name[2] + ', transparent)', borderRadius: 0}}) : null, h('b', {style: {left: w + (open ? 48 : 8)}}, end))]; }
 viz('g5-toasts', null, h('div', {className: 'tl', style: {gridTemplateColumns: '92px 1fr'}},
   life(['Success', ic('check-circle', 14, 'var(--utility-success-default)'), 'var(--utility-success-default)'], 110, '5 seconds'),
-  life(['Info', ic('alert-circle', 14, 'var(--qualys-blue)'), 'var(--qualys-blue)'], 110, '5 seconds'),
+  life(['Info', ic('info', 14, 'var(--qualys-blue)'), 'var(--qualys-blue)'], 110, '5 seconds'),
   life(['Warning', ic('alert-circle', 14, 'var(--utility-warning-default)'), 'var(--utility-warning-default)'], 176, '8 seconds'),
   life(['Error', ic('x-circle', 14, 'var(--qualys-red)'), 'var(--qualys-red)'], 176, 'Until dismissed', true)));
 

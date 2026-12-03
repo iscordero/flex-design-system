@@ -4,7 +4,7 @@ A short message that appears over the page without taking focus. Use ToastStack 
 
 **Provide:** `status` and the `message`. `onClose` adds the dismiss button.
 
-- **Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, the default).
+- **Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, an i in a circle, the default).
 - 400px wide and at least 80px tall, white, `radius-rg`, `shadow-modal`, with a 4px stripe in the status color down the left edge.
 - **Icon:** a 30px rounded tile on a 10% tint of the status color.
 - **Message:** IBM Plex Sans Regular 14px, `text-secondary`. One or two lines; it wraps and the toast grows.

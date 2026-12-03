@@ -7,55 +7,174 @@
  "with": [],
  "approvedBy": [],
  "commits": 1,
- "base": "fa3806eebc280ff4c4ddd881976c5ec5f993ef57",
+ "base": "413dec559b2d9175c4e85271fc10343bb50afad9",
  "pr": null,
  "items": [
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "AlertDialog",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 0,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Tones:** `destructive` (red bar, warning triangle), `warning` (amber bar, ! in a circle), `info` (blue bar, an i in a circle). The icon sits in a 50px disc on a 10% tint of the same color.",
+     "was": "**Tones:** `destructive` (red bar, warning triangle), `warning` (amber bar), `info` (blue bar). The icon sits in a 50px disc on a 10% tint of the same color."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Avatar",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 12,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Default avatar:** an `avatar-bg` ground with the `user` line icon in `avatar-icon`, drawn to scale (stroke included): 24px in small, 32px in medium, 96px in featured and large (96px in profile cards, 108px in the profile modal). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.",
+     "was": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px wide in small, 24px in medium, 80px in featured and large). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Breadcrumbs",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 2,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Deep trails:** with more than four levels the middle ones fold behind a three-dot button (the `more` icon, 16px), leaving the root and the last two: Home › ⋯ › Category › Current. Pressing the dots opens the full trail. `maxItems` changes the limit; `0` never folds.",
+     "was": "**Deep trails:** with more than four levels the middle ones fold behind \"…\", leaving the root and the last two: Home › … › Category › Current. Pressing the dots opens the full trail. `maxItems` changes the limit; `0` never folds."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Carousel",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 4,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 20px chevron each (the `md` size, 1.5px stroke). The one that can't go further fades to 40%.",
+     "was": "**Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 16px chevron each. The one that can't go further fades to 40%."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "EventCalendar",
+   "what": [
+    "look"
+   ],
+   "weight": 0,
+   "follows": [
+    "EventType",
+    "Icon"
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "EventType",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 0,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "type: `speaking` · Icon color: `event-speaking` (#6C49D1), the `mic` line icon",
+     "was": "Icon color: `event-speaking` (#6C49D1)"
+    },
+    {
+     "kind": "added",
+     "text": "Notes:"
+    },
+    {
+     "kind": "added",
+     "text": "Speaking Engagement uses the `mic` line icon (Hugeicons style); the other four types still use their filled marks, until those are redrawn the same way."
+    }
+   ]
+  },
   {
    "type": "component",
    "action": "changed",
    "name": "Icon",
    "what": [
     "look",
-    "props",
     "docs"
    ],
-   "weight": 20,
+   "weight": 2,
    "notes": [
     {
      "kind": "changed",
-     "text": "Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons** the components are built with: line icons in the same Hugeicons style, plus the filled event, promo and social glyphs.",
-     "was": "Inline SVG icons in five preset sizes and three approved colors. Two sources: **Hugeicons** (free, stroke rounded, MIT), the general stroke icon library, and the **Qualys utility icons**, the filled glyphs drawn for specific components."
-    },
-    {
-     "kind": "changed",
-     "text": "`name=\"download\"` (no prefix) draws a Qualys utility icon (listed below). The line ones draw exactly like a Hugeicon, at the same stroke weights.",
-     "was": "`name=\"download\"` (no prefix) draws a Qualys utility icon (listed below)."
+     "text": "Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon. The empty avatar and media placeholders are the exception (see below).",
+     "was": "Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon."
     },
     {
      "kind": "added",
-     "text": "A number still works as `size` (px). Line icons (utility and Hugeicons) then take the stroke of the nearest preset: under 14px 1px, under 18px 1.25px, under 28px 1.5px, larger 2px. So every line icon on a page has one of the five weights; prefer the presets anyway."
-    },
-    {
-     "kind": "changed",
-     "text": "**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user`, `mic` and `browser`, `link-square` (a link out of a square), and `social-url`.",
-     "was": "`download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `filter`, `menu`, `time`, `chevron-right|left|up|down`, `plus`, `cross`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the five `event-*` icons, the three `general-*` icons and the `social-*` icons."
+     "text": "Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events; `user` and `image` draw the empty avatar and the empty media placeholder. `browser` and `link-square` are ready for new components."
     },
     {
      "kind": "added",
-     "text": "**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`."
+     "text": "**Placeholders:** the empty avatar and empty media draw `user` and `image` enlarged as a whole, stroke included, so they keep their proportions in any size of frame (at 24 and 32px that is the lg and xl stroke). This is the one place a stroke icon goes above 32px."
     },
     {
-     "kind": "changed",
-     "text": "`social-*` are the 24px social glyphs; use them through SocialButton.",
-     "was": "`social-*` are the 24px social glyphs; use them through SocialButton. `menu` is 20 × 16: `size` sets its height."
+     "kind": "removed",
+     "text": "`info`, `image`, `user`, `mic`, `more`, `browser` and `link-square` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, collapsed breadcrumbs show a typed \"…\", and links that leave the site use `outlink`."
     }
-   ],
-   "moreNotes": 2
+   ]
   },
   {
    "type": "component",
    "action": "changed",
-   "name": "Nav",
+   "name": "NotificationBar",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 0,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Types:** `info` (blue, an i in a circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link).",
+     "was": "**Types:** `info` (blue circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link)."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "ProfileCard",
+   "what": [
+    "look"
+   ],
+   "weight": 2
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "ProfileModal",
    "what": [
     "look"
    ],
@@ -65,140 +184,51 @@
    ]
   },
   {
-   "type": "guide",
-   "name": "Tiers",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Tiers",
+   "type": "component",
    "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Three tiers: Tier 1 primary, red filled Get a Demo and Download buttons; Tier 2 secondary, red and blue outlined Learn More and Join Waitlist; Tier 3 utility, blue text links Show All and Next."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Say where it goes",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Say where it goes",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Do: the link is on the words Hero Group. Do not: a link on the words click here."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Outside the paragraph",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Outside the paragraph",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Do: a card with a text link button at its foot. Do not: a text link button with its arrow inside a sentence."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Actions",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Actions",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: A primary button in its three colors: Qualys Red by default, Crimson on hover, Pepper when pressed. Below, a blue page link that turns Cobalt on hover, an underlined inline link and a red button text link."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Strokes",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Strokes",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Three strokes in use: Ash around a text field, Rhino on a checkbox and a radio, White as the outline of a button on blue."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Icons",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Icons",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: An icon in charcoal on a light tile, in white on a dark tile, and a blue feature icon; below, an icon container in its default, hover and pressed blues."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Gradient",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Gradient",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: A promo strip on the blue gradient, lighter blue on the left to darker on the right, with a white heading and a red button."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "CTAs",
-   "guide": "Content",
-   "gid": "guide-1",
-   "section": "CTAs",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Buttons and text links that start with a verb: Get a Demo, Get Started, Register Now, Learn More, Explore the Platform, and Download Report with a download icon. Passive labels such as More Information and Demo Request are marked wrong."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Iconography",
-   "guide": "Icons and Logos",
-   "gid": "guide-6",
-   "section": "Iconography",
-   "action": "changed",
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Type: Utility icons · What it is: The icons Flex's components are built with: arrows, chevrons, search, close, filter, menu, status and link icons · Drawn as: Line icons in the Hugeicons style, drawn for Flex: 24px grid, round caps and joins, single ink",
-     "was": "What it is: The glyphs Flex's components are built with: arrows, chevrons, search, close, filter, menu, status and link icons · Drawn as: Qualys-drawn, single ink"
-    }
+   "name": "Toast",
+   "what": [
+    "look",
+    "docs"
    ],
-   "minor": true
+   "weight": 0,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, an i in a circle, the default).",
+     "was": "**Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, the default)."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Utility",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Utility",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Four status discs, each an icon on a 10% tint: green success, amber warning, red error, blue info."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Tags",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Tags",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Picture: Badges in their eight status tones, from Critical to Accepted Risk, and the blue New badge; the three flag tiers; the markers in the flag colors plus a blue one; the five event types; and a default and a selected filter chip."
+    }
+   ]
   },
   {
    "type": "guide",
@@ -207,86 +237,53 @@
    "gid": "guide-6",
    "section": "Utility icons",
    "action": "changed",
-   "big": true,
+   "wording": true,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user, mic, browser and link-square are drawn too, ready for new components.",
-     "was": "**Utility icons** are the glyphs Flex's components are built with, drawn for Qualys and kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross and the calendar's view icons (list, month, grid)."
+     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. User and image draw the empty avatar and media placeholders, mic marks Speaking Engagement, and more is the collapsed breadcrumbs button; browser and link-square are ready for new components.",
+     "was": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user, mic, browser and link-square are drawn too, ready for new components."
     },
     {
      "kind": "changed",
-     "text": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. An info icon (an i in a circle) is drawn too, but components still use alert-circle for information. They always use their status color and always sit beside text that says the same thing.",
-     "was": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. They always use their status color and always sit beside text that says the same thing."
-    },
-    {
-     "kind": "changed",
-     "text": "Picture: The 32 utility icons in a grid, line icons in the Hugeicons style: download and arrows, chevrons, view icons, the status icons, and info, image, more, user, mic, browser and link-square."
+     "text": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning and destructive), alert-circle (warning), info (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. They always use their status color and always sit beside text that says the same thing.",
+     "was": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. An info icon (an i in a circle) is drawn too, but components still use alert-circle for information. They always use their status color and always sit beside text that says the same thing."
     }
-   ]
+   ],
+   "minor": true
   },
   {
    "type": "guide",
-   "name": "Social icons",
+   "name": "Event icons",
    "guide": "Icons and Logos",
    "gid": "guide-6",
-   "section": "Social icons",
+   "section": "Event icons",
    "action": "changed",
    "big": true,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Social icons** are the networks' own marks: LinkedIn, X, Facebook, Instagram, Vimeo and YouTube, plus a link icon for any other website. The network marks are single-ink glyphs, kept as supplied; the website link is a line icon like the utility icons. All are 24px in the 52px blue `SocialButton`, 16px in `text-secondary` in plain rows, and 24px in Rhino in the footer.",
-     "was": "**Social icons** are the networks' own marks: LinkedIn, X, Facebook, Instagram, Vimeo and YouTube, plus a link icon for any other website. They are single-ink glyphs, 24px in the 52px blue `SocialButton`, 16px in `text-secondary` in plain rows, and 24px in Rhino in the footer."
+     "text": "**Event icons** tell the five event types apart: Qualys Event, Webinar, Industry Event, Speaking Engagement and Training. They are filled marks (Speaking Engagement is now the mic line icon; the others are to follow), 24px, each in its own `event-*` color (Qualys Red, Qualys Blue, Charcoal, purple, Asphalt), the same colors the calendar uses.",
+     "was": "**Event icons** tell the five event types apart: Qualys Event, Webinar, Industry Event, Speaking Engagement and Training. They are filled marks, 24px, each in its own `event-*` color (Qualys Red, Qualys Blue, Charcoal, purple, Asphalt), the same colors the calendar uses."
     },
     {
      "kind": "changed",
-     "text": "Picture: The three social icon sizes: 24px in the 52px blue button, 15px in plain rows, 25px in Rhino in the footer."
+     "text": "Picture: The five event types, each icon beside its label: Qualys Event, Webinar, Industry Event, Speaking Engagement, Training."
     }
    ]
   },
   {
    "type": "guide",
-   "name": "Link icons",
-   "guide": "Icons and Logos",
-   "gid": "guide-6",
-   "section": "Link icons",
+   "name": "People photos",
+   "guide": "Media",
+   "gid": "guide-9",
+   "section": "People photos",
    "action": "changed",
    "big": true,
    "notes": [
     {
      "kind": "changed",
-     "text": "Picture: Three icons and their meaning: outlink on a link that leaves qualys.com, arrow-right on a link that stays, download on a download button."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Text links",
-   "guide": "States and Motion",
-   "gid": "guide-5",
-   "section": "Text links",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: A text link by default, on hover with its arrow moved 4px and a darker color, and disabled at 50% opacity."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Tabs, menus and list rows",
-   "guide": "States and Motion",
-   "gid": "guide-5",
-   "section": "Tabs, menus and list rows",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: One row in three states: default with no fill, hover with a neutral 5% Charcoal tint, and active on Misty Blue with the blue marker on its left edge."
+     "text": "Picture: A square crop with the face filling 60 to 70%, a circle crop with the face centered, and the default avatar for a missing photo."
     }
    ]
   },
@@ -306,247 +303,49 @@
    ]
   },
   {
-   "type": "guide",
-   "name": "Carousels",
-   "guide": "States and Motion",
-   "gid": "guide-5",
-   "section": "Carousels",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: A row of cards running off the edge, a progress bar and previous and next buttons: it moves one card at a time, only when asked."
-    }
-   ]
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-alert-circle.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-alert-triangle.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-arrow-left.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-arrow-right.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-browser.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-check-circle.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-check.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-chevron-down.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-chevron-left.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-chevron-right.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-chevron-up.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-cookie.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-cross.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-download.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-file.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-filter.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-image.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-info.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-link-square.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-menu.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-mic.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-more.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-outlink.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-party.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-plus.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-search.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-time.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-user.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-view-grid.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-view-list.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-view-month.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-x-circle.svg",
-   "group": "Icons"
-  },
-  {
-   "type": "asset",
-   "action": "changed",
-   "name": "icon-url.svg",
-   "group": "Social Icons"
-  },
-  {
    "type": "site",
    "action": "changed",
    "name": "Reference site",
    "minor": true
   }
  ],
- "shots": [],
- "v": 2,
- "why": [
+ "shots": [
   {
-   "about": "Icon",
-   "text": "the utility icons now use the Hugeicons style, so line weight stays consistent with the Hugeicons library at every size."
+   "name": "Avatar",
+   "label": "Small · 40px / Medium · 56px / Featured · 200px / Large · 300px / In use",
+   "before": "changes/draft/Avatar-0-before.webp",
+   "after": "changes/draft/Avatar-0-after.webp"
   },
   {
-   "about": "Utility icons",
-   "text": "redrawn as Hugeicons-style line icons with consistent line weight."
+   "name": "ProfileCard",
+   "label": "Interactive · interactive · not interactive",
+   "before": "changes/draft/ProfileCard-0-before.webp",
+   "after": "changes/draft/ProfileCard-0-after.webp"
   },
   {
-   "about": "Nav",
-   "text": "the mobile menu icon is drawn at 24px to match the close button, now that it is a square line icon."
+   "name": "ProfileModal",
+   "label": "Panel",
+   "before": "changes/draft/ProfileModal-0-before.webp",
+   "after": "changes/draft/ProfileModal-0-after.webp"
+  },
+  {
+   "name": "ProfileModal",
+   "label": "With social links",
+   "before": "changes/draft/ProfileModal-1-before.webp",
+   "after": "changes/draft/ProfileModal-1-after.webp"
+  },
+  {
+   "name": "EventCalendar",
+   "label": "List view",
+   "before": "changes/draft/EventCalendar-0-before.webp",
+   "after": "changes/draft/EventCalendar-0-after.webp"
   }
  ],
- "headline": "Updated icons and social icons · Updated Icon and Nav · Updated 5 guides",
+ "v": 2,
+ "headline": "Updated 11 components · Updated 4 guides",
  "highlights": [
-  "Icons: 7 added, 25 updated",
-  "Social Icons: 1 updated",
-  "Updated Icon and Nav",
-  "Updated guides: 5, including Color, States and Motion and Buttons and Links"
+  "Updated components: 11, including Avatar, Carousel and Breadcrumbs",
+  "Updated guides: 4, including Color, Icons and Logos and Media"
  ],
  "minor": false
 }

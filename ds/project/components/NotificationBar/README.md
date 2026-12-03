@@ -5,7 +5,7 @@ One line across the top of the page for something everyone should know: maintena
 
 **Provide:** `type` and the `message`. Optionally `link` (`{ label, href }`) and `onClose` for the dismiss button.
 
-- **Types:** `info` (blue circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link).
+- **Types:** `info` (blue, an i in a circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link).
 - A white bar, `radius-rg`, at least 44px tall, set 16px in from the top and sides of the page, with a hairline in `surface-neutral-300`.
 - **Message:** IBM Plex Sans Medium 14px, `text-primary`, with a 16px icon before it. The link is a small blue TextLink with its arrow.
 - **Dismiss:** a 16px cross on the right, 44px tap area.

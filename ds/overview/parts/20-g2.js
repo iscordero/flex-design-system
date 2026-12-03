@@ -48,7 +48,7 @@ viz('g2-icons', {display: 'flex', flexDirection: 'column', gap: 14},
 
 function disc(tone, icon, name, sub) { return st(h('span', {className: 'q-sdisc q-sdisc--' + tone, 'aria-hidden': 'true'}, h(Q.Icon, {name: icon, size: 24})), name, sub); }
 viz('g2-utility', null, h('div', {className: 'row', style: {gap: 24, alignItems: 'flex-start'}},
-  disc('success', 'check-circle', 'Success', 'success'), disc('warning', 'alert-circle', 'Warning', 'warning'), disc('error', 'x-circle', 'Error', 'qualys-red'), disc('info', 'alert-circle', 'Info', 'qualys-blue')));
+  disc('success', 'check-circle', 'Success', 'success'), disc('warning', 'alert-circle', 'Warning', 'warning'), disc('error', 'x-circle', 'Error', 'qualys-red'), disc('info', 'info', 'Info', 'qualys-blue')));
 
 function ovl(tone, name, sub) { return col({gap: 6, flex: 1}, h('div', {style: {position: 'relative', height: 76, borderRadius: 'var(--radius-rg)', overflow: 'hidden', background: 'var(--surface-neutral-100)', padding: 12}},
   col({gap: 6}, ph(110, 10, {background: 'var(--charcoal)'}), ph(150, 6), ph(120, 6), h('span', {style: {display: 'block', width: 64, height: 20, marginTop: 4, borderRadius: 6, background: 'var(--qualys-red)'}})),

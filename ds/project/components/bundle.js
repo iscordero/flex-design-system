@@ -98,6 +98,11 @@
   }
   /* The bundled Hugeicons sets, for documentation: [[set name, [names]]]. */
   Icon.hugeicons = HUGEICONS.groups;
+  /* A placeholder drawing (the empty avatar, empty media): a utility line icon enlarged as a whole, stroke included, so it
+     keeps its proportions at any size. At 24px and 32px its stroke is the lg and xl presets' 1.5 and 2px. */
+  function lineGlyph(name, cls) {
+    return h('svg', { className: cls, viewBox: '0 0 24 24', fill: 'none', focusable: 'false', 'aria-hidden': 'true' }, hugeEls(LINE_ICONS[name], null));
+  }
   function iconNode(x, size) { return typeof x === 'string' ? h(Icon, { name: x, size: size }) : x; }
 
   /* SocialButton — a link to a social profile or website (Figma: Social): the 52px blue icon button, or a plain small glyph. */
@@ -174,7 +179,7 @@
       h('ol', { className: 'q-crumbs__list', ref: listRef }, shown.map(function (s, k) {
         var sep = k > 0 ? h('span', { className: 'q-crumbs__sep', 'aria-hidden': 'true' }, h(Icon, { name: 'chevron-right', size: 12 })) : null;
         if (s.gap) return h('li', { key: 'gap', className: 'q-crumbs__item' }, sep,
-          h('button', { type: 'button', className: 'q-crumbs__more', 'aria-label': p.moreLabel || 'Show all levels', onClick: expand }, '…'));
+          h('button', { type: 'button', className: 'q-crumbs__more', 'aria-label': p.moreLabel || 'Show all levels', onClick: expand }, h(Icon, { name: 'more', size: 'sm' })));
         var last = s.i === n - 1;
         return h('li', { key: s.i, className: cx('q-crumbs__item', last && 'q-crumbs__item--current', s.i === n - 2 && 'q-crumbs__item--prev') }, sep,
           last ? h('span', { className: 'q-crumbs__current', 'aria-current': 'page', title: typeof s.it.label === 'string' ? s.it.label : undefined }, s.it.label)
@@ -247,7 +252,7 @@
   /* EventType — icon and label for the five event types. */
   var EVENT_TYPES = {
     qualys: ['event-qualys', 'Qualys Event'], webinar: ['event-webinar', 'Webinar'], industry: ['event-industry', 'Industry Event'],
-    speaking: ['event-speaking', 'Speaking Engagement'], training: ['event-training', 'Training']
+    speaking: ['mic', 'Speaking Engagement'], training: ['event-training', 'Training']
   };
   function EventType(p) {
     var t = EVENT_TYPES[p.type] ? p.type : 'qualys';
@@ -680,7 +685,6 @@
   }
 
   /* ── Drawers (Figma: Drawers) ── */
-  var AVATAR_GLYPH = 'M7.487 8.423C9.812 8.423 11.699 6.537 11.699 4.212C11.699 1.886 9.812 0 7.487 0C5.162 0 3.276 1.886 3.276 4.212C3.276 6.537 5.162 8.423 7.487 8.423ZM11.231 9.359L9.619 9.359C8.97 9.657 8.248 9.827 7.487 9.827C6.727 9.827 6.007 9.657 5.355 9.359L3.744 9.359C1.676 9.359 0 11.035 0 13.103L0 13.571C0 14.346 0.629 14.974 1.404 14.974L13.571 14.974C14.346 14.974 14.974 14.346 14.974 13.571L14.974 13.103C14.974 11.035 13.299 9.359 11.231 9.359Z';
   function useOpen(p) {
     var isControlled = p.open !== undefined;
     var st = React.useState(!!p.defaultOpen);
@@ -711,7 +715,7 @@
   }
 
   function avatarGlyph() {
-    return h('svg', { className: 'q-avatar__glyph', viewBox: '0 0 14.974 14.974', focusable: 'false', 'aria-hidden': 'true' }, h('path', { d: AVATAR_GLYPH, fill: 'currentColor' }));
+    return lineGlyph('user', 'q-avatar__glyph');
   }
   function avatar(person, extra) {
     return h('span', { className: cx('q-avatar', extra) , 'aria-hidden': 'true' },
@@ -1655,7 +1659,6 @@
   }
 
   /* ── Page modules (Figma: Hero, Typographic Headers, General Content Modules) ── */
-  var MEDIA_GLYPH = 'M75 9.375L12.5 9.375C11.671 9.375 10.876 9.704 10.29 10.29C9.704 10.876 9.375 11.671 9.375 12.5L9.375 75C9.375 75.829 9.704 76.624 10.29 77.21C10.876 77.796 11.671 78.125 12.5 78.125L75 78.125C75.829 78.125 76.624 77.796 77.21 77.21C77.796 76.624 78.125 75.829 78.125 75L78.125 12.5C78.125 11.671 77.796 10.876 77.21 10.29C76.624 9.704 75.829 9.375 75 9.375ZM12.5 0C9.185 0 6.005 1.317 3.661 3.661C1.317 6.005 0 9.185 0 12.5L0 75C0 78.315 1.317 81.495 3.661 83.839C6.005 86.183 9.185 87.5 12.5 87.5L75 87.5C78.315 87.5 81.495 86.183 83.839 83.839C86.183 81.495 87.5 78.315 87.5 75L87.5 12.5C87.5 9.185 86.183 6.005 83.839 3.661C81.495 1.317 78.315 0 75 0L12.5 0ZM68.75 61.606L53.125 43.75L37.65 61.438L28.125 50L18.75 61.25L18.75 68.75L68.75 68.75L68.75 61.606ZM34.375 43.75C36.861 43.75 39.246 42.762 41.004 41.004C42.762 39.246 43.75 36.861 43.75 34.375C43.75 31.889 42.762 29.504 41.004 27.746C39.246 25.988 36.861 25 34.375 25C31.889 25 29.504 25.988 27.746 27.746C25.988 29.504 25 31.889 25 34.375C25 36.861 25.988 39.246 27.746 41.004C29.504 42.762 31.889 43.75 34.375 43.75Z';
   /* The play button: a 64px white disc with an Asphalt triangle. */
   function playButton(label, onClick, cls) {
     return h('button', { type: 'button', className: cx('q-play', cls), 'aria-label': label || 'Play video', onClick: onClick },
@@ -1677,7 +1680,7 @@
         playButton(p.playLabel, function (e) { if (p.onPlay) p.onPlay(e); if (vsrc && !e.defaultPrevented) setPlaying(true); }, 'q-media__play'));
     }
     return h('div', { className: cx('q-media', !p.src && 'q-media--empty', p.className), style: style },
-      p.src ? h('img', { src: p.src, alt: p.alt || '' }) : h('svg', { className: 'q-media__glyph', viewBox: '0 0 87.5 87.5', 'aria-hidden': 'true' }, h('path', { d: MEDIA_GLYPH, fill: 'currentColor', fillRule: 'evenodd' })),
+      p.src ? h('img', { src: p.src, alt: p.alt || '' }) : lineGlyph('image', 'q-media__glyph'),
       p.children);
   }
   function mediaOf(m) {
@@ -1916,8 +1919,8 @@
         footLink,
         h('div', { className: 'q-carousel__progress', 'aria-hidden': 'true' }, h('span', { style: { width: (s.progress * 100) + '%' } })),
         h('div', { className: 'q-carousel__nav' },
-          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.prevLabel || 'Previous', disabled: s.atStart, onClick: function () { step(-1); } }, h(Icon, { name: 'chevron-left', size: 16 })),
-          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 16 })))) :
+          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.prevLabel || 'Previous', disabled: s.atStart, onClick: function () { step(-1); } }, h(Icon, { name: 'chevron-left', size: 'md' })),
+          h('button', { type: 'button', className: 'q-carousel__btn', 'aria-label': p.nextLabel || 'Next', disabled: s.atEnd, onClick: function () { step(1); } }, h(Icon, { name: 'chevron-right', size: 'md' })))) :
         footLink ? h('div', { className: 'q-section__inner q-carousel__controls' }, footLink) : null);
   }
 
@@ -2356,7 +2359,7 @@
       React.isValidElement(form) ? form : h(Form, Object.assign({ variant: 'full', titleLevel: (p.titleLevel || 2) + 1 }, form)), p.children);
   }
   /* AlertDialog — a decision that must be answered: destructive, warning or info. Esc and the overlay do not close it. */
-  var ALERT_ICONS = { destructive: 'alert-triangle', warning: 'alert-circle', info: 'alert-circle' };
+  var ALERT_ICONS = { destructive: 'alert-triangle', warning: 'alert-circle', info: 'info' };
   function AlertDialog(p) {
     var id = useId(p.id), f = useModalFrame(p, false);
     var tone = ALERT_ICONS[p.tone] ? p.tone : 'destructive';
@@ -2524,7 +2527,7 @@
   }
 
   /* Toast — a short message that appears over the page without taking focus. status 'success' | 'warning' | 'error' | 'info'. */
-  var TOAST_ICONS = { success: 'check', warning: 'alert-circle', error: 'x-circle', info: 'alert-circle' };
+  var TOAST_ICONS = { success: 'check', warning: 'alert-circle', error: 'x-circle', info: 'info' };
   function Toast(p) {
     var status = TOAST_ICONS[p.status] ? p.status : 'info', urgent = status === 'error' || status === 'warning';
     return h('div', { className: cx('q-toast', 'q-toast--' + status, p.className), role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite', onMouseEnter: p.onMouseEnter, onMouseLeave: p.onMouseLeave },
@@ -2553,7 +2556,7 @@
     return p.inline || !(RD && RD.createPortal) ? node : RD.createPortal(node, document.body);
   }
   /* NotificationBar — one line across the top of the page: info, success, warning or promo. */
-  var NBAR_ICONS = { info: 'alert-circle', success: 'check-circle', warning: 'alert-triangle', promo: 'party' };
+  var NBAR_ICONS = { info: 'info', success: 'check-circle', warning: 'alert-triangle', promo: 'party' };
   function NotificationBar(p) {
     var type = NBAR_ICONS[p.type] ? p.type : 'info';
     var link = p.link ? (typeof p.link === 'string' ? { label: p.link } : p.link) : null;

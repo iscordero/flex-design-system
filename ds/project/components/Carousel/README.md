@@ -14,7 +14,7 @@ The carousel module from the Figma Carousel Modules page: a row of cards you scr
 - Section on `surface-neutral-200`, 48px top and bottom. The first card starts on the content column (up to 1440px) and the row runs off the right edge of the page.
 - **Controls,** 36px under the cards and right-aligned to the column: the progress bar, 48px, then the two buttons.
 - **Progress bar:** 377 × 4px, Charcoal at 20% with a `qualys-blue` fill that grows as you move through the set.
-- **Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 16px chevron each. The one that can't go further fades to 40%.
+- **Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 20px chevron each (the `md` size, 1.5px stroke). The one that can't go further fades to 40%.
 - Cards in a row share the tallest height.
 - **Mobile:** cards 300px wide, 16px apart, starting 20px from the edge; the progress bar spans the width and the buttons sit centered, 24px below it.
 
