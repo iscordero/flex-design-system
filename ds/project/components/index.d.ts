@@ -1052,7 +1052,7 @@ export interface CarouselProps {
   title?: React.ReactNode;
   /** heading level, default 2 */
   titleLevel?: number;
-  /** a "View All" text link at the right of the heading (without a title, at the left of the controls): a label, or { label, href, onClick } */
+  /** a "View All" text link, top right: at the right of the heading, or on its own without a title: a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   prevLabel?: string;
   nextLabel?: string;
@@ -1091,7 +1091,7 @@ export interface TestimonialCarouselProps {
   title?: React.ReactNode;
   /** heading level, default 2 */
   titleLevel?: number;
-  /** a "Read More Success Stories" text link: at the right of the heading, or without a title, under the cards at the left */
+  /** a "Read More Success Stories" text link, top right above the cards, with or without a title */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
   label?: string;
   prevLabel?: string;
@@ -1440,7 +1440,7 @@ export interface AppGridProps {
   body?: React.ReactNode;
   /** a text link under the copy: a label, or { label, href, onClick } */
   link?: string | { label: React.ReactNode; href?: string; onClick?: (event: React.MouseEvent) => void };
-  /** 'center' (default) or 'left': the copy block above the cards and each card's icon, name and subtext */
+  /** 'center' (default) or 'left': each card's icon, name and subtext. The copy above the cards stays centered (left-aligned on phones) */
   align?: 'center' | 'left';
   /** names the list of apps, default "Apps" */
   label?: string;

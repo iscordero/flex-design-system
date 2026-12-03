@@ -8,8 +8,8 @@ Tertiary text-link buttons from the Figma Tertiary sheet: a lightweight inline c
 | Tone | Color | Use |
 | --- | --- | --- |
 | `red` | `link-secondary-default` → `link-secondary-hover` | Lesser CTAs or dismiss actions, in cards, standalone, or among several adjacent CTAs. |
-| `blue` | `link-primary-default` → `link-primary-hover` | Functional clickable elements such as filters; with an arrow, the CTA that ends a card (Card, ResourceCard, TestimonialCard, HoverCard) and CTAs in banners, modals and dense text. |
-| `neutral` | `text-primary` label, `qualys-blue` arrow (use with `arrow`) | Lesser CTAs in small modules that aren't cards, such as an accordion row or a copy block. |
+| `blue` | `link-primary-default` → `link-primary-hover` | With the arrow, every text link call to action: the CTA that ends a card (Card, ResourceCard, TestimonialCard, HoverCard), the View All link of a carousel, the link under a module's copy block, accordion rows, banners and modals. Without it, functional clickable elements such as filters. |
+| `neutral` | `text-primary` label, `qualys-blue` arrow | Retired for calls to action (December 2026): use `blue`. Kept for existing pages and quiet dismiss links such as ExitIntent's "No Thanks". |
 | `inverted` | `text-inverted` | On dark surfaces. |
 
 - Label in Wix Madefor Text SemiBold (16 or 14px, −0.5%); arrow 16px, `spacing-5xs` gap.

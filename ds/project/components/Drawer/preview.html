@@ -21,7 +21,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       h(Q.Drawer, {title: 'Threat Detection', icon: detect, cta: h(Q.Button, {size: 'sm'}, 'Learn More')}, body),
       h(Q.Drawer, {title: 'Risk Measurement', icon: measure}, body)),
     h('div', {className: 'col2'}, h('div', {className: 'cap'}, 'Text only, with a text link'),
-      h(Q.Drawer, {title: 'How Is TruRisk Calculated?', defaultOpen: true, cta: h(Q.TextLink, {href: '#', tone: 'neutral', arrow: true}, 'Read the Guide')}, body),
+      h(Q.Drawer, {title: 'How Is TruRisk Calculated?', defaultOpen: true, cta: h(Q.TextLink, {href: '#', tone: 'blue', arrow: true}, 'Read the Guide')}, body),
       h(Q.Drawer, {title: 'Which Assets Are Covered?'}, body),
       h(Q.Drawer, {title: 'How Do I Get Started?'}, body))),
     h('div', {className: 'cap', style: {marginTop: 16}}, 'Mobile \u2014 375px screen, 16px page margins: 48px rows, 24px icon, no side padding'),
@@ -31,7 +31,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         h(Q.Drawer, {layout: 'mobile', title: 'Threat Detection', icon: detect}, body),
         h(Q.Drawer, {layout: 'mobile', title: 'Risk Measurement', icon: measure}, body)),
       h('div', {className: 'phone w'},
-        h(Q.Drawer, {layout: 'mobile', title: 'How Is TruRisk Calculated?', defaultOpen: true, cta: h(Q.TextLink, {href: '#', tone: 'neutral', arrow: true}, 'Read the Guide')}, body),
+        h(Q.Drawer, {layout: 'mobile', title: 'How Is TruRisk Calculated?', defaultOpen: true, cta: h(Q.TextLink, {href: '#', tone: 'blue', arrow: true}, 'Read the Guide')}, body),
         h(Q.Drawer, {layout: 'mobile', title: 'Which Assets Are Covered?'}, body),
         h(Q.Drawer, {layout: 'mobile', title: 'How Do I Get Started?'}, body)))));
 </script>

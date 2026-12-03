@@ -77,7 +77,7 @@ var TB = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmo
 var TABS = [
   {label: 'Measure', title: 'Measure Cyber Risk Across Every Attack Surface', body: TB, media: {}, actions: [h(Q.Button, {key: 'p'}, 'Explore VMDR')]},
   {label: 'Communicate', title: 'Communicate Cyber Risk in Business Terms', body: TB, media: {}, actions: [h(Q.Button, {key: 'p'}, 'See TruRisk Scoring'), h(Q.Button, {key: 's', variant: 'secondary'}, 'Read the Datasheet')]},
-  {label: 'Eliminate', title: 'Eliminate the Risk That Matters Most', body: TB, media: {}, actions: [h(Q.Button, {key: 'p'}, 'Explore TruRisk Eliminate'), h(Q.TextLink, {key: 't', tone: 'neutral', arrow: true, href: '#'}, 'Watch the Demo')]}];
+  {label: 'Eliminate', title: 'Eliminate the Risk That Matters Most', body: TB, media: {}, actions: [h(Q.Button, {key: 'p'}, 'Explore TruRisk Eliminate'), h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Watch the Demo')]}];
 var ACOPY = 'The Qualys Enterprise TruRisk Platform brings asset discovery, risk scoring and remediation into one place, so security and IT work from the same picture of what to fix first.';
 var ROWS = ['Cloud Security', 'Threat Detection', 'Risk Measurement', 'Prioritization', 'Risk Elimination', 'Compliance'].map(function (t, i) { return {id: 'r' + i, title: t, icon: ICONS.cloud, content: ACOPY, cta: {label: 'Learn More', href: '#'}}; });
 var CD = 'Lorem ipsum dolor sit amet consectetur. Faucibus nulla vitae ipsum vitae scelerisque turpis.';
@@ -93,7 +93,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   h(Q.Nav, {logoSrc: LOGO, items: ITEMS, current: 'Platform', utility: [{label: 'Community', collapse: true}, 'Login', {label: 'Contact Us', collapse: true}], cta: {label: 'Get Started', href: '#'}}),
   h(Q.Hero, {size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, Communicate and Eliminate Cyber Risk', body: 'One platform to see every asset, prioritize what matters and fix it fast, across on-premises, cloud and endpoints.', background: {src: BUILDING}, actions: [h(Q.Button, {key: 'p'}, 'Get Started'), h(Q.TextLink, {key: 't', tone: 'inverted', arrow: true, href: '#'}, 'Watch the Demo')]}),
   h(Q.LogoCarousel, {title: 'Trusted by Over 10,000 Customers Worldwide', logos: LOGOS}),
-  h(Q.GeneralContent, {eyebrow: 'Risk Operations Center', title: 'See Your Risk in One Place, Then Act on It', body: 'Bring vulnerability, misconfiguration and threat data together, score it by business impact and send the fixes that matter most to the right teams.', media: {}, actions: [h(Q.Button, {key: 'p'}, 'Explore ROC'), h(Q.TextLink, {key: 't', tone: 'neutral', arrow: true, href: '#'}, 'Read the Datasheet')]}),
+  h(Q.GeneralContent, {eyebrow: 'Risk Operations Center', title: 'See Your Risk in One Place, Then Act on It', body: 'Bring vulnerability, misconfiguration and threat data together, score it by business impact and send the fixes that matter most to the right teams.', media: {}, actions: [h(Q.Button, {key: 'p'}, 'Explore ROC'), h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Read the Datasheet')]}),
   h(Q.Stats, {layout: 'cards', items: STATS}),
   h(Q.TabModule, {items: TABS, label: 'TruRisk steps'}),
   h(Q.AccordionModule, {title: 'One Platform for Every Attack Surface', items: ROWS, defaultOpen: 0}),

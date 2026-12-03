@@ -35,7 +35,7 @@ var SPLIT = {
   body: 'See every asset, score every finding the same way and act on the risk that matters most to the business.'
 };
 function two() { return [h(Q.Button, {key: 'p'}, 'Get a Demo'), h(Q.Button, {key: 's', variant: 'secondary'}, 'Contact Sales')]; }
-function withLink() { return [h(Q.Button, {key: 'p'}, 'Get a Demo'), h(Q.TextLink, {key: 't', tone: 'neutral', arrow: true, href: '#'}, 'Contact Sales')]; }
+function withLink() { return [h(Q.Button, {key: 'p'}, 'Get a Demo'), h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Contact Sales')]; }
 function split(actions) { return h(Q.AccordionModule, Object.assign({layout: 'split', items: rows(), defaultOpen: 0, actions: actions}, SPLIT)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Full width'), h(Q.AccordionModule, {title: 'One Platform for Every Attack Surface', items: rows(), defaultOpen: 0}),

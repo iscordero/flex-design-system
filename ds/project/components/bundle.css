@@ -2275,20 +2275,18 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 /* ── Carousel: heading row with a "View All" link above the cards ── */
 .q-carousel__head { display: flex; flex-wrap: wrap; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: var(--spacing-rg); padding-bottom: 0; }
 .q-carousel__title { max-width: 740px; margin: 0; }
-/* A link without a heading sits at the left end of the controls row, opposite the progress bar and buttons; on phones, under the buttons. */
-.q-carousel__controls > .q-carousel__link { margin-right: auto; }
+/* A link without a heading still sits top right, where the View All link sits beside a heading. */
+.q-carousel__head--link { justify-content: flex-end; }
 /* A heading in a roomy carousel (TestimonialCarousel) starts where the cards would, and the cards follow 32px below it, as in Carousel. */
 .q-carousel--roomy.q-carousel--head .q-carousel__head { padding-top: calc(var(--spacing-5xl) + var(--spacing-rg)); }
 .q-carousel--roomy.q-carousel--head .q-carousel__viewport { margin-top: var(--spacing-2xl); }
-/* TestimonialCarousel with one or two quotes (no carousel): the heading row 32px above the cards, or the link 36px under them at the left. */
+/* TestimonialCarousel with one or two quotes (no carousel): the heading row, or the link alone, 32px above the cards. */
 .q-tcarousel__head { margin-bottom: var(--spacing-2xl); }
-.q-tcarousel__foot { display: flex; margin-top: var(--spacing-3xl); }
 @container (max-width: 767px) {
-  .q-carousel__controls > .q-carousel__link { order: 1; margin-right: 0; }
+  .q-carousel__head--link { justify-content: flex-start; }
   .q-carousel--roomy.q-carousel--head .q-carousel__head { padding-top: var(--spacing-xl-static); }
   .q-carousel--roomy.q-carousel--head .q-carousel__viewport { margin-top: var(--spacing-3xs); }
   .q-tcarousel__head { margin-bottom: var(--spacing-xl-static); }
-  .q-tcarousel__foot { justify-content: center; margin-top: var(--spacing-xl-static); }
 }
 
 /* ── Form: submitted. The card keeps its banner; the inline SuccessConfirmation fills the rest on the card's own ground ── */
@@ -2317,9 +2315,7 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-appgrid__copy { max-width: 800px; margin: 0 auto var(--spacing-4xl); text-align: center; }
 .q-appgrid__copy .q-copy__body { margin-top: var(--spacing-rg); }
 .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
-.q-appgrid--left .q-appgrid__copy { margin-inline: 0; text-align: left; }
-/* Left-aligned: the link row starts at the left too, on phones as well, and so does each card's head. */
-.q-appgrid.q-appgrid--left .q-appgrid__copy > * { justify-content: flex-start; }
+/* Left-aligned cards: each card's head starts at the left. The copy above stays centered, so the heading keeps its place. */
 .q-appgrid--left .q-appgrid__head { align-items: flex-start; }
 .q-appgrid--left .q-appgrid__text { text-align: left; }
 .q-appgrid__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
@@ -2359,7 +2355,8 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .q-stats .q-statcard--plain { padding: 0; }
   .q-featurelist { grid-template-columns: minmax(0, 1fr); }
   .q-featurelist--card { padding: var(--spacing-lg); }
-  .q-appgrid__copy { margin-bottom: var(--spacing-xl-static); }
+  .q-appgrid__copy { margin-bottom: var(--spacing-xl-static); text-align: left; }
+  .q-section.q-appgrid .q-appgrid__copy > * { justify-content: flex-start; }   /* on phones the copy, link included, is left-aligned */
   .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
   .q-appgrid__head, .q-appgrid--left .q-appgrid__head { flex-direction: row; align-items: center; }
   .q-appgrid__head:has(.q-appgrid__desc) { align-items: flex-start; }

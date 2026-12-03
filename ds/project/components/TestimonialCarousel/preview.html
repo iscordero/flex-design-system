@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Carousels and logos" height=5804 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video, with or without a heading and a More Success Stories link. Placeholders." -->
+<!-- @dsCard group="Page modules · Carousels and logos" height=5864 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video, with or without a heading and a More Success Stories link. Placeholders." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -31,9 +31,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Large, on a photo'), tc('lg', {image: OFFICE}),
   cap('Small'), tc('sm'),
   cap('Video'), tc('video', {video: true}),
-  cap('More success stories, with a heading: the link sits at the right of the heading'), tc('sm', null, HEAD),
-  cap('More success stories, no heading: the link sits under the cards, at the left of the controls'), tc('sm', null, {link: MORE}),
-  cap('Two quotes: no carousel, the cards fill the row; without a heading, the link sits under the cards'), h(Q.TestimonialCarousel, {size: 'sm', link: MORE, items: [0, 1].map(function (n) { return item(n); })}),
+  cap('More success stories, with a heading: the link sits top right, at the right of the heading'), tc('sm', null, HEAD),
+  cap('More success stories, no heading: the link still sits top right, like View All Resources'), tc('sm', null, {link: MORE}),
+  cap('Two quotes: no carousel, the cards fill the row; the link sits top right'), h(Q.TestimonialCarousel, {size: 'sm', link: MORE, items: [0, 1].map(function (n) { return item(n); })}),
   cap('Mobile — with a heading, without a heading, video'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, tc('sm', null, HEAD)),
     h('div', {className: 'phone'}, tc('lg', {image: OFFICE}, {link: MORE})),
