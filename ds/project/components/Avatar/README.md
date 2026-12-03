@@ -1,7 +1,7 @@
 # Avatar
 
 
-The avatar from the Figma Avatars page: a person's photo, or the default avatar when there is none.
+The avatar from the Figma Avatars page: a person's photo, or the default silhouette when there is none.
 
 **Provide:** `image` and `size` (`sm`, `md`, `featured` or `lg`); add `alt` with the person's name only when the avatar stands alone. Beside a written name, leave `alt` out so the name isn't read twice.
 
@@ -13,7 +13,7 @@ The avatar from the Figma Avatars page: a person's photo, or the default avatar 
 | Large, 300px | Square, `radius-md` | Profile cards (ProfileCard) and other large profiles |
 
 - **Shape follows size:** circles are for small, inline avatars; the square is for featured and large, profile contexts (over 56px). Never mix shapes at the same size. The default avatar takes the same shape.
-- **Default avatar:** an `avatar-bg` ground with the `user` line icon in `avatar-icon`, drawn to scale (stroke included): 24px in small, 32px in medium, 96px in featured and large (96px in profile cards, 108px in the profile modal). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.
+- **Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px wide in small, 24px in medium, 80px in featured and large). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.
 - **Avatar container:** a ProfileGrid sits on `avatar-container-bg` (Linen, #F1F0E9), a soft panel a step darker than the page, so the `avatar-bg` placeholders still stand out.
 - **Cropping:** square photos keep the face at 60 to 70% of the frame (never over 80% or under 50%). Circular photos keep the face centered with no features cut off.
 - **Backgrounds:** clean, simple and professional. Solid colors, subtle gradients, a soft-focus office or a neutral indoor setting are fine. Avoid busy patterns, high contrast, distracting elements, uneven lighting and heavy shadows.

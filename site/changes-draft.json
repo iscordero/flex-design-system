@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 3,
+ "commits": 4,
  "base": "413dec559b2d9175c4e85271fc10343bb50afad9",
  "pr": null,
  "items": [
@@ -82,23 +82,6 @@
     {
      "kind": "removed",
      "text": "Do match the alignment of the sections around it: centered under a centered hero, left-aligned among left-aligned modules."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Avatar",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 12,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Default avatar:** an `avatar-bg` ground with the `user` line icon in `avatar-icon`, drawn to scale (stroke included): 24px in small, 32px in medium, 96px in featured and large (96px in profile cards, 108px in the profile modal). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved.",
-     "was": "**Default avatar:** an `avatar-bg` ground with the `avatar-icon` silhouette (15px wide in small, 24px in medium, 80px in featured and large). It shows when no photo was uploaded, the data is missing or anonymised, the image fails to load, or it was removed. Never show a broken-image icon, and always keep the space reserved."
     }
    ]
   },
@@ -232,29 +215,24 @@
    "action": "changed",
    "name": "Icon",
    "what": [
-    "look",
     "docs"
    ],
-   "weight": 2,
+   "weight": 0,
    "notes": [
     {
-     "kind": "changed",
-     "text": "Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon. The empty avatar and media placeholders are the exception (see below).",
-     "was": "Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon."
+     "kind": "added",
+     "text": "Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components."
     },
     {
      "kind": "added",
-     "text": "Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events; `user` and `image` draw the empty avatar and the empty media placeholder. `browser` and `link-square` are ready for new components."
-    },
-    {
-     "kind": "added",
-     "text": "**Placeholders:** the empty avatar and empty media draw `user` and `image` enlarged as a whole, stroke included, so they keep their proportions in any size of frame (at 24 and 32px that is the lg and xl stroke). This is the one place a stroke icon goes above 32px."
+     "text": "Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders."
     },
     {
      "kind": "removed",
      "text": "`info`, `image`, `user`, `mic`, `more`, `browser` and `link-square` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, collapsed breadcrumbs show a typed \"…\", and links that leave the site use `outlink`."
     }
-   ]
+   ],
+   "minor": true
   },
   {
    "type": "component",
@@ -271,27 +249,6 @@
      "text": "**Types:** `info` (blue, an i in a circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link).",
      "was": "**Types:** `info` (blue circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link)."
     }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "ProfileCard",
-   "what": [
-    "look"
-   ],
-   "weight": 2
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "ProfileModal",
-   "what": [
-    "look"
-   ],
-   "weight": 2,
-   "follows": [
-    "Icon"
    ]
   },
   {
@@ -507,7 +464,7 @@
    "notes": [
     {
      "kind": "changed",
-     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. User and image draw the empty avatar and media placeholders, mic marks Speaking Engagement, and more is the collapsed breadcrumbs button; browser and link-square are ready for new components.",
+     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Mic marks Speaking Engagement and more is the collapsed breadcrumbs button; image, user, browser and link-square are ready for new components. Placeholder images (the empty avatar and media) keep their filled glyphs.",
      "was": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user, mic, browser and link-square are drawn too, ready for new components."
     },
     {
@@ -535,21 +492,6 @@
     {
      "kind": "changed",
      "text": "Picture: The five event types, each icon beside its label: Qualys Event, Webinar, Industry Event, Speaking Engagement, Training."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "People photos",
-   "guide": "Media",
-   "gid": "guide-9",
-   "section": "People photos",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: A square crop with the face filling 60 to 70%, a circle crop with the face centered, and the default avatar for a missing photo."
     }
    ]
   },
@@ -633,12 +575,6 @@
    "removed": true
   },
   {
-   "name": "Avatar",
-   "label": "Small · 40px / Medium · 56px / Featured · 200px / Large · 300px / In use",
-   "before": "changes/draft/Avatar-0-before.webp",
-   "after": "changes/draft/Avatar-0-after.webp"
-  },
-  {
    "name": "TextLink",
    "label": "Text link buttons",
    "before": "changes/draft/TextLink-0-before.webp",
@@ -687,12 +623,6 @@
    "after": "changes/draft/TabModule-0-after.webp"
   },
   {
-   "name": "ProfileCard",
-   "label": "Interactive · interactive · not interactive",
-   "before": "changes/draft/ProfileCard-0-before.webp",
-   "after": "changes/draft/ProfileCard-0-after.webp"
-  },
-  {
    "name": "Drawer",
    "label": "With icon and button / Text only, with a text link",
    "before": "changes/draft/Drawer-0-before.webp",
@@ -703,6 +633,18 @@
    "label": "Mobile — 375px screen, 16px page margins: 48px rows, 24px icon, no side padding",
    "before": "changes/draft/Drawer-1-before.webp",
    "after": "changes/draft/Drawer-1-after.webp"
+  },
+  {
+   "name": "ExamplePage",
+   "label": "",
+   "before": "changes/draft/ExamplePage-0-before.webp",
+   "after": "changes/draft/ExamplePage-0-after.webp"
+  },
+  {
+   "name": "EventCalendar",
+   "label": "List view",
+   "before": "changes/draft/EventCalendar-0-before.webp",
+   "after": "changes/draft/EventCalendar-0-after.webp"
   }
  ],
  "v": 2,
@@ -726,10 +668,6 @@
   {
    "about": "EventType",
    "text": "Speaking Engagement now uses the mic line icon from the Hugeicons-style set."
-  },
-  {
-   "about": "Avatar",
-   "text": "the default avatar now draws the user line icon, to match the Hugeicons-style icons."
   },
   {
    "about": "Carousel",
@@ -756,10 +694,10 @@
    "text": "row calls to action use the blue text link."
   }
  ],
- "headline": "Updated 20 components · Updated 5 guides",
+ "headline": "Updated 16 components · Updated 4 guides",
  "highlights": [
-  "Updated components: 20, including Carousel, TestimonialCarousel and AppGrid",
-  "Updated guides: 5, including Buttons and Links, Color and Icons and Logos"
+  "Updated components: 16, including Carousel, TestimonialCarousel and AppGrid",
+  "Updated guides: 4, including Buttons and Links, Color and Icons and Logos"
  ],
  "minor": false
 }

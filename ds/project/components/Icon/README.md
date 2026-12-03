@@ -23,7 +23,7 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 
 - Match the icon to the text beside it: `xs` for 12px text, `sm` for 14–16px, `md` for 18–20px.
 - Keep one size per row or list. Don't mix weights in one group.
-- Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon. The empty avatar and media placeholders are the exception (see below).
+- Above 32px, use a Feature Icon (the illustrated, two-tone set), not a scaled-up stroke icon.
 - **Outside this scale, on purpose:** Feature Icons (30–56px in drawers, accordion modules and solution cards, 87.5px in Stats) and the 56 × 43 `general-*` promo icons are illustrations, not UI icons. Everything else in the system uses the five sizes.
 - A number still works as `size` (px). Line icons (utility and Hugeicons) then take the stroke of the nearest preset: under 14px 1px, under 18px 1.25px, under 28px 1.5px, larger 2px. So every line icon on a page has one of the five weights; prefer the presets anyway.
 - Touch targets: an icon that is a control sits in at least a 44px target on touch screens, whatever its size.
@@ -50,8 +50,8 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 - Components that name these (Button, TextLink, cards, events, SocialButton) keep using them. For anything new, use Hugeicons.
 - `general-events`, `general-webinar` and `general-resource` are 56 × 43 line icons for hub promo cards: `size` sets their height (43 there).
 - `social-*` are the 24px social glyphs; use them through SocialButton.
-- Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events; `user` and `image` draw the empty avatar and the empty media placeholder. `browser` and `link-square` are ready for new components.
-- **Placeholders:** the empty avatar and empty media draw `user` and `image` enlarged as a whole, stroke included, so they keep their proportions in any size of frame (at 24 and 32px that is the lg and xl stroke). This is the one place a stroke icon goes above 32px.
+- Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components.
+- Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders.
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
 
 ## Accessibility
