@@ -9383,7 +9383,14 @@
      "group": "Social Icons"
     }
    ],
-   "shots": [],
+   "shots": [
+    {
+     "name": "Icon",
+     "label": "Qualys utility icons",
+     "before": "changes/8d63d28/Icon-0-before.webp",
+     "after": "changes/8d63d28/Icon-0-after.webp"
+    }
+   ],
    "v": 2,
    "why": [
     {
