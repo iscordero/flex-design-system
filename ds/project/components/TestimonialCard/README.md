@@ -19,7 +19,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 - **On a photo:** the picture fills the card with a hairline edge; the content sits on a panel 62% wide, white at 90%, `radius-md`, 24px padding.
 - **With a video:** the clip is 312px wide with `radius-rg`, 24px from the copy, with the play button. The person shows without an avatar. With no video, leave `video` out and the quote takes the full width.
 - **On its own:** place the card in a section (`.q-section` › `.q-section__inner`), centered at up to 939px, the Large card's Figma width.
-- **More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it at the right of the heading, or under the cards at the left when there is no heading. The card's own link stays "Read the Story".
+- **More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it top right, above the cards, with or without a heading. The card's own link stays "Read the Story".
 - **Mobile (in TestimonialCarousel or on its own in a section):** the same card as on desktop (white, `radius-lg`, `shadow-drawer`, no outline, the small card's 24px padding), 300px wide in the carousel; the quote drops to 16px; the link moves under the person. A video moves to the top at 16:9.
 
 Video behavior, from the Figma usage notes:

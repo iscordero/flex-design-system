@@ -15,9 +15,9 @@ The accordion module from the Figma Accordion Modules page: an Accordion as a pa
 
 - Section on `surface-neutral-200`, 48px top and bottom, content in the content column (up to 1440px). Two-column layouts are two equal columns, 48px apart, aligned at the top.
 - **Heading:** `h2`, SemiBold 38px, 36px above the accordion.
-- **Copy block (`split`):** eyebrow, 4px, heading, 16px, body in `paragraph-rg`, 32px, actions 8px apart. The Figma sets: a primary and a secondary Button; a primary Button and a TextLink (`tone="neutral"`, with the arrow).
+- **Copy block (`split`):** eyebrow, 4px, heading, 16px, body in `paragraph-rg`, 32px, actions 8px apart. The Figma sets: a primary and a secondary Button; a primary Button and a TextLink (`tone="blue"`, with the arrow).
 - **Rows:** the standard Accordion (Drawer rows): Feature Icon, title, chevron; the open row shows its copy and a call to action. See Accordion and Drawer for sizes and limits (4 to 12 rows; every row has an icon or none).
-- **Row CTA:** a small primary Button. When the copy block already has a primary Button, and always in `list`, it is a TextLink instead (`tone="neutral"`, with the arrow: charcoal label, blue arrow), so the module keeps one primary action. The module does this itself: a `{ label, href }` CTA is drawn as whichever applies, and a primary Button passed as a node is redrawn as the TextLink. Other nodes are left as given.
+- **Row CTA:** a small primary Button. When the copy block already has a primary Button, and always in `list`, it is a TextLink instead (`tone="blue"`, with the arrow), so the module keeps one primary action. The module does this itself: a `{ label, href }` CTA is drawn as whichever applies, and a primary Button passed as a node is redrawn as the TextLink. Other nodes are left as given.
 - **Media:** up to 560px wide at 273:230 (546 × 460 in Figma), with `radius-lg`; an image or a video. Supply images no wider than 560px (the one usage note Figma gives).
 - **Fixed or dynamic media** (`media-left` and `media-right`):
   - **Fixed:** one `media` for the module. The picture stays the same whichever row is open. Use it when one image sums up the whole section.

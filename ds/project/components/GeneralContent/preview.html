@@ -18,7 +18,7 @@ var P = {eyebrow: 'Lorem Ipsum Dolor', title: 'Lorem Ipsum Dolor Sit Amet Consec
 var B = {title: 'Lorem Ipsum Dolor', body: 'Lorem ipsum dolor sit amet consectetur ut gravida senectus diam quam ipsum odio vestibulum'};
 function primary() { return h(Q.Button, {key: 'p'}, 'Primary Button'); }
 function secondary() { return h(Q.Button, {key: 's', variant: 'secondary'}, 'Secondary Button'); }
-function tertiary() { return h(Q.TextLink, {key: 't', tone: 'neutral', arrow: true, href: '#'}, 'Tertiary Button'); }
+function tertiary() { return h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Tertiary Button'); }
 function gc(extra) { return h(Q.GeneralContent, Object.assign({}, P, {media: {}}, extra)); }
 function banner(extra) { return h(Q.GeneralContent, Object.assign({layout: 'banner', actions: h(Q.Button, null, 'Button')}, B, extra)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,

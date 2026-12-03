@@ -50,7 +50,8 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 - Components that name these (Button, TextLink, cards, events, SocialButton) keep using them. For anything new, use Hugeicons.
 - `general-events`, `general-webinar` and `general-resource` are 56 × 43 line icons for hub promo cards: `size` sets their height (43 there).
 - `social-*` are the 24px social glyphs; use them through SocialButton.
-- `info`, `image`, `user`, `mic`, `more`, `browser` and `link-square` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, collapsed breadcrumbs show a typed "…", and links that leave the site use `outlink`.
+- Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components.
+- Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders.
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
 
 ## Accessibility

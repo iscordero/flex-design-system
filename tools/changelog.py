@@ -19,6 +19,7 @@ and the site's Change Log page shows them.
   python3 tools/changelog.py backfill [UNTIL]     rewrites entries for published history (to origin/main), one per day,
                                                   without screenshots; keeps what GitHub recorded
   python3 tools/changelog.py upgrade              redoes entries written in an older format (GitHub Action)
+  python3 tools/changelog.py reshoot COMMIT       retakes the pictures of one recorded entry, when they were missed
 
 Each entry says what changed in plain words: tokens with their values and where they're used, and for components
 and guides the statements their docs added, changed or removed. A line starting "Why:" in a commit message or the
@@ -969,7 +970,7 @@ def skip(sha):
 # after on its own. Only the parts that look different are kept, so the pictures show what changed, wherever it is.
 SECTIONS_JS = r"""() => {
   const H = document.documentElement.scrollHeight, marks = [];
-  for (const el of document.querySelectorAll('.cap, h2.h, p.rule')) {
+  for (const el of document.querySelectorAll('.cap, h2.h, p.rule, h2.sec__title')) {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     if (!text || !el.getClientRects().length) continue;
     const top = Math.max(0, Math.floor(el.getBoundingClientRect().top + window.scrollY) - 8), last = marks[marks.length - 1];
@@ -980,7 +981,7 @@ SECTIONS_JS = r"""() => {
   return marks.map((m, i) => ({ label: m.label, top: m.top, bottom: i + 1 < marks.length ? marks[i + 1].top : H }))
     .filter(m => m.bottom - m.top > 24);
 }"""
-PART_MAX = 2400   # tallest part pictured, in page pixels
+PART_MAX = 2400   # tallest part pictured, in page pixels; a taller section is pictured in parts this tall
 
 
 def _diff_band(a, b):
@@ -1090,10 +1091,17 @@ def screenshots(sha, parent, names, out_dir):
                     page.wait_for_timeout(600)
                     out = []
                     for x in page.evaluate(SECTIONS_JS):
-                        hgt = min(PART_MAX, x['bottom'] - x['top'])
-                        png = page.screenshot(full_page=True, clip={'x': 0, 'y': x['top'], 'width': 1440, 'height': hgt})
-                        x['img'] = Image.open(io.BytesIO(png)).convert('RGB')
-                        out.append(x)
+                        # a section taller than PART_MAX is pictured in consecutive parts, so a change near its foot is seen
+                        for k, top in enumerate(range(x['top'], x['bottom'], PART_MAX)):
+                            hgt = min(PART_MAX, x['bottom'] - top)
+                            if hgt <= 24:
+                                continue
+                            y = dict(x, top=top, bottom=top + hgt)
+                            if k:
+                                y['label'] = (x['label'] or 'Preview') + ' (%d)' % (k + 1)
+                            png = page.screenshot(full_page=True, clip={'x': 0, 'y': top, 'width': 1440, 'height': hgt})
+                            y['img'] = Image.open(io.BytesIO(png)).convert('RGB')
+                            out.append(y)
                     return out
                 except Exception as e:
                     print('screenshot %s %s: %s' % (n, key, e), file=sys.stderr)
@@ -1382,6 +1390,25 @@ def cmd_upgrade():
     print('%d entries brought up to date' % done)
 
 
+def cmd_reshoot(ref):
+    """Retakes the pictures of one recorded entry, found by its commit: for an entry whose pictures were missed.
+    Only its pictures change; what it lists, why, who made it, who approved it and when stay as they were."""
+    d = load()
+    hits = [e for e in d['entries'] if (e.get('sha') or '').startswith(ref) or (e.get('id') or '').startswith(ref)]
+    if len(hits) != 1:
+        print('no single entry for %s (%d found)' % (ref, len(hits)))
+        sys.exit(1)
+    e = hits[0]
+    shas = e.get('shas') or [e['sha']]
+    first, last = shas[0], shas[-1]
+    parent = git('rev-parse', '--verify', '--quiet', first + '^1', check=False).strip() or None
+    names = visual(compare(Version(parent), Version(last)))
+    shutil.rmtree(os.path.join(SHOTS, e['id']), ignore_errors=True)
+    e['shots'] = screenshots(last, parent, names, os.path.join(SHOTS, last[:7]))[0] if names else []
+    save(d)
+    print('%s: %d pictures' % (e['id'], len(e['shots'])))
+
+
 def cmd_backfill(until=None):
     """Entries for history that is already published, one per day: a day's work is one entry, so something
     added and taken out again the same day doesn't show at all."""
@@ -1430,6 +1457,8 @@ if __name__ == '__main__':
         cmd_draft('--shots' in a)
     elif a[0] == 'upgrade':
         cmd_upgrade()
+    elif a[0] == 'reshoot' and len(a) == 2:
+        cmd_reshoot(a[1])
     elif a[0] == 'backfill':
         cmd_backfill(a[1] if len(a) > 1 else None)
     else:

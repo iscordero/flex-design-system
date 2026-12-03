@@ -110,9 +110,9 @@ function linkRows(tone, arrows) {
 }
 function linkMatrix(tone, title, use, arrows) { return matrix({title: title, use: use, dark: tone === 'inverted', tokens: LT[tone], rows: linkRows(tone, arrows)}); }
 var RED = 'Lightweight call to action in red: navigation or secondary actions that should be found without competing with a primary button. Use in smaller modules such as cards, or where several items each need an action.';
-var BLUE = 'Lightweight action in blue for functional, clickable elements inside modules, such as filters ("Clear all"). With the arrow, it reinforces direction.';
+var BLUE = 'The text link call to action: with the arrow, the "go there" link in cards, modules, carousels and copy blocks (View All Resources, Explore the Platform, Learn More). Without it, functional clickable elements such as filters ("Clear all").';
 var INV = 'White text link on dark or photo grounds.';
-var NEU = 'Charcoal text link with a blue arrow: the default "go there" link in cards and modules. The arrow reinforces direction and intent.';
+var NEU = 'Charcoal text link with a blue arrow. Retired for calls to action: cards, modules, carousels and copy blocks now use the blue text link with the arrow. Kept for existing pages.';
 var SIZES = sizes([
   ['Size', 'Label', 'Arrow or icon', 'Use'],
   ['Regular', 'Wix Madefor Text SemiBold 16px, line height 1', ['16px, 4px gap · ', code('spacing-5xs')], 'Cards and modules'],
@@ -120,9 +120,9 @@ var SIZES = sizes([
 ]);
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className: 'pv'},
   sec('Text link buttons', 'Tier 3: a text link button looks like a link but acts as a button. It stands on its own, outside a paragraph (a link inside a sentence is a Hyperlink).', SIZES,
-    linkMatrix('neutral', 'Standard (charcoal)', NEU, [true]),
-    linkMatrix('red', 'Red', RED, [false]),
+        linkMatrix('red', 'Red', RED, [false]),
     linkMatrix('blue', 'Blue', BLUE, [false, true]),
+linkMatrix('neutral', 'Charcoal (retired for calls to action)', NEU, [true]),
     linkMatrix('inverted', 'Inverted', INV, [false, true])),
   sec('In use', null,
     h('div', {className: 'demo'}, h(Q.TextLink, {tone: 'neutral', arrow: true, href: '#'}, 'Learn More'), h(Q.TextLink, {tone: 'red', href: '#'}, 'View All Events'), h(Q.TextLink, {tone: 'blue', href: '#'}, 'Clear All'), h(Q.TextLink, {tone: 'neutral', iconLeft: 'download', href: '#'}, 'Download the Report')),
