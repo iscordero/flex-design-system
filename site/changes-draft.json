@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 2,
+ "commits": 3,
  "base": "413dec559b2d9175c4e85271fc10343bb50afad9",
  "pr": null,
  "items": [
@@ -18,7 +18,7 @@
     "look",
     "docs"
    ],
-   "weight": 5,
+   "weight": 4,
    "notes": [
     {
      "kind": "changed",
@@ -58,7 +58,7 @@
     "props",
     "docs"
    ],
-   "weight": 19,
+   "weight": 18,
    "notes": [
     {
      "kind": "changed",
@@ -128,7 +128,7 @@
     "props",
     "docs"
    ],
-   "weight": 23,
+   "weight": 22,
    "notes": [
     {
      "kind": "changed",
@@ -162,7 +162,7 @@
    "what": [
     "look"
    ],
-   "weight": 1,
+   "weight": 0,
    "follows": [
     "EventType",
     "Icon"
@@ -218,7 +218,7 @@
     "look",
     "docs"
    ],
-   "weight": 3,
+   "weight": 2,
    "notes": [
     {
      "kind": "changed",
@@ -302,7 +302,7 @@
     "look",
     "docs"
    ],
-   "weight": 3,
+   "weight": 2,
    "notes": [
     {
      "kind": "changed",
@@ -337,7 +337,7 @@
     "props",
     "docs"
    ],
-   "weight": 22,
+   "weight": 21,
    "notes": [
     {
      "kind": "changed",
@@ -734,6 +734,26 @@
   {
    "about": "Carousel",
    "text": "the arrows are 20px, since the Hugeicons-style chevrons read lighter at 16px."
+  },
+  {
+   "about": "Carousel",
+   "text": "the View All link uses the blue text link, like every text link call to action."
+  },
+  {
+   "about": "TextLink",
+   "text": "every text link call to action uses the blue text link; the charcoal one is retired for calls to action."
+  },
+  {
+   "about": "TestimonialCarousel",
+   "text": "the More Success Stories link always sits top right, consistent with View All Resources."
+  },
+  {
+   "about": "AppGrid",
+   "text": "the copy stays centered whatever the cards' alignment, so it keeps one position; on phones it is left-aligned."
+  },
+  {
+   "about": "AccordionModule",
+   "text": "row calls to action use the blue text link."
   }
  ],
  "headline": "Updated 20 components · Updated 5 guides",

@@ -2555,7 +2555,7 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .q-featurelist { grid-template-columns: minmax(0, 1fr); }
   .q-featurelist--card { padding: var(--spacing-lg); }
   .q-appgrid__copy { margin-bottom: var(--spacing-xl-static); text-align: left; }
-  .q-section.q-appgrid .q-appgrid__copy > * { justify-content: flex-start; }   /* on phones the copy, link included, is left-aligned */
+  .q-appgrid.q-appgrid .q-appgrid__copy > * { justify-content: flex-start; }   /* on phones the copy, link included, is left-aligned (doubled class: wins over the centered link row) */
   .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
   .q-appgrid__head, .q-appgrid--left .q-appgrid__head { flex-direction: row; align-items: center; }
   .q-appgrid__head:has(.q-appgrid__desc) { align-items: flex-start; }
