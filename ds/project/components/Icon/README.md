@@ -43,14 +43,14 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 
 ## Qualys utility icons
 
-**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user` and `mic`, and `social-url`.
+**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user`, `mic` and `browser`, `link-square` (a link out of a square), and `social-url`.
 
 **Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`.
 
 - Components that name these (Button, TextLink, cards, events, SocialButton) keep using them. For anything new, use Hugeicons.
 - `general-events`, `general-webinar` and `general-resource` are 56 × 43 line icons for hub promo cards: `size` sets their height (43 there).
 - `social-*` are the 24px social glyphs; use them through SocialButton.
-- `info`, `image`, `user`, `mic` and `more` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, and collapsed breadcrumbs show a typed "…".
+- `info`, `image`, `user`, `mic`, `more`, `browser` and `link-square` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, collapsed breadcrumbs show a typed "…", and links that leave the site use `outlink`.
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
 
 ## Accessibility

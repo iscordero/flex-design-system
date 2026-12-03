@@ -48,8 +48,8 @@ viz('g6-icons-custom', null, row({gap: 20, alignItems: 'flex-start'},
   itile('var(--surface-neutral-100)', 'var(--icon-default)', 'On light', 'icon-default'), itile('var(--surface-neutral-600)', 'var(--icon-inverted)', 'On dark', 'icon-inverted'), itile('var(--surface-neutral-100)', 'var(--qualys-blue)', 'Interactive', 'qualys-blue'),
   lab('One drawing, any color', 'Inline SVG in currentColor: the icon takes the text color around it.', {flex: 1})));
 
-viz('g6-utility', null, h('div', {style: {display: 'grid', gridTemplateColumns: 'repeat(10, 1fr)', gap: 8}},
-  ['download', 'arrow-right', 'arrow-left', 'outlink', 'search', 'check', 'filter', 'menu', 'time', 'more', 'chevron-right', 'chevron-left', 'chevron-up', 'chevron-down', 'plus', 'cross', 'view-list', 'view-month', 'view-grid', 'image', 'alert-triangle', 'alert-circle', 'info', 'check-circle', 'x-circle', 'file', 'party', 'cookie', 'user', 'mic'].map(function (n) {
+viz('g6-utility', null, h('div', {style: {display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 8}},
+  ['download', 'arrow-right', 'arrow-left', 'outlink', 'search', 'check', 'filter', 'menu', 'time', 'more', 'chevron-right', 'chevron-left', 'chevron-up', 'chevron-down', 'plus', 'cross', 'view-list', 'view-month', 'view-grid', 'image', 'alert-triangle', 'alert-circle', 'info', 'check-circle', 'x-circle', 'file', 'party', 'cookie', 'user', 'mic', 'browser', 'link-square'].map(function (n) {
     return h('div', {key: n, className: 'tile', style: {height: 38, background: 'var(--surface-neutral-100)', border: '1px solid var(--stroke-neutral-400)', color: 'var(--icon-default)'}}, h(Q.Icon, {name: n, size: 18})); })));
 
 viz('g6-event', null, row({gap: '10px 20px', flexWrap: 'wrap'}, ['qualys', 'webinar', 'industry', 'speaking', 'training'].map(function (e) { return h(Q.EventType, {key: e, type: e}); })));

@@ -2,11 +2,11 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-01",
+ "date": "2026-12-03",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "fa3806eebc280ff4c4ddd881976c5ec5f993ef57",
  "pr": null,
  "items": [
@@ -37,7 +37,7 @@
     },
     {
      "kind": "changed",
-     "text": "**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user` and `mic`, and `social-url`.",
+     "text": "**Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user`, `mic` and `browser`, `link-square` (a link out of a square), and `social-url`.",
      "was": "`download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `filter`, `menu`, `time`, `chevron-right|left|up|down`, `plus`, `cross`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the five `event-*` icons, the three `general-*` icons and the `social-*` icons."
     },
     {
@@ -211,7 +211,7 @@
    "notes": [
     {
      "kind": "changed",
-     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user and mic are drawn too, ready for new components.",
+     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user, mic, browser and link-square are drawn too, ready for new components.",
      "was": "**Utility icons** are the glyphs Flex's components are built with, drawn for Qualys and kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross and the calendar's view icons (list, month, grid)."
     },
     {
@@ -221,7 +221,7 @@
     },
     {
      "kind": "changed",
-     "text": "Picture: The 30 utility icons in a grid, line icons in the Hugeicons style: download and arrows, chevrons, view icons, the status icons, and info, image, more, user and mic."
+     "text": "Picture: The 32 utility icons in a grid, line icons in the Hugeicons style: download and arrows, chevrons, view icons, the status icons, and info, image, more, user, mic, browser and link-square."
     }
    ]
   },
@@ -346,6 +346,12 @@
   },
   {
    "type": "asset",
+   "action": "added",
+   "name": "icon-browser.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
    "action": "changed",
    "name": "icon-check-circle.svg",
    "group": "Icons"
@@ -420,6 +426,12 @@
    "type": "asset",
    "action": "added",
    "name": "icon-info.svg",
+   "group": "Icons"
+  },
+  {
+   "type": "asset",
+   "action": "added",
+   "name": "icon-link-square.svg",
    "group": "Icons"
   },
   {
@@ -515,9 +527,23 @@
  ],
  "shots": [],
  "v": 2,
+ "why": [
+  {
+   "about": "Icon",
+   "text": "the utility icons now use the Hugeicons style, so line weight stays consistent with the Hugeicons library at every size."
+  },
+  {
+   "about": "Utility icons",
+   "text": "redrawn as Hugeicons-style line icons with consistent line weight."
+  },
+  {
+   "about": "Nav",
+   "text": "the mobile menu icon is drawn at 24px to match the close button, now that it is a square line icon."
+  }
+ ],
  "headline": "Updated icons and social icons · Updated Icon and Nav · Updated 5 guides",
  "highlights": [
-  "Icons: 5 added, 25 updated",
+  "Icons: 7 added, 25 updated",
   "Social Icons: 1 updated",
   "Updated Icon and Nav",
   "Updated guides: 5, including Color, States and Motion and Buttons and Links"
