@@ -7,38 +7,35 @@
  "with": [],
  "approvedBy": [],
  "commits": 0,
- "base": "f947d64516dafbe0e0222db9a3b15f780eb6d13f",
+ "base": "5483ea01da4d0d5cb32df08d87eacd8b583a1065",
  "pr": null,
  "items": [
   {
    "type": "component",
    "action": "changed",
-   "name": "AccordionModule",
+   "name": "Nav",
    "what": [
     "look",
-    "props",
     "docs"
    ],
-   "weight": 12,
+   "weight": 2,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Media:** fills its column, up to 640px wide (`accordion-media-max`), at 273:230, with `radius-lg`; an image or a video. The two columns stay equal at every desktop width. On screens wider than 1440px the columns keep growing but the picture stops at 640px, against the outer edge (left for `media-left`, right for `media-right`). Supply images at least 640px wide.",
-     "was": "**Media:** up to 560px wide at 273:230 (546 × 460 in Figma), with `radius-lg`; an image or a video. Supply images no wider than 560px (the one usage note Figma gives)."
+     "text": "Role: Panel · Style: Hangs just below the bar's bottom border: square top corners, `radius-lg` bottom corners, `shadow-modal`",
+     "was": "Style: Hangs just below the bar's bottom border: square top corners, `radius-lg` bottom corners, `shadow-card`"
     },
     {
-     "kind": "added",
-     "text": "The split media frames draw the picture 546 × 460 beside a wider accordion, and Figma's usage note says to supply images no wider than 560px. Here the media and the accordion get equal columns, and the picture fills its column up to 640px (asked in review), so it doesn't get too wide on very wide screens."
+     "kind": "changed",
+     "text": "With `search` set and no `href` or `onClick`, the search icon opens a panel under the bar, like a menu: the width of the bar's content (up to 1440px), just below the bar's bottom border, bottom corners `radius-lg`, `shadow-modal`, 24px × 36px padding.",
+     "was": "With `search` set and no `href` or `onClick`, the search icon opens a panel under the bar, like a menu: the width of the bar's content (up to 1440px), just below the bar's bottom border, bottom corners `radius-lg`, `shadow-card`, 24px × 36px padding."
+    },
+    {
+     "kind": "changed",
+     "text": "**Shape:** the bar runs edge to edge with square corners. Menu panels hang straight off its bottom border, with no gap, and round only their bottom corners (`radius-lg`). They use `shadow-modal` (8px down, 32px blur, 12% black): the card shadow (5%) was too faint to tell the panel from the page behind it.",
+     "was": "**Shape:** the bar runs edge to edge with square corners. Menu panels hang straight off its bottom border, with no gap, and round only their bottom corners (`radius-lg`)."
     }
    ]
-  },
-  {
-   "type": "token",
-   "name": "accordion-media-max",
-   "family": "layout",
-   "usage": "The widest an Accordion Module's split media picture gets. It fills its half of the module up to 640px (its width on a 1440px screen); on wider screens the picture stays 640px, against the outer edge.",
-   "action": "added",
-   "to": "640px"
   },
   {
    "type": "site",
@@ -47,32 +44,11 @@
    "minor": true
   }
  ],
- "shots": [
-  {
-   "name": "AccordionModule",
-   "label": "Split media, left, fixed — one picture for every row; no heading: the media and the rows c",
-   "before": "changes/draft/AccordionModule-0-before.webp",
-   "after": "changes/draft/AccordionModule-0-after.webp"
-  },
-  {
-   "name": "AccordionModule",
-   "label": "Split media, left, dynamic — each row has its own picture, which changes as you open a row",
-   "before": "changes/draft/AccordionModule-1-before.webp",
-   "after": "changes/draft/AccordionModule-1-after.webp"
-  },
-  {
-   "name": "AccordionModule",
-   "label": "Split media, right, fixed",
-   "before": "changes/draft/AccordionModule-2-before.webp",
-   "after": "changes/draft/AccordionModule-2-after.webp",
-   "moreParts": 1
-  }
- ],
+ "shots": [],
  "v": 2,
- "headline": "New token: accordion-media-max · Updated AccordionModule",
+ "headline": "Updated Nav",
  "highlights": [
-  "Layout token added: accordion-media-max (640px)",
-  "Updated AccordionModule"
+  "Updated Nav"
  ],
  "minor": false
 }
