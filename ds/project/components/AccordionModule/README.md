@@ -18,7 +18,7 @@ The accordion module from the Figma Accordion Modules page: an Accordion as a pa
 - **Copy block (`split`):** eyebrow, 4px, heading, 16px, body in `paragraph-rg`, 32px, actions 8px apart. The Figma sets: a primary and a secondary Button; a primary Button and a TextLink (`tone="blue"`, with the arrow).
 - **Rows:** the standard Accordion (Drawer rows): Feature Icon, title, chevron; the open row shows its copy and a call to action. See Accordion and Drawer for sizes and limits (4 to 12 rows; every row has an icon or none).
 - **Row CTA:** a small primary Button. When the copy block already has a primary Button, and always in `list`, it is a TextLink instead (`tone="blue"`, with the arrow), so the module keeps one primary action. The module does this itself: a `{ label, href }` CTA is drawn as whichever applies, and a primary Button passed as a node is redrawn as the TextLink. Other nodes are left as given.
-- **Media:** up to 560px wide at 273:230 (546 × 460 in Figma), with `radius-lg`; an image or a video. Supply images no wider than 560px (the one usage note Figma gives).
+- **Media:** fills its column, up to 640px wide (`accordion-media-max`), at 273:230, with `radius-lg`; an image or a video. The two columns stay equal at every desktop width. On screens wider than 1440px the columns keep growing but the picture stops at 640px, against the outer edge (left for `media-left`, right for `media-right`). Supply images at least 640px wide.
 - **Fixed or dynamic media** (`media-left` and `media-right`):
   - **Fixed:** one `media` for the module. The picture stays the same whichever row is open. Use it when one image sums up the whole section.
   - **Dynamic:** give each row its own `media`. The picture changes to the open row's, fading in over the last one in 300ms (at once for people who prefer reduced motion). With every row closed, the last picture stays. A row without its own `media` shows the module's. Use it when each row has something to show: a screen, a diagram or a product view.
@@ -38,6 +38,7 @@ Do / Don't:
 Where this differs from the Figma frames:
 
 - The split frames draw the accordion 561px wide, 15px past the column; here it fills its column.
+- The split media frames draw the picture 546 × 460 beside a wider accordion, and Figma's usage note says to supply images no wider than 560px. Here the media and the accordion get equal columns, and the picture fills its column up to 640px (asked in review), so it doesn't get too wide on very wide screens.
 - The full-width desktop frame leaves 32px under the last row where the others leave 48px; 48px is used.
 - Split media (`media-left`, `media-right`) has no heading, as in the Figma frames: leave out `title`, and let the media and the row titles carry the section. The mobile frame for full width drops the heading too; it is kept there.
 - Mobile row titles are 16px in these frames and 18px on the Accordion page; 18px is used, as in Accordion.

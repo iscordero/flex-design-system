@@ -919,7 +919,7 @@ export interface AccordionModuleProps extends ModuleCopy {
   items: AccordionModuleItem[];
   /** 'list' only: tone of the Marker that slides to the open row (default 'default'); false hides it */
   marker?: 1 | 2 | 3 | 'default' | 'blue' | false;
-  /** media-left and media-right only; shown at 546 x 460 (max 560px wide). Fixed: it stays as rows open and close. With media on the rows, it fills in for a row without its own */
+  /** media-left and media-right only; fills its column (half the module) at 273:230, up to 640px wide (accordion-media-max). Fixed: it stays as rows open and close. With media on the rows, it fills in for a row without its own */
   media?: MediaProps | string | React.ReactElement;
   /** item id or index to start open; 'list' opens the first */
   defaultOpen?: string | number | Array<string | number>;
