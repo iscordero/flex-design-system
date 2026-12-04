@@ -10115,6 +10115,91 @@
    ],
    "minor": false,
    "order": 179632557100
+  },
+  {
+   "id": "f7af512",
+   "sha": "f7af51265538cb147ea2ec35c53175881cd64df4",
+   "date": "2026-12-04",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 7,
+    "url": "https://github.com/iscordero/flex-design-system/pull/7"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "AccordionModule",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 12,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Media:** fills its column, up to 640px wide (`accordion-media-max`), at 273:230, with `radius-lg`; an image or a video. The two columns stay equal at every desktop width. On screens wider than 1440px the columns keep growing but the picture stops at 640px, against the outer edge (left for `media-left`, right for `media-right`). Supply images at least 640px wide.",
+       "was": "**Media:** up to 560px wide at 273:230 (546 × 460 in Figma), with `radius-lg`; an image or a video. Supply images no wider than 560px (the one usage note Figma gives)."
+      },
+      {
+       "kind": "added",
+       "text": "The split media frames draw the picture 546 × 460 beside a wider accordion, and Figma's usage note says to supply images no wider than 560px. Here the media and the accordion get equal columns, and the picture fills its column up to 640px (asked in review), so it doesn't get too wide on very wide screens."
+      }
+     ]
+    },
+    {
+     "type": "token",
+     "name": "accordion-media-max",
+     "family": "layout",
+     "usage": "The widest an Accordion Module's split media picture gets. It fills its half of the module up to 640px (its width on a 1440px screen); on wider screens the picture stays 640px, against the outer edge.",
+     "action": "added",
+     "to": "640px"
+    }
+   ],
+   "shots": [
+    {
+     "name": "AccordionModule",
+     "label": "Split media, left, fixed — one picture for every row; no heading: the media and the rows c",
+     "before": "changes/f7af512/AccordionModule-0-before.webp",
+     "after": "changes/f7af512/AccordionModule-0-after.webp"
+    },
+    {
+     "name": "AccordionModule",
+     "label": "Split media, left, dynamic — each row has its own picture, which changes as you open a row",
+     "before": "changes/f7af512/AccordionModule-1-before.webp",
+     "after": "changes/f7af512/AccordionModule-1-after.webp"
+    },
+    {
+     "name": "AccordionModule",
+     "label": "Split media, right, fixed",
+     "before": "changes/f7af512/AccordionModule-2-before.webp",
+     "after": "changes/f7af512/AccordionModule-2-after.webp",
+     "moreParts": 1
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "AccordionModule",
+     "text": "The media and accordion columns should be the same width, with a max width on the picture so it doesn't get too wide on ultra-wide screens."
+    },
+    {
+     "about": "accordion-media-max",
+     "text": "Caps the split media picture at 640px, its width on a 1440px screen, so it stops growing on wider screens."
+    }
+   ],
+   "headline": "New token: accordion-media-max · Updated AccordionModule",
+   "highlights": [
+    "Layout token added: accordion-media-max (640px)",
+    "Updated AccordionModule"
+   ],
+   "minor": false,
+   "order": 179641219400
   }
  ]
 }
