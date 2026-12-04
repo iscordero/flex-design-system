@@ -10200,6 +10200,63 @@
    ],
    "minor": false,
    "order": 179641219400
+  },
+  {
+   "id": "7c14eb6",
+   "sha": "7c14eb6857a379213acce1a9637fc1f6e763f299",
+   "date": "2026-12-04",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 8,
+    "url": "https://github.com/iscordero/flex-design-system/pull/8"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Nav",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 2,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Role: Panel · Style: Hangs just below the bar's bottom border: square top corners, `radius-lg` bottom corners, `shadow-modal`",
+       "was": "Style: Hangs just below the bar's bottom border: square top corners, `radius-lg` bottom corners, `shadow-card`"
+      },
+      {
+       "kind": "changed",
+       "text": "With `search` set and no `href` or `onClick`, the search icon opens a panel under the bar, like a menu: the width of the bar's content (up to 1440px), just below the bar's bottom border, bottom corners `radius-lg`, `shadow-modal`, 24px × 36px padding.",
+       "was": "With `search` set and no `href` or `onClick`, the search icon opens a panel under the bar, like a menu: the width of the bar's content (up to 1440px), just below the bar's bottom border, bottom corners `radius-lg`, `shadow-card`, 24px × 36px padding."
+      },
+      {
+       "kind": "changed",
+       "text": "**Shape:** the bar runs edge to edge with square corners. Menu panels hang straight off its bottom border, with no gap, and round only their bottom corners (`radius-lg`). They use `shadow-modal` (8px down, 32px blur, 12% black): the card shadow (5%) was too faint to tell the panel from the page behind it.",
+       "was": "**Shape:** the bar runs edge to edge with square corners. Menu panels hang straight off its bottom border, with no gap, and round only their bottom corners (`radius-lg`)."
+      }
+     ]
+    }
+   ],
+   "shots": [],
+   "v": 2,
+   "why": [
+    {
+     "about": "Nav",
+     "text": "The mega menu's shadow was too faint to tell the panel from the page behind it, so the menu panels now use shadow-modal (12% black) in place of the 5% card shadow."
+    }
+   ],
+   "headline": "Updated Nav",
+   "highlights": [
+    "Updated Nav"
+   ],
+   "minor": false,
+   "order": 179641447300
   }
  ]
 }
