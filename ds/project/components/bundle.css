@@ -1301,9 +1301,9 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-tabmod .q-copy__body, .q-tabmod .q-copy__actions { margin-top: var(--spacing-xl); }
 
 /* ── Accordion module (Figma: Accordion Modules) ── */
-/* An Accordion as a section: under a heading, beside a copy block or media (two equal columns, 48px apart), or as a list with the open item beside it */
-.q-accmod__row { display: flex; align-items: flex-start; gap: var(--spacing-4xl); }
-.q-accmod__row > * { flex: 1 1 0; min-width: 0; }
+/* An Accordion as a section: under a heading, beside a copy block or media (two equal columns, 48px apart, at every desktop width), or as a list with the open item beside it */
+.q-accmod__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--spacing-4xl); }
+.q-accmod__row > * { min-width: 0; }
 .q-accmod__main > .q-copy + .q-accordion, .q-accmod__main > .q-copy + .q-accmod__list { margin-top: var(--spacing-3xl); }
 .q-accmod__list { position: relative; }
 .q-accmod .q-accmod__marker { display: none; }
@@ -1312,7 +1312,8 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-accmod .q-copy__body { margin-top: var(--spacing-rg); }
 .q-accmod .q-drawer__text > p { margin-bottom: 0; }
 .q-accmod .q-drawer__text > p + p { margin-top: 1.3em; }
-.q-accmod__media { max-width: 560px; }
+/* Media fills its column up to accordion-media-max (640px, its width on a 1440px screen); on wider screens the column keeps growing and the picture stays 640px */
+.q-accmod__media { width: 100%; max-width: var(--accordion-media-max, 640px); }
 .q-accmod__media .q-media { aspect-ratio: 273 / 230; }
 .q-accmod__media .q-media--video { aspect-ratio: 16 / 9; }
 /* Dynamic media: every row's picture is stacked in one frame; the open row's fades in over the last one (300ms). */
@@ -1323,6 +1324,8 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-accmod__inline { display: none; }
 @media (prefers-reduced-motion: reduce) { .q-accmod__frame, .q-accmod__frame.is-active { transition: none; animation: none; } }
 @container (min-width: 1024px) {
+  /* Media right: a picture narrower than its column sits against the outer (right) edge, in line with the modules above and below */
+  .q-accmod--media-right .q-accmod__row > .q-accmod__media { justify-self: end; }
   /* List: the rows on the left, the open item's content on the right. The last grid row takes any extra height so the rows keep their size. */
   .q-accmod--list .q-accordion { display: grid; grid-template-columns: minmax(0, 558fr) minmax(0, 526fr); grid-template-rows: repeat(var(--q-accmod-n, 1), auto) 1fr; column-gap: var(--spacing-5xl); }
   .q-accmod--list .q-drawer { display: contents; }
@@ -1345,8 +1348,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-accmod--list .q-drawer__body { padding: 0; }
 }
 @container (max-width: 1023px) {
-  .q-accmod__row { flex-direction: column; align-items: stretch; gap: var(--spacing-xl); }
-  .q-accmod__row > * { flex: none; }
+  .q-accmod__row { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-xl); }
   .q-accmod__main > .q-copy + .q-accordion, .q-accmod__main > .q-copy + .q-accmod__list { margin-top: var(--spacing-xl); }
   /* The Drawer's own tablet and mobile rows, by the module's width as well as the window's */
   .q-accmod .q-drawer__head { min-height: 47px; padding: calc(var(--spacing-xs) - 1px) 0; }

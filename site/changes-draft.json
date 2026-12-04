@@ -2,12 +2,12 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 4,
- "base": "413dec559b2d9175c4e85271fc10343bb50afad9",
+ "commits": 0,
+ "base": "f947d64516dafbe0e0222db9a3b15f780eb6d13f",
  "pr": null,
  "items": [
   {
@@ -16,499 +16,29 @@
    "name": "AccordionModule",
    "what": [
     "look",
-    "docs"
-   ],
-   "weight": 4,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Copy block (`split`):** eyebrow, 4px, heading, 16px, body in `paragraph-rg`, 32px, actions 8px apart. The Figma sets: a primary and a secondary Button; a primary Button and a TextLink (`tone=\"blue\"`, with the arrow).",
-     "was": "**Copy block (`split`):** eyebrow, 4px, heading, 16px, body in `paragraph-rg`, 32px, actions 8px apart. The Figma sets: a primary and a secondary Button; a primary Button and a TextLink (`tone=\"neutral\"`, with the arrow)."
-    },
-    {
-     "kind": "changed",
-     "text": "**Row CTA:** a small primary Button. When the copy block already has a primary Button, and always in `list`, it is a TextLink instead (`tone=\"blue\"`, with the arrow), so the module keeps one primary action. The module does this itself: a `{ label, href }` CTA is drawn as whichever applies, and a primary Button passed as a node is redrawn as the TextLink. Other nodes are left as given.",
-     "was": "**Row CTA:** a small primary Button. When the copy block already has a primary Button, and always in `list`, it is a TextLink instead (`tone=\"neutral\"`, with the arrow: charcoal label, blue arrow), so the module keeps one primary action. The module does this itself: a `{ label, href }` CTA is drawn as whichever applies, and a primary Button passed as a node is redrawn as the TextLink. Other nodes are left as given."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "AlertDialog",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Tones:** `destructive` (red bar, warning triangle), `warning` (amber bar, ! in a circle), `info` (blue bar, an i in a circle). The icon sits in a 50px disc on a 10% tint of the same color.",
-     "was": "**Tones:** `destructive` (red bar, warning triangle), `warning` (amber bar), `info` (blue bar). The icon sits in a 50px disc on a 10% tint of the same color."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "AppGrid",
-   "what": [
-    "look",
     "props",
     "docs"
    ],
-   "weight": 18,
+   "weight": 12,
    "notes": [
     {
      "kind": "changed",
-     "text": "The app suite: one card per product family, each with its icon, name and an optional subtext over a blue rule, and its apps listed as links. An optional copy block (title, paragraph, text link) sits above the cards. The copy is centered (left-aligned on phones); the cards are centered or left-aligned.",
-     "was": "The app suite: one card per product family, each with its icon, name and an optional subtext over a blue rule, and its apps listed as links. An optional copy block (title, paragraph, text link) sits above the cards. Everything is centered, or left-aligned."
-    },
-    {
-     "kind": "changed",
-     "text": "**Alignment:** `align=\"center\"` (default) centers each card's icon, name and subtext. `align=\"left\"` sets them on the left, the icon over the name and subtext at the card's left padding. The copy above stays centered either way, so the heading sits in the same place whichever the cards use. The apps and the rule are the same either way.",
-     "was": "**Alignment:** `align=\"center\"` (default) centers the copy over the cards and each card's icon, name and subtext. `align=\"left\"` sets them all on the left: the copy lines up with the left edge of the first card, and in each card the icon sits over the name and subtext at the card's left padding. Use it where the sections around it are left-aligned. The apps and the rule are the same either way."
-    },
-    {
-     "kind": "changed",
-     "text": "**Mobile:** one card per row. The icon (48px) sits left of the family name and subtext, which are left-aligned; the icon is centered on the name, or lines up with its top when there is a subtext. The copy above the cards is left-aligned on phones, link included, whatever `align` says.",
-     "was": "**Mobile:** one card per row. The icon (48px) sits left of the family name and subtext, which are left-aligned; the icon is centered on the name, or lines up with its top when there is a subtext. The copy keeps its alignment: centered copy stays centered, left-aligned copy stays left, link included."
+     "text": "**Media:** fills its column, up to 640px wide (`accordion-media-max`), at 273:230, with `radius-lg`; an image or a video. The two columns stay equal at every desktop width. On screens wider than 1440px the columns keep growing but the picture stops at 640px, against the outer edge (left for `media-left`, right for `media-right`). Supply images at least 640px wide.",
+     "was": "**Media:** up to 560px wide at 273:230 (546 × 460 in Figma), with `radius-lg`; an image or a video. Supply images no wider than 560px (the one usage note Figma gives)."
     },
     {
      "kind": "added",
-     "text": "Do pick the cards' alignment for the content: centered for short names and subtexts, left-aligned when they run to several lines."
-    },
-    {
-     "kind": "removed",
-     "text": "Do match the alignment of the sections around it: centered under a centered hero, left-aligned among left-aligned modules."
+     "text": "The split media frames draw the picture 546 × 460 beside a wider accordion, and Figma's usage note says to supply images no wider than 560px. Here the media and the accordion get equal columns, and the picture fills its column up to 640px (asked in review), so it doesn't get too wide on very wide screens."
     }
    ]
   },
   {
-   "type": "component",
-   "action": "changed",
-   "name": "Breadcrumbs",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 2,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Deep trails:** with more than four levels the middle ones fold behind a three-dot button (the `more` icon, 16px), leaving the root and the last two: Home › ⋯ › Category › Current. Pressing the dots opens the full trail. `maxItems` changes the limit; `0` never folds.",
-     "was": "**Deep trails:** with more than four levels the middle ones fold behind \"…\", leaving the root and the last two: Home › … › Category › Current. Pressing the dots opens the full trail. `maxItems` changes the limit; `0` never folds."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Carousel",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 22,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a blue TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. A `link` without a `title` still sits top right, above the cards (on phones, at the left). The heading also names the carousel for screen readers when there is no `label`.",
-     "was": "**Heading:** `title` puts a heading over the cards in `h2` (SemiBold 38px, 740px wide at most) on the content column, 100px from the top of the section. `link` (`\"View All Resources\"` or `{ label, href }`) adds a neutral TextLink with an arrow at its right, on the heading's last line; on phones it wraps under the heading. The cards start 32px below. A `link` without a `title` sits at the left end of the controls row instead, opposite the progress bar and buttons (on phones, centered under the buttons). The heading also names the carousel for screen readers when there is no `label`."
-    },
-    {
-     "kind": "changed",
-     "text": "**Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 20px chevron each (the `md` size, 1.5px stroke). The one that can't go further fades to 40%.",
-     "was": "**Buttons:** 48px, `radius-rg`, white with a hairline and a soft shadow, a 16px chevron each. The one that can't go further fades to 40%."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Drawer",
-   "what": [
-    "look"
-   ],
-   "weight": 4,
-   "follows": [
-    "Icon",
-    "TextLink"
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "EventCalendar",
-   "what": [
-    "look"
-   ],
-   "weight": 0,
-   "follows": [
-    "EventType",
-    "Icon"
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "EventType",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "type: `speaking` · Icon color: `event-speaking` (#6C49D1), the `mic` line icon",
-     "was": "Icon color: `event-speaking` (#6C49D1)"
-    },
-    {
-     "kind": "added",
-     "text": "Notes:"
-    },
-    {
-     "kind": "added",
-     "text": "Speaking Engagement uses the `mic` line icon (Hugeicons style); the other four types still use their filled marks, until those are redrawn the same way."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "ExamplePage",
-   "what": [
-    "look"
-   ],
-   "weight": 4,
-   "follows": [
-    "AccordionModule",
-    "Carousel",
-    "GeneralContent",
-    "TabModule",
-    "TestimonialCarousel",
-    "TextLink"
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "GeneralContent",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 2,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Actions**, 8px apart, in any of the four Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone=\"blue\"`, with the arrow); or the TextLink alone.",
-     "was": "**Actions**, 8px apart, in any of the four Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone=\"neutral\"`, with the arrow); or the TextLink alone."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Icon",
-   "what": [
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "added",
-     "text": "Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components."
-    },
-    {
-     "kind": "added",
-     "text": "Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders."
-    },
-    {
-     "kind": "removed",
-     "text": "`info`, `image`, `user`, `mic`, `more`, `browser` and `link-square` are drawn and ready, but no component uses them yet: information messages use `alert-circle`, the empty avatar and media placeholder keep their filled glyphs, Speaking Engagement keeps its event icon, collapsed breadcrumbs show a typed \"…\", and links that leave the site use `outlink`."
-    }
-   ],
-   "minor": true
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "NotificationBar",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Types:** `info` (blue, an i in a circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link).",
-     "was": "**Types:** `info` (blue circle), `success` (green tick), `warning` (amber triangle), `promo` (party icon, usually with a link)."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TabModule",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 2,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Copy:** the heading in `h2` (SemiBold 38px), 24px, the body in `paragraph-rg`, 24px, the actions, 8px apart. The Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone=\"blue\"`, with the arrow).",
-     "was": "**Copy:** the heading in `h2` (SemiBold 38px), 24px, the body in `paragraph-rg`, 24px, the actions, 8px apart. The Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone=\"neutral\"`, with the arrow)."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TestimonialCard",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 3,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it top right, above the cards, with or without a heading. The card's own link stays \"Read the Story\".",
-     "was": "**More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it at the right of the heading, or under the cards at the left when there is no heading. The card's own link stays \"Read the Story\"."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TestimonialCarousel",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 21,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**More success stories:** `link` (`\"Read More Success Stories\"` or `{ label, href }`) adds a blue TextLink with the arrow that leads to all the customer stories. It always sits top right, above the cards, like Carousel's View All link: at the right of the heading, on its last line, or on its own when there is no heading. On phones it sits at the left, under the heading if there is one. One link per module; each card keeps its own \"Read the Story\" link.",
-     "was": "**More success stories:** `link` (`\"Read More Success Stories\"` or `{ label, href }`) adds a neutral TextLink with the arrow that leads to all the customer stories. Where it goes depends on the heading:"
-    },
-    {
-     "kind": "changed",
-     "text": "With one or two items there is nothing to scroll to, so the module drops the carousel. The cards share one row and fill the content column (two at half width each, 24px apart; one at the full width), with no progress bar or buttons, and 100px above and below. A heading and its link, or the link alone, sit above the cards as in the carousel. Each card keeps its size (`lg`, `sm` or `video`) and its height matches the tallest. On phones the cards stack, 16px apart. Three or more quotes always use the carousel.",
-     "was": "With one or two items there is nothing to scroll to, so the module drops the carousel. The cards share one row and fill the content column (two at half width each, 24px apart; one at the full width), with no progress bar or buttons, and 100px above and below. A heading and its link sit above the cards as in the carousel; a link without a heading sits 36px under the cards, at the left (centered on phones). Each card keeps its size (`lg`, `sm` or `video`) and its height matches the tallest. On phones the cards stack, 16px apart. Three or more quotes always use the carousel."
-    },
-    {
-     "kind": "removed",
-     "text": "**With a heading:** at the right of the heading, on its last line, like Carousel's View All link. On phones it wraps under the heading."
-    },
-    {
-     "kind": "removed",
-     "text": "**Without a heading:** under the cards, at the left end of the controls row, opposite the progress bar and buttons. On phones it sits centered under the buttons."
-    },
-    {
-     "kind": "removed",
-     "text": "One link per module; each card keeps its own \"Read the Story\" link."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TextLink",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 6,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Tone: `blue` · Use: With the arrow, every text link call to action: the CTA that ends a card (Card, ResourceCard, TestimonialCard, HoverCard), the View All link of a carousel, the link under a module's copy block, accordion rows, banners and modals. Without it, functional clickable elements such as filters.",
-     "was": "Use: Functional clickable elements such as filters; with an arrow, the CTA that ends a card (Card, ResourceCard, TestimonialCard, HoverCard) and CTAs in banners, modals and dense text."
-    },
-    {
-     "kind": "changed",
-     "text": "Tone: `neutral` · Color: `text-primary` label, `qualys-blue` arrow · Use: Retired for calls to action (December 2026): use `blue`. Kept for existing pages and quiet dismiss links such as ExitIntent's \"No Thanks\".",
-     "was": "Color: `text-primary` label, `qualys-blue` arrow (use with `arrow`) · Use: Lesser CTAs in small modules that aren't cards, such as an accordion row or a copy block."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Toast",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, an i in a circle, the default).",
-     "was": "**Status:** `success` (green, tick), `warning` (amber), `error` (red, cross in a circle), `info` (blue, the default)."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Say where it goes",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Say where it goes",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Do: the link is on the words Hero Group. Do not: a link on the words click here."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Links as navigation",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Links as navigation",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Two lists of links used as navigation; the hovered link shows a blue arrow."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Text link buttons",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Text link buttons",
-   "action": "changed",
-   "notes": [
-    {
-     "kind": "added",
-     "text": "**It's blue.** A text link call to action is always the blue text link with its arrow: the one that ends a card (Card, ResourceCard, TestimonialCard, HoverCard), a carousel's View All link, the link under a module's copy block (Explore the Platform) and an accordion row's Learn More. The charcoal text link is retired for calls to action, so links read the same everywhere."
-    },
-    {
-     "kind": "removed",
-     "text": "**On cards, it's blue.** The call to action that ends a card (Card, ResourceCard, TestimonialCard, HoverCard) is always the blue text link with its arrow, never the neutral one, so links read the same across every row of cards."
-    }
-   ],
-   "minor": true
-  },
-  {
-   "type": "guide",
-   "name": "Outside the paragraph",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Outside the paragraph",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Do: a card with a text link button at its foot. Do not: a text link button with its arrow inside a sentence."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Utility",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Utility",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Four status discs, each an icon on a 10% tint: green success, amber warning, red error, blue info."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Tags",
-   "guide": "Color",
-   "gid": "guide-2",
-   "section": "Tags",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: Badges in their eight status tones, from Critical to Accepted Risk, and the blue New badge; the three flag tiers; the markers in the flag colors plus a blue one; the five event types; and a default and a selected filter chip."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Utility icons",
-   "guide": "Icons and Logos",
-   "gid": "guide-6",
-   "section": "Utility icons",
-   "action": "changed",
-   "wording": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Mic marks Speaking Engagement and more is the collapsed breadcrumbs button; image, user, browser and link-square are ready for new components. Placeholder images (the empty avatar and media) keep their filled glyphs.",
-     "was": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Image, user, mic, browser and link-square are drawn too, ready for new components."
-    },
-    {
-     "kind": "changed",
-     "text": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning and destructive), alert-circle (warning), info (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. They always use their status color and always sit beside text that says the same thing.",
-     "was": "**Status icons** are utility icons that carry a status in dialogs, toasts and the notification bar: alert-triangle (warning), alert-circle (information), check-circle (success), x-circle (error), plus file, party and cookie for their own dialogs. An info icon (an i in a circle) is drawn too, but components still use alert-circle for information. They always use their status color and always sit beside text that says the same thing."
-    }
-   ],
-   "minor": true
-  },
-  {
-   "type": "guide",
-   "name": "Event icons",
-   "guide": "Icons and Logos",
-   "gid": "guide-6",
-   "section": "Event icons",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Event icons** tell the five event types apart: Qualys Event, Webinar, Industry Event, Speaking Engagement and Training. They are filled marks (Speaking Engagement is now the mic line icon; the others are to follow), 24px, each in its own `event-*` color (Qualys Red, Qualys Blue, Charcoal, purple, Asphalt), the same colors the calendar uses.",
-     "was": "**Event icons** tell the five event types apart: Qualys Event, Webinar, Industry Event, Speaking Engagement and Training. They are filled marks, 24px, each in its own `event-*` color (Qualys Red, Qualys Blue, Charcoal, purple, Asphalt), the same colors the calendar uses."
-    },
-    {
-     "kind": "changed",
-     "text": "Picture: The five event types, each icon beside its label: Qualys Event, Webinar, Industry Event, Speaking Engagement, Training."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Toasts",
-   "guide": "States and Motion",
-   "gid": "guide-5",
-   "section": "Toasts",
-   "action": "changed",
-   "big": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Picture: How long toasts stay: success and info 5 seconds, warning 8 seconds, error until dismissed."
-    }
-   ]
+   "type": "token",
+   "name": "accordion-media-max",
+   "family": "layout",
+   "usage": "The widest an Accordion Module's split media picture gets. It fills its half of the module up to 640px (its width on a 1440px screen); on wider screens the picture stays 640px, against the outer edge.",
+   "action": "added",
+   "to": "640px"
   },
   {
    "type": "site",
@@ -519,185 +49,30 @@
  ],
  "shots": [
   {
-   "name": "Carousel",
-   "label": "With a heading and a View All link",
-   "before": "changes/draft/Carousel-0-before.webp",
-   "after": "changes/draft/Carousel-0-after.webp"
-  },
-  {
-   "name": "Carousel",
-   "label": "Mobile",
-   "before": "changes/draft/Carousel-1-before.webp",
-   "after": "changes/draft/Carousel-1-after.webp"
-  },
-  {
-   "name": "TestimonialCarousel",
-   "label": "More success stories, with a heading: the link sits top right, at the right of the heading",
-   "before": "changes/draft/TestimonialCarousel-0-before.webp",
-   "after": "changes/draft/TestimonialCarousel-0-after.webp"
-  },
-  {
-   "name": "TestimonialCarousel",
-   "label": "More success stories, no heading: the link still sits top right, like View All Resources",
-   "before": "changes/draft/TestimonialCarousel-1-before.webp",
-   "after": "changes/draft/TestimonialCarousel-1-after.webp"
-  },
-  {
-   "name": "TestimonialCarousel",
-   "label": "Two quotes: no carousel, the cards fill the row; the link sits top right",
-   "before": "changes/draft/TestimonialCarousel-2-before.webp",
-   "after": "changes/draft/TestimonialCarousel-2-after.webp",
-   "moreParts": 1
-  },
-  {
-   "name": "AppGrid",
-   "label": "Centered, with a subtext in each card (hover an app)",
-   "before": "changes/draft/AppGrid-0-before.webp",
-   "after": "changes/draft/AppGrid-0-after.webp"
-  },
-  {
-   "name": "AppGrid",
-   "label": "Centered, no subtext (default)",
-   "before": "changes/draft/AppGrid-1-before.webp",
-   "after": "changes/draft/AppGrid-1-after.webp"
-  },
-  {
-   "name": "AppGrid",
-   "label": "Left-aligned cards, with a subtext; the copy above stays centered",
-   "new": true,
-   "after": "changes/draft/AppGrid-2-after.webp",
-   "moreParts": 2
-  },
-  {
-   "name": "AppGrid",
-   "label": "Left-aligned, with a subtext in each card",
-   "before": "changes/draft/AppGrid-90-before.webp",
-   "removed": true
-  },
-  {
-   "name": "TextLink",
-   "label": "Text link buttons",
-   "before": "changes/draft/TextLink-0-before.webp",
-   "after": "changes/draft/TextLink-0-after.webp"
-  },
-  {
    "name": "AccordionModule",
-   "label": "Split content — the copy block has the primary Button, so rows end in a TextLink",
+   "label": "Split media, left, fixed — one picture for every row; no heading: the media and the rows c",
    "before": "changes/draft/AccordionModule-0-before.webp",
    "after": "changes/draft/AccordionModule-0-after.webp"
   },
   {
    "name": "AccordionModule",
-   "label": "List — a blue Marker slides to the open row, which also keeps the arrow; hover tints a row",
+   "label": "Split media, left, dynamic — each row has its own picture, which changes as you open a row",
    "before": "changes/draft/AccordionModule-1-before.webp",
    "after": "changes/draft/AccordionModule-1-after.webp"
   },
   {
    "name": "AccordionModule",
-   "label": "Mobile — split content, media left (fixed), media right (fixed), list, and dynamic media, ",
+   "label": "Split media, right, fixed",
    "before": "changes/draft/AccordionModule-2-before.webp",
-   "after": "changes/draft/AccordionModule-2-after.webp"
-  },
-  {
-   "name": "GeneralContent",
-   "label": "Video right · primary and tertiary",
-   "before": "changes/draft/GeneralContent-0-before.webp",
-   "after": "changes/draft/GeneralContent-0-after.webp"
-  },
-  {
-   "name": "GeneralContent",
-   "label": "Video left · tertiary only",
-   "before": "changes/draft/GeneralContent-1-before.webp",
-   "after": "changes/draft/GeneralContent-1-after.webp"
-  },
-  {
-   "name": "GeneralContent",
-   "label": "Mobile",
-   "before": "changes/draft/GeneralContent-2-before.webp",
-   "after": "changes/draft/GeneralContent-2-after.webp"
-  },
-  {
-   "name": "TabModule",
-   "label": "Mobile",
-   "before": "changes/draft/TabModule-0-before.webp",
-   "after": "changes/draft/TabModule-0-after.webp"
-  },
-  {
-   "name": "Drawer",
-   "label": "With icon and button / Text only, with a text link",
-   "before": "changes/draft/Drawer-0-before.webp",
-   "after": "changes/draft/Drawer-0-after.webp"
-  },
-  {
-   "name": "Drawer",
-   "label": "Mobile — 375px screen, 16px page margins: 48px rows, 24px icon, no side padding",
-   "before": "changes/draft/Drawer-1-before.webp",
-   "after": "changes/draft/Drawer-1-after.webp"
-  },
-  {
-   "name": "ExamplePage",
-   "label": "",
-   "before": "changes/draft/ExamplePage-0-before.webp",
-   "after": "changes/draft/ExamplePage-0-after.webp"
-  },
-  {
-   "name": "EventCalendar",
-   "label": "List view",
-   "before": "changes/draft/EventCalendar-0-before.webp",
-   "after": "changes/draft/EventCalendar-0-after.webp"
+   "after": "changes/draft/AccordionModule-2-after.webp",
+   "moreParts": 1
   }
  ],
  "v": 2,
- "why": [
-  {
-   "about": "Toast",
-   "text": "information messages now use the info icon, so they read apart from warnings."
-  },
-  {
-   "about": "AlertDialog",
-   "text": "the info tone now uses the info icon, so it reads apart from warnings."
-  },
-  {
-   "about": "NotificationBar",
-   "text": "info bars now use the info icon, so they read apart from warnings."
-  },
-  {
-   "about": "Breadcrumbs",
-   "text": "the collapsed levels now sit behind the three-dot icon from the line set."
-  },
-  {
-   "about": "EventType",
-   "text": "Speaking Engagement now uses the mic line icon from the Hugeicons-style set."
-  },
-  {
-   "about": "Carousel",
-   "text": "the arrows are 20px, since the Hugeicons-style chevrons read lighter at 16px."
-  },
-  {
-   "about": "Carousel",
-   "text": "the View All link uses the blue text link, like every text link call to action."
-  },
-  {
-   "about": "TextLink",
-   "text": "every text link call to action uses the blue text link; the charcoal one is retired for calls to action."
-  },
-  {
-   "about": "TestimonialCarousel",
-   "text": "the More Success Stories link always sits top right, consistent with View All Resources."
-  },
-  {
-   "about": "AppGrid",
-   "text": "the copy stays centered whatever the cards' alignment, so it keeps one position; on phones it is left-aligned."
-  },
-  {
-   "about": "AccordionModule",
-   "text": "row calls to action use the blue text link."
-  }
- ],
- "headline": "Updated 16 components · Updated 4 guides",
+ "headline": "New token: accordion-media-max · Updated AccordionModule",
  "highlights": [
-  "Updated components: 16, including Carousel, TestimonialCarousel and AppGrid",
-  "Updated guides: 4, including Buttons and Links, Color and Icons and Logos"
+  "Layout token added: accordion-media-max (640px)",
+  "Updated AccordionModule"
  ],
  "minor": false
 }
