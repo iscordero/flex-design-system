@@ -12,7 +12,7 @@ Three tiers, from most to least important. Tier 1, primary, drives business outc
 
 ### Tier 1: primary (conversion)
 
-Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker red on hover, gray when disabled. Large or small, never next to another primary. An icon is optional and only for a universal action, such as Download or Book a Meeting.
+Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker red on hover, gray when disabled. Large or small, never next to another primary. An icon is optional and only for a universal action, such as Download, Book a Meeting or playing a video.
 
 | Label | Icon |
 | --- | --- |
@@ -31,6 +31,9 @@ Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker
 | Contact Us | Yes |
 | Save | Yes |
 | Request a Call / Email | Yes |
+| Watch Video / See It in Action | Yes, the play icon |
+
+A primary button that plays a video carries the play icon at its right: the same triangle as the play button on the video. Use "Watch Video" for a recording and "See It in Action" for a product demo. It can also stand on the video itself, in place of the white play disc, when watching is the main action of the section (see Media).
 
 ### Tier 2: secondary (supportive)
 

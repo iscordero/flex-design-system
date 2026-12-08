@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
 /** Names in the Qualys utility icon set. download and the arrows come from the Figma Buttons sheet; chevrons, check and search from the Inputs sheet; event-* from the Tagging System (24px, colored by EventType); time and general-* from the Cards page (general-* are 56 x 43: size sets the height). */
-export type IconName = 'download' | 'arrow-right' | 'arrow-left' | 'outlink' | 'search' | 'check' | 'filter' | 'menu' | 'time' | 'general-events' | 'general-webinar' | 'general-resource' | 'social-linkedin' | 'social-x' | 'social-facebook' | 'social-instagram' | 'social-vimeo' | 'social-youtube' | 'social-url' | 'event-qualys' | 'event-webinar' | 'event-industry' | 'event-speaking' | 'event-training' | 'chevron-right' | 'chevron-left' | 'chevron-up' | 'chevron-down' | 'plus' | 'cross' | 'view-list' | 'view-month' | 'view-grid' | 'alert-triangle' | 'alert-circle' | 'check-circle' | 'x-circle' | 'file' | 'party' | 'cookie' | 'info' | 'image' | 'user' | 'mic' | 'more' | 'browser' | 'link-square';
+export type IconName = 'download' | 'arrow-right' | 'arrow-left' | 'outlink' | 'search' | 'check' | 'filter' | 'menu' | 'time' | 'general-events' | 'general-webinar' | 'general-resource' | 'social-linkedin' | 'social-x' | 'social-facebook' | 'social-instagram' | 'social-vimeo' | 'social-youtube' | 'social-url' | 'event-qualys' | 'event-webinar' | 'event-industry' | 'event-speaking' | 'event-training' | 'chevron-right' | 'chevron-left' | 'chevron-up' | 'chevron-down' | 'plus' | 'cross' | 'view-list' | 'view-month' | 'view-grid' | 'alert-triangle' | 'alert-circle' | 'check-circle' | 'x-circle' | 'file' | 'party' | 'cookie' | 'info' | 'image' | 'user' | 'mic' | 'more' | 'browser' | 'link-square' | 'play';
 
 /** A Hugeicons drawing as exported by @hugeicons/core-free-icons, e.g. `import { Alert01Icon } from '@hugeicons/core-free-icons'`. */
 export type HugeiconData = ReadonlyArray<readonly [string, Record<string, string | number>]>;
@@ -33,7 +33,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   href?: string;
   /** e.g. 'download' */
   iconLeft?: IconName | React.ReactNode;
-  /** e.g. 'arrow-right' */
+  /** e.g. 'arrow-right', or 'play' on a button that plays a video ("Watch Video", "See It in Action") */
   iconRight?: IconName | React.ReactNode;
   disabled?: boolean;
   children?: React.ReactNode;
@@ -809,9 +809,13 @@ export interface MediaProps {
   poster?: string;
   /** called when play is pressed; call event.preventDefault() to stop the inline player */
   onPlay?: (event: React.MouseEvent) => void;
-  /** accessible name of the play button, default "Play video" */
+  /** the play button: 'disc' (default) is the 64px white disc; 'button' is the large primary Button with a label and the play icon */
+  playVariant?: 'disc' | 'button';
+  /** the disc's accessible name, default "Play video"; with playVariant="button" the label on the button, default "Watch Video" */
   playLabel?: string;
-  /** CSS aspect-ratio, for example "16 / 9" */
+  /** how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height. A video always covers. */
+  fit?: 'cover' | 'width';
+  /** CSS aspect-ratio, for example "16 / 9"; not used with fit="width" */
   ratio?: string | number;
   style?: React.CSSProperties;
   className?: string;

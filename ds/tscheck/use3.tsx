@@ -15,3 +15,6 @@ export const h2 = [<SpeakerList speakers={[{ name: 'A', role: 'B', image: 'a.jpg
   <StatCard tone="plain" value="99" suffix="%" label="L" />, <Stats layout="cards" tone="plain" items={[{ value: 1, label: 'a' }]} />,
   <Carousel title="Latest" link={{ label: 'View All', href: '#' }}><div /></Carousel>,
   <Form submitted success={{ title: 'Done', message: 'm', actionLabel: 'Download', href: '#' }} fields={[]} />];
+import { Media, Button, Icon, GeneralContent } from './qualys';
+export const media = [<Media src="a.png" alt="A dashboard" fit="width" />, <Media video="v.mp4" poster="p.jpg" playVariant="button" playLabel="See It in Action" />,
+  <Button iconRight="play">Watch Video</Button>, <Icon name="play" />, <GeneralContent title="T" media={{ src: 'a.png', alt: '', fit: 'width' }} />];

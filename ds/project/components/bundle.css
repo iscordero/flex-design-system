@@ -1149,11 +1149,16 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-media.is-playing { background: var(--charcoal); }
 .q-media.is-playing > video { object-fit: contain; }
 .q-media__glyph { width: 87.5px; max-width: 30%; height: auto; }
+/* fit="width": the whole picture at the box's full width. The box takes the picture's height (Media clears the ratio), so nothing is cropped; no gray ground, so a picture with a transparent ground sits on the section */
+.q-media--fit { display: block; background: none; }
+.q-media--fit > img { position: static; height: auto; }
 .q-play { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--surface-neutral-100); color: var(--asphalt); cursor: pointer; transition: transform 200ms ease-in-out; }
 .q-play:hover { transform: scale(1.06); }
 .q-play:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .q-play svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .q-play { transition: none; } }
+/* The play button's "button" variant: the large primary Button with a label and the play icon, centered on the poster like the disc */
+.q-play-cta { position: relative; flex: none; }
 
 /* ── Hero (Figma: Hero) ── */
 .q-hero { position: relative; }

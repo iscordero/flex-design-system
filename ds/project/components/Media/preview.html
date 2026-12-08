@@ -1,11 +1,11 @@
-<!-- @dsCard group="Components · Media" height=264 width=1100 subtitle="Component · The media slot the modules share: image placeholder, a photo, and a video with the play button." -->
+<!-- @dsCard group="Components · Media" height=1047 width=1248 subtitle="Component · The media slot the modules share: the placeholder, an image that covers its box or fits its width, and a video with the play disc or the play button." -->
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Media — preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>html,body{margin:0}body{font-family:var(--font-body);color:var(--text-primary);background:var(--surface-neutral-100)}.cap{padding:var(--spacing-xl) var(--spacing-xl) var(--spacing-xs);font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}.phones{display:flex;align-items:flex-start;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.phone{flex:none;width:375px;box-shadow:var(--shadow-card)}.phone .cap{padding:0 0 var(--spacing-xs);background:var(--surface-neutral-100)}.tablet{width:834px;margin:0 var(--spacing-xl) var(--spacing-xl);box-shadow:var(--shadow-card)}.row{display:flex;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.col{flex:1;min-width:0}.col .cap{padding:var(--spacing-xl) 0 var(--spacing-xs)}</style>
+<style>html,body{margin:0}body{font-family:var(--font-body);color:var(--text-primary);background:var(--surface-neutral-100)}.cap{padding:var(--spacing-xl) var(--spacing-xl) var(--spacing-xs);font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}.phones{display:flex;align-items:flex-start;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.phone{flex:none;width:375px;box-shadow:var(--shadow-card)}.phone .cap{padding:0 0 var(--spacing-xs);background:var(--surface-neutral-100)}.tablet{width:834px;margin:0 var(--spacing-xl) var(--spacing-xl);box-shadow:var(--shadow-card)}.row{display:flex;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.col{flex:1;min-width:0}.col .cap{padding:var(--spacing-xl) 0 var(--spacing-xs)}.mob{padding:var(--spacing-xl) var(--spacing-lg);background:var(--surface-neutral-200)}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -13,12 +13,26 @@
 var Q = window.Qualys, h = React.createElement;
 function cap(t) { return h('div', {className: 'cap'}, t); }
 function phone(t, node) { return h('div', null, cap(t).props.children ? h('div', {className: 'cap', style: {paddingLeft: 0}}, t) : null, h('div', {className: 'phone'}, node)); }
-var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323';
+var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323', LAPTOP = '/_blob/161a64f365cbddf79c8287b5d78440df';
+var OFFICE_ALT = 'A presenter talking to a small audience in a bright office', LAPTOP_ALT = 'A laptop showing the Qualys asset management dashboard';
 function col(t, node) { return h('div', {className: 'col'}, h('div', {className: 'cap'}, t), node); }
-ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className: 'row'},
-  col('Placeholder', h(Q.Media, {ratio: '16 / 9'})),
-  col('Image', h(Q.Media, {ratio: '16 / 9', src: OFFICE, alt: 'A presenter talking to a small audience in a bright office'})),
-  col('Video', h(Q.Media, {ratio: '16 / 9', video: true}))));
+function row() { return h('div', {className: 'row'}, [].slice.call(arguments)); }
+/* A phone-wide column with the 20px side margin modules have on mobile, where their media box is 67:50. */
+function mob(t, node) { return h('div', null, h('div', {className: 'cap', style: {paddingLeft: 0}}, t), h('div', {className: 'phone'}, h('div', {className: 'mob'}, node))); }
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  row(
+    col('Placeholder', h(Q.Media, {ratio: '16 / 9'})),
+    col('Image \u00b7 cover (default): cropped to the box', h(Q.Media, {ratio: '16 / 9', src: OFFICE, alt: OFFICE_ALT})),
+    col('Image \u00b7 fit to width: the whole picture', h(Q.Media, {fit: 'width', src: OFFICE, alt: OFFICE_ALT}))),
+  row(
+    col('Video \u00b7 play disc (default)', h(Q.Media, {ratio: '16 / 9', video: true})),
+    col('Video \u00b7 play button: Watch Video', h(Q.Media, {ratio: '16 / 9', video: true, playVariant: 'button'})),
+    col('Video \u00b7 play button: See It in Action', h(Q.Media, {ratio: '16 / 9', video: true, poster: OFFICE, alt: OFFICE_ALT, playVariant: 'button', playLabel: 'See It in Action'}))),
+  h('div', {className: 'cap'}, 'Mobile'),
+  h('div', {className: 'phones'},
+    mob('Cover: a product image loses its sides', h(Q.Media, {ratio: '67 / 50', src: LAPTOP, alt: LAPTOP_ALT})),
+    mob('Fit to width: it stays whole', h(Q.Media, {fit: 'width', src: LAPTOP, alt: LAPTOP_ALT})),
+    mob('Video with the play button', h(Q.Media, {ratio: '16 / 9', video: true, poster: OFFICE, alt: OFFICE_ALT, playVariant: 'button'})))));
 </script>
 </body>
 </html>

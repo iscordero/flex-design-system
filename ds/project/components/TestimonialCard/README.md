@@ -7,7 +7,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 
 | Figma name | Props | What it shows |
 |---|---|---|
-| Large Testimonial Card | default | 939px wide and 400px tall at least (taller for a long quote; cards in a row match the tallest), the quote in `quote-lg` (32px) |
+| Large Testimonial Card | default | 939px wide in a carousel; the full width of the content column when it is the only card. 400px tall at least (taller for a long quote; cards in a row match the tallest), the quote in `quote-lg` (32px) |
 | Full Image Background Large Testimonial Card | `image` | The same over a photo, with the quote on a white panel |
 | Small Testimonial Card | `size="sm"` | 500px wide, the quote in `quote-md` (24px) |
 | Video Testimonial Card | `video` | The small card with a portrait clip on the right |
@@ -18,7 +18,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 - **Foot,** pinned to the bottom: a 40px Avatar with the name (Wix Madefor Text SemiBold 16px) over the company (`text-secondary`), and on the right a blue TextLink with the arrow, "Read the Story".
 - **On a photo:** the picture fills the card with a hairline edge; the content sits on a panel 62% wide, white at 90%, `radius-md`, 24px padding.
 - **With a video:** the clip is 312px wide with `radius-rg`, 24px from the copy, with the play button. The person shows without an avatar. With no video, leave `video` out and the quote takes the full width.
-- **On its own:** place the card in a section (`.q-section` › `.q-section__inner`), centered at up to 939px, the Large card's Figma width.
+- **A single card:** when the Large card is the only quote in its section, it takes the full width of the content column. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide.
 - **More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it top right, above the cards, with or without a heading. The card's own link stays "Read the Story".
 - **Mobile (in TestimonialCarousel or on its own in a section):** the same card as on desktop (white, `radius-lg`, `shadow-drawer`, no outline, the small card's 24px padding), 300px wide in the carousel; the quote drops to 16px; the link moves under the person. A video moves to the top at 16:9.
 
