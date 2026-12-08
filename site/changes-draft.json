@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
+ "commits": 2,
  "base": "8ef7777b70a1a27a2b8dc483f1b577c61d6e7597",
  "pr": null,
  "items": [
@@ -266,8 +266,16 @@
    "text": "The usage notes needed to explain the choice between covering the box and fitting to width, and videos needed a labeled play button (Watch Video, See It in Action) as a variant of the play disc."
   },
   {
+   "about": "Media",
+   "text": "On review, a video keeps the white play disc; the labeled play button is a row of the primary button instead."
+  },
+  {
    "about": "Button",
    "text": "A primary button needed a play icon for the Watch Video and See It in Action calls to action, reusing the play button's triangle."
+  },
+  {
+   "about": "Button",
+   "text": "The play button is shown with the primary button's icon types, with the play icon before the label."
   },
   {
    "about": "TestimonialCard",
