@@ -215,153 +215,201 @@
     "Icons": {
       "files": {
         "icon-arrow-left.svg": {
-          "blob": "e8e9e7a6b91a05919597d4e5e9ca58b5",
+          "blob": "aba5b1c125ed838ef2ef00901e1129c8",
           "name": "icon-arrow-left.svg",
-          "size": 903,
+          "size": 231,
           "type": "image/svg+xml"
         },
         "icon-arrow-right.svg": {
-          "blob": "d35350f08316afd2d766a680c281fe5c",
+          "blob": "0c9bd85175bd8eac517470e014e01b6a",
           "name": "icon-arrow-right.svg",
-          "size": 859,
+          "size": 232,
           "type": "image/svg+xml"
         },
         "icon-cross.svg": {
-          "blob": "46bf7166d547ea21c80fd0cd4363b9b4",
+          "blob": "153fc1f32c65b24966cd9e893b813380",
           "name": "icon-cross.svg",
-          "size": 748,
+          "size": 227,
           "type": "image/svg+xml"
         },
         "icon-download.svg": {
-          "blob": "904622b4ca9e947e46712713e5eb9679",
+          "blob": "fd739a90a1b7a7f11da650c1df7b4a27",
           "name": "icon-download.svg",
-          "size": 1854,
+          "size": 376,
           "type": "image/svg+xml"
         },
         "icon-filter.svg": {
-          "blob": "bc166fef0d7c5398b8fdabebb359f465",
+          "blob": "ee2878cf5dc6ed75b678ccf4bc2df16b",
           "name": "icon-filter.svg",
-          "size": 197,
+          "size": 442,
           "type": "image/svg+xml"
         },
         "icon-outlink.svg": {
-          "blob": "45924fe441c53fbec52c694cf42a943c",
+          "blob": "16b7a018a0a3977deb658f2076f711f8",
           "name": "icon-outlink.svg",
-          "size": 903,
+          "size": 227,
           "type": "image/svg+xml"
         },
         "icon-plus.svg": {
-          "blob": "d8b33ad34c20e9c2eca00b3e168a17d3",
+          "blob": "81376ea1b6bf1068c29014cbc938ae11",
           "name": "icon-plus.svg",
-          "size": 784,
+          "size": 223,
           "type": "image/svg+xml"
         },
         "icon-time.svg": {
-          "blob": "ae9ba7e57de7f042bdd3d33358bf995f",
+          "blob": "dc742f86f5ea7ee496131d5862eec3f6",
           "name": "icon-time.svg",
-          "size": 785,
+          "size": 428,
           "type": "image/svg+xml"
         },
         "icon-menu.svg": {
-          "blob": "e090e1dd891a00e659de1a90e39ea3ae",
+          "blob": "7b86eaed57f9fdfc4a746cd2031f8a24",
           "name": "icon-menu.svg",
-          "size": 195,
+          "size": 230,
           "type": "image/svg+xml"
         },
         "icon-view-list.svg": {
-          "blob": "6c241d32b5dc9ca36f1a5c2163134e0a",
+          "blob": "9e3dc45c60d9354b73c43b3f19c2526e",
           "name": "icon-view-list.svg",
-          "size": 238,
+          "size": 262,
           "type": "image/svg+xml"
         },
         "icon-view-month.svg": {
-          "blob": "9ad7aecc380f038f470334cb4cd526e8",
+          "blob": "952811071ed6959bc010883bc23d6272",
           "name": "icon-view-month.svg",
-          "size": 735,
+          "size": 676,
           "type": "image/svg+xml"
         },
         "icon-view-grid.svg": {
-          "blob": "273ec03036dcd5af7afba85be8b07ded",
+          "blob": "c803a2e82544a88295f462c1d5997e93",
           "name": "icon-view-grid.svg",
-          "size": 903,
+          "size": 275,
           "type": "image/svg+xml"
         },
         "icon-search.svg": {
-          "blob": "2014a4f915a9a02f96eb4df8a32dd2f3",
+          "blob": "c32a5ec0a54b0d828cd361b8776031ba",
           "name": "icon-search.svg",
-          "size": 1342,
+          "size": 326,
           "type": "image/svg+xml"
         },
         "icon-check.svg": {
-          "blob": "45dc8ebad393930fae69c3da09277f9a",
+          "blob": "29be2aa6c3c6350e328b69fa9250e508",
           "name": "icon-check.svg",
-          "size": 729,
+          "size": 234,
           "type": "image/svg+xml"
         },
         "icon-chevron-right.svg": {
-          "blob": "cdce768ffd715c2941b2d18b81b2fd6a",
+          "blob": "455da464d93db8d62961fcb69a8b1dc8",
           "name": "icon-chevron-right.svg",
-          "size": 788,
+          "size": 222,
           "type": "image/svg+xml"
         },
         "icon-chevron-left.svg": {
-          "blob": "1067540ee58531b1931322c60dac6aaf",
+          "blob": "538ee5103b8abb5d0bed453b07f059ff",
           "name": "icon-chevron-left.svg",
-          "size": 787,
+          "size": 223,
           "type": "image/svg+xml"
         },
         "icon-chevron-up.svg": {
-          "blob": "6a94a22bcb7bcf48fc7cc5290d5520eb",
+          "blob": "5c9245653f2082334167944c49f41439",
           "name": "icon-chevron-up.svg",
-          "size": 788,
+          "size": 223,
           "type": "image/svg+xml"
         },
         "icon-chevron-down.svg": {
-          "blob": "6f9fe6b23f198f011cf77528e02b4b4f",
+          "blob": "509ec39eee017295da6398ba77dd7142",
           "name": "icon-chevron-down.svg",
-          "size": 743,
+          "size": 222,
           "type": "image/svg+xml"
         },
         "icon-alert-triangle.svg": {
-          "blob": "659bc21b5c0e0e69e3791117dbfa68fd",
+          "blob": "87ee4001b3aaa78e36eba87101bcf53f",
           "name": "icon-alert-triangle.svg",
-          "size": 749,
+          "size": 753,
           "type": "image/svg+xml"
         },
         "icon-alert-circle.svg": {
-          "blob": "2d02bababd76b3ff0d3be4071aadb32b",
+          "blob": "e4a4979cbc3ba13709ba0543b6ec840c",
           "name": "icon-alert-circle.svg",
-          "size": 333,
+          "size": 328,
           "type": "image/svg+xml"
         },
         "icon-check-circle.svg": {
-          "blob": "3345d759405d0c1458067d2fc2811282",
+          "blob": "14f595e228207438de5dbd670dd06324",
           "name": "icon-check-circle.svg",
-          "size": 548,
+          "size": 553,
           "type": "image/svg+xml"
         },
         "icon-x-circle.svg": {
-          "blob": "33e9684e0733361071d3c26c7dbeea1c",
+          "blob": "05816e76629ed3e40d33358a874b7729",
           "name": "icon-x-circle.svg",
-          "size": 327,
+          "size": 328,
           "type": "image/svg+xml"
         },
         "icon-file.svg": {
-          "blob": "4baf8cc8bc6fc8b3a790562ef0bf6457",
+          "blob": "cf8da9442b56b5f27dbf20e1ac497937",
           "name": "icon-file.svg",
-          "size": 425,
+          "size": 445,
           "type": "image/svg+xml"
         },
         "icon-party.svg": {
-          "blob": "1cec31819f48ca2e128ec97c4d3a0b2f",
+          "blob": "a343eaf04716e9546d6fe633aab14aa4",
           "name": "icon-party.svg",
-          "size": 4369,
+          "size": 1345,
           "type": "image/svg+xml"
         },
         "icon-cookie.svg": {
-          "blob": "a4908a99903ed0742c8a9c64983b131e",
+          "blob": "3427537dacd96bf07064ac8b5f3ce6f0",
           "name": "icon-cookie.svg",
-          "size": 5818,
+          "size": 1660,
+          "type": "image/svg+xml"
+        },
+        "icon-browser.svg": {
+          "blob": "563cf90817fe31407eb04b82f26bfd2a",
+          "name": "icon-browser.svg",
+          "size": 572,
+          "type": "image/svg+xml"
+        },
+        "icon-image.svg": {
+          "blob": "8d60451d3d96613c0bc7c21a851ff296",
+          "name": "icon-image.svg",
+          "size": 458,
+          "type": "image/svg+xml"
+        },
+        "icon-info.svg": {
+          "blob": "363d94eb65e2bc36d39000acb7750bdc",
+          "name": "icon-info.svg",
+          "size": 329,
+          "type": "image/svg+xml"
+        },
+        "icon-link-square.svg": {
+          "blob": "8198c0e52bc7d4a9fc9db1a5766934a2",
+          "name": "icon-link-square.svg",
+          "size": 748,
+          "type": "image/svg+xml"
+        },
+        "icon-mic.svg": {
+          "blob": "0efcf21d5a3002e9225ffd25323eaf11",
+          "name": "icon-mic.svg",
+          "size": 643,
+          "type": "image/svg+xml"
+        },
+        "icon-more.svg": {
+          "blob": "30257a1544515e878c217173844976c0",
+          "name": "icon-more.svg",
+          "size": 567,
+          "type": "image/svg+xml"
+        },
+        "icon-play.svg": {
+          "blob": "ef4abb145365bd5631deef60964f3786",
+          "name": "icon-play.svg",
+          "size": 256,
+          "type": "image/svg+xml"
+        },
+        "icon-user.svg": {
+          "blob": "e4fb4754f473123ec331a17bc81668a0",
+          "name": "icon-user.svg",
+          "size": 464,
           "type": "image/svg+xml"
         }
       },
@@ -391,7 +439,15 @@
         "icon-x-circle.svg",
         "icon-file.svg",
         "icon-party.svg",
-        "icon-cookie.svg"
+        "icon-cookie.svg",
+        "icon-browser.svg",
+        "icon-image.svg",
+        "icon-info.svg",
+        "icon-link-square.svg",
+        "icon-mic.svg",
+        "icon-more.svg",
+        "icon-play.svg",
+        "icon-user.svg"
       ],
       "tile": "s"
     },
@@ -495,9 +551,9 @@
           "type": "image/svg+xml"
         },
         "icon-url.svg": {
-          "blob": "bd28b146026f99afdb20edbf45611bd3",
+          "blob": "54a1f7945048e1bcc37ed1de753c5755",
           "name": "icon-url.svg",
-          "size": 1424,
+          "size": 883,
           "type": "image/svg+xml"
         },
         "icon-x.svg": {
@@ -562,10 +618,10 @@
     "Images"
   ],
   "lastChange": {
-    "at": "2026-11-25T23:29:46Z",
+    "at": "2026-12-08T18:26:57Z",
     "by": "Isabel",
-    "note": "Hero: usage notes for the background visual (where it works, the image, layering, size, overflow, tablet and mobile behavior, accessibility). Table renamed StandardTable.",
-    "via": "Claude (Cowork)"
+    "note": "Refresh from the repository through December 8: Media cover or fit to width, a Play row on the primary button, a single testimonial card at full width, and the changes published since November 25. Utility icons redrawn; 8 icons added.",
+    "via": "Claude Code"
   },
   "layout": "files",
   "libraries": [
