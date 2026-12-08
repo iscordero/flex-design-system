@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Media" height=1047 width=1248 subtitle="Component · The media slot the modules share: the placeholder, an image that covers its box or fits its width, and a video with the play disc or the play button." -->
+<!-- @dsCard group="Components · Media" height=663 width=1100 subtitle="Component · The media slot the modules share: the placeholder, an image that covers its box or fits its width, and a video with the play button." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -22,17 +22,13 @@ function mob(t, node) { return h('div', null, h('div', {className: 'cap', style:
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   row(
     col('Placeholder', h(Q.Media, {ratio: '16 / 9'})),
-    col('Image \u00b7 cover (default): cropped to the box', h(Q.Media, {ratio: '16 / 9', src: OFFICE, alt: OFFICE_ALT})),
-    col('Image \u00b7 fit to width: the whole picture', h(Q.Media, {fit: 'width', src: OFFICE, alt: OFFICE_ALT}))),
-  row(
-    col('Video \u00b7 play disc (default)', h(Q.Media, {ratio: '16 / 9', video: true})),
-    col('Video \u00b7 play button: Watch Video', h(Q.Media, {ratio: '16 / 9', video: true, playVariant: 'button'})),
-    col('Video \u00b7 play button: See It in Action', h(Q.Media, {ratio: '16 / 9', video: true, poster: OFFICE, alt: OFFICE_ALT, playVariant: 'button', playLabel: 'See It in Action'}))),
+    col('Image \u00b7 cover (default)', h(Q.Media, {ratio: '16 / 9', src: OFFICE, alt: OFFICE_ALT})),
+    col('Image \u00b7 fit to width', h(Q.Media, {fit: 'width', src: OFFICE, alt: OFFICE_ALT})),
+    col('Video', h(Q.Media, {ratio: '16 / 9', video: true}))),
   h('div', {className: 'cap'}, 'Mobile'),
   h('div', {className: 'phones'},
     mob('Cover: a product image loses its sides', h(Q.Media, {ratio: '67 / 50', src: LAPTOP, alt: LAPTOP_ALT})),
-    mob('Fit to width: it stays whole', h(Q.Media, {fit: 'width', src: LAPTOP, alt: LAPTOP_ALT})),
-    mob('Video with the play button', h(Q.Media, {ratio: '16 / 9', video: true, poster: OFFICE, alt: OFFICE_ALT, playVariant: 'button'})))));
+    mob('Fit to width: it stays whole', h(Q.Media, {fit: 'width', src: LAPTOP, alt: LAPTOP_ALT})))));
 </script>
 </body>
 </html>

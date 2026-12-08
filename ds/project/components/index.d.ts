@@ -31,9 +31,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: 'lg' | 'sm';
   /** renders an <a> when set */
   href?: string;
-  /** e.g. 'download' */
+  /** e.g. 'download', or 'play' on a button that plays a video ("Watch Video", "See It in Action") */
   iconLeft?: IconName | React.ReactNode;
-  /** e.g. 'arrow-right', or 'play' on a button that plays a video ("Watch Video", "See It in Action") */
+  /** e.g. 'arrow-right' */
   iconRight?: IconName | React.ReactNode;
   disabled?: boolean;
   children?: React.ReactNode;
@@ -809,9 +809,7 @@ export interface MediaProps {
   poster?: string;
   /** called when play is pressed; call event.preventDefault() to stop the inline player */
   onPlay?: (event: React.MouseEvent) => void;
-  /** the play button: 'disc' (default) is the 64px white disc; 'button' is the large primary Button with a label and the play icon */
-  playVariant?: 'disc' | 'button';
-  /** the disc's accessible name, default "Play video"; with playVariant="button" the label on the button, default "Watch Video" */
+  /** accessible name of the play button, default "Play video" */
   playLabel?: string;
   /** how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height. A video always covers. */
   fit?: 'cover' | 'width';

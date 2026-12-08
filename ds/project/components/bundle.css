@@ -1157,8 +1157,6 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-play:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .q-play svg { display: block; }
 @media (prefers-reduced-motion: reduce) { .q-play { transition: none; } }
-/* The play button's "button" variant: the large primary Button with a label and the play icon, centered on the poster like the disc */
-.q-play-cta { position: relative; flex: none; }
 
 /* ── Hero (Figma: Hero) ── */
 .q-hero { position: relative; }

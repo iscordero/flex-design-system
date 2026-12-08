@@ -33,7 +33,7 @@ Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker
 | Request a Call / Email | Yes |
 | Watch Video / See It in Action | Yes, the play icon |
 
-A primary button that plays a video carries the play icon at its right: the same triangle as the play button on the video. Use "Watch Video" for a recording and "See It in Action" for a product demo. It can also stand on the video itself, in place of the white play disc, when watching is the main action of the section (see Media).
+A primary button that plays a video carries the play icon before its label: the same triangle as the play button on the video. Use "Watch Video" for a recording and "See It in Action" for a product demo.
 
 ### Tier 2: secondary (supportive)
 

@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "8ef7777b70a1a27a2b8dc483f1b577c61d6e7597",
  "pr": null,
  "items": [
@@ -19,16 +19,21 @@
     "props",
     "docs"
    ],
-   "weight": 13,
+   "weight": 22,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Provide:** the label as children (Title Case, verb first: \"Get a Demo\", \"Register Now\", \"Download Report\"), a `variant`, a `size`, and `href` when it navigates (renders an `<a>`). `iconLeft=\"download\"` for downloads; `iconRight=\"arrow-right\"` for going to another page; `iconRight=\"play\"` for playing a video. `disabled` for the disabled state.",
+     "text": "**Provide:** the label as children (Title Case, verb first: \"Get a Demo\", \"Register Now\", \"Download Report\"), a `variant`, a `size`, and `href` when it navigates (renders an `<a>`). `iconLeft=\"download\"` for downloads; `iconLeft=\"play\"` for playing a video; `iconRight=\"arrow-right\"` for going to another page. `disabled` for the disabled state.",
      "was": "**Provide:** the label as children (Title Case, verb first: \"Get a Demo\", \"Register Now\", \"Download Report\"), a `variant`, a `size`, and `href` when it navigates (renders an `<a>`). `iconLeft=\"download\"` for downloads; `iconRight=\"arrow-right\"` for going to another page (or a play icon for media). `disabled` for the disabled state."
     },
     {
      "kind": "added",
-     "text": "**Playing a video:** a primary button that plays a video carries the play icon at its right, `<Button iconRight=\"play\">Watch Video</Button>`. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo. The icon is the triangle from the video play button, so the two read as one control. The same button is the `button` variant of the video play button: see Media."
+     "text": "**Play:** a primary button that plays a video carries the play icon before its label, `<Button iconLeft=\"play\">Watch Video</Button>`. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo. The icon is the triangle from the video play button, so the two read as one control."
+    },
+    {
+     "kind": "changed",
+     "text": "**Names:** every configuration has a name, `btn-{variant}-{size}[-icon-left | -icon-right | -play]-{state}`, with the states `default`, `hover`, `active` and `disabled` (for example `btn-secondary-alt-sm-icon-right-hover`). The preview lists each one with its tokens and when to use it.",
+     "was": "**Names:** every configuration has a name, `btn-{variant}-{size}[-icon-left | -icon-right]-{state}`, with the states `default`, `hover`, `active` and `disabled` (for example `btn-secondary-alt-sm-icon-right-hover`). The preview lists each one with its tokens and when to use it."
     }
    ]
   },
@@ -49,7 +54,7 @@
     },
     {
      "kind": "added",
-     "text": "`play` marks a button that plays a video (\"Watch Video\", \"See It in Action\"), at its right. It is filled, not a line icon, so it matches the play button on the video itself."
+     "text": "`play` marks a button that plays a video (\"Watch Video\", \"See It in Action\"), before its label. It is filled, not a line icon, so it matches the play button on the video itself."
     }
    ]
   },
@@ -62,22 +67,17 @@
     "props",
     "docs"
    ],
-   "weight": 40,
+   "weight": 31,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder. Optionally `fit` for an image and `playVariant` for a video.",
+     "text": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder. Optionally `fit` for an image.",
      "was": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder."
     },
     {
      "kind": "changed",
      "text": "`radius-lg` corners. Set the box's shape with `ratio` (for example `\"16 / 9\"`); inside a module the module sets it.",
      "was": "`radius-lg`, and the picture always covers the box. Set the shape with `ratio` (for example `\"16 / 9\"`); inside a module the module sets it."
-    },
-    {
-     "kind": "changed",
-     "text": "**Video:** the poster with the play button. If `video` is a file address, pressing play swaps the poster for the player with its controls. Pass `video={true}` and handle `onPlay` to open a modal instead.",
-     "was": "**Video:** the poster with a 64px white play button, its triangle in Asphalt. If `video` is a file address, pressing play swaps the poster for the player with its controls. Pass `video={true}` and handle `onPlay` to open a modal instead."
     },
     {
      "kind": "added",
@@ -90,14 +90,14 @@
     {
      "kind": "added",
      "text": "Option: Fit to width · Prop: `fit=\"width\"` · What it does: The whole picture shows at the box's full width, and the box takes the picture's own height. Nothing is cropped. · Use it for: Product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole."
+    },
+    {
+     "kind": "added",
+     "text": "**Cover** crops from the center: keep the subject in the middle of the picture and clear of the edges. The same picture is cropped differently on mobile, where the box is closer to square."
     }
    ],
-   "moreNotes": 12,
+   "moreNotes": 3,
    "propsAdded": [
-    {
-     "name": "playVariant",
-     "doc": "the play button: 'disc' (default) is the 64px white disc; 'button' is the large primary Button with a label and the play icon"
-    },
     {
      "name": "fit",
      "doc": "how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height. A video always covers."
@@ -148,7 +148,7 @@
     },
     {
      "kind": "added",
-     "text": "A primary button that plays a video carries the play icon at its right: the same triangle as the play button on the video. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo. It can also stand on the video itself, in place of the white play disc, when watching is the main action of the section (see Media)."
+     "text": "A primary button that plays a video carries the play icon before its label: the same triangle as the play button on the video. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo."
     }
    ],
    "minor": true
@@ -168,20 +168,6 @@
     }
    ],
    "minor": true
-  },
-  {
-   "type": "guide",
-   "name": "Play buttons",
-   "guide": "Media",
-   "gid": "guide-9",
-   "section": "Play buttons",
-   "action": "added",
-   "notes": [
-    {
-     "kind": "added",
-     "text": "A video shows the white play disc by default. When watching the video is the main action of its section, such as a product tour or a demo, the play button can be the red primary button instead, with a label and the same play triangle: \"Watch Video\" for a recording, \"See It in Action\" for a product demo. Keep the disc when the section already has a primary button: one primary per view."
-    }
-   ]
   },
   {
    "type": "guide",
@@ -213,16 +199,15 @@
  "shots": [
   {
    "name": "Media",
-   "label": "Placeholder / Image · cover (default): cropped to the box / Image · fit to width: the whole picture",
+   "label": "Placeholder / Image · cover (default) / Image · fit to width / Video",
    "new": true,
    "after": "changes/draft/Media-0-after.webp"
   },
   {
    "name": "Media",
-   "label": "Video · play disc (default) / Video · play button: Watch Video / Video · play button: See It in Action",
+   "label": "Cover: a product image loses its sides / Fit to width: it stays whole",
    "new": true,
-   "after": "changes/draft/Media-1-after.webp",
-   "moreParts": 1
+   "after": "changes/draft/Media-2-after.webp"
   },
   {
    "name": "Media",
@@ -241,6 +226,13 @@
    "label": "Primary (2)",
    "before": "changes/draft/Button-1-before.webp",
    "after": "changes/draft/Button-1-after.webp"
+  },
+  {
+   "name": "Button",
+   "label": "Secondary",
+   "before": "changes/draft/Button-2-before.webp",
+   "after": "changes/draft/Button-2-after.webp",
+   "moreParts": 1
   },
   {
    "name": "TestimonialCard",
@@ -268,6 +260,24 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Media",
+   "text": "The usage notes needed to explain the choice between covering the box and fitting to width, and videos needed a labeled play button (Watch Video, See It in Action) as a variant of the play disc."
+  },
+  {
+   "about": "Button",
+   "text": "A primary button needed a play icon for the Watch Video and See It in Action calls to action, reusing the play button's triangle."
+  },
+  {
+   "about": "TestimonialCard",
+   "text": "A single Large card should use the full width instead of being held at 939px."
+  },
+  {
+   "about": "Icon",
+   "text": "The play icon was added so buttons can reuse the video play button's triangle."
+  }
+ ],
  "headline": "Updated icons · Updated 4 components · Updated Media guide",
  "highlights": [
   "Icons: 1 added",

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Buttons and links" height=8292 width=1440 subtitle="Component · Primary and secondary in every size, icon and state, with names, tokens and usage" -->
+<!-- @dsCard group="Components · Buttons and links" height=7883 width=1440 subtitle="Component · Primary and secondary in every size, icon and state, with names, tokens and usage" -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -96,35 +96,23 @@ var BT = {
   'secondary-alt': {default: {border: 'qualys-blue', text: 'qualys-blue'}, hover: {fill: 'qualys-blue', border: 'qualys-blue', text: 'text-inverted'}, active: {fill: 'cobalt', border: 'cobalt', text: 'text-inverted'}, disabled: {border: 'rhino', text: 'asphalt'}},
   'secondary-inverted': {default: {border: 'stroke-neutral-100', text: 'text-inverted'}, hover: {fill: 'surface-neutral-100 at 10%', border: 'stroke-neutral-100', text: 'text-inverted'}, active: {border: 'stroke-neutral-100', text: 'text-inverted'}, disabled: {border: 'stroke-neutral-100', text: 'text-inverted', note: 'At 50% opacity'}}
 };
-var ICON = {standard: null, left: 'download', right: 'arrow-right'};
-function btnRows(variant, uses) {
+var ICON = {standard: null, left: 'download', right: 'arrow-right', play: 'play'};
+/* The Play row (primary buttons only): the play icon before the label, on a button that plays a video. One label per size, to show both. */
+var PLAY_LABEL = {lg: 'Watch Video', sm: 'See It in Action'};
+function btnRows(variant, uses, play) {
   var rows = [];
   [['lg', 'Large', '50px tall · padding 14px 20px'], ['sm', 'Small', '40px tall · padding 12px 16px']].forEach(function (z) {
     rows.push({band: z[1], spec: z[2]});
-    [['standard', 'Standard'], ['left', 'Icon left'], ['right', 'Icon right']].forEach(function (c) {
+    [['standard', 'Standard'], ['left', 'Icon left'], ['right', 'Icon right']].concat(play ? [['play', 'Play']] : []).forEach(function (c) {
       rows.push({label: c[1], use: uses[c[0]],
-        name: function (s) { return 'btn-' + variant + '-' + z[0] + (c[0] !== 'standard' ? '-icon-' + c[0] : '') + '-' + s; },
-        render: function (s, cls, dis) { return h(Q.Button, {variant: variant, size: z[0], className: cls || undefined, disabled: dis, iconLeft: c[0] === 'left' ? ICON.left : undefined, iconRight: c[0] === 'right' ? ICON.right : undefined, tabIndex: -1}, 'Button'); }});
+        name: function (s) { return 'btn-' + variant + '-' + z[0] + (c[0] === 'play' ? '-play' : c[0] !== 'standard' ? '-icon-' + c[0] : '') + '-' + s; },
+        render: function (s, cls, dis) { return h(Q.Button, {variant: variant, size: z[0], className: cls || undefined, disabled: dis, iconLeft: c[0] === 'left' ? ICON.left : c[0] === 'play' ? ICON.play : undefined, iconRight: c[0] === 'right' ? ICON.right : undefined, tabIndex: -1}, c[0] === 'play' ? PLAY_LABEL[z[0]] : 'Button'); }});
     });
   });
   return rows;
 }
-/* A primary button that plays a video: the play icon at the right, the triangle from the video play button. */
-var PLAY = [['Watch Video', 'A recording: a webinar, a customer story, an overview.'], ['See It in Action', 'A product demo or tour.']];
-function playRows(variant) {
-  var rows = [];
-  [['lg', 'Large', '50px tall \u00b7 padding 14px 20px'], ['sm', 'Small', '40px tall \u00b7 padding 12px 16px']].forEach(function (z) {
-    rows.push({band: z[1], spec: z[2]});
-    PLAY.forEach(function (c) {
-      rows.push({label: c[0], use: c[1],
-        name: function (s) { return 'btn-' + variant + '-' + z[0] + '-icon-right-' + s; },
-        render: function (s, cls, dis) { return h(Q.Button, {variant: variant, size: z[0], className: cls || undefined, disabled: dis, iconRight: 'play', tabIndex: -1}, c[0]); }});
-    });
-  });
-  return rows;
-}
-function btnMatrix(variant, title, use, uses) { return matrix({title: title, use: use, dark: /inverted/.test(variant), tokens: BT[variant], rows: btnRows(variant, uses)}); }
-var U = {standard: 'No icon: the default.', left: 'Context, or an action such as downloading.', right: 'Going to another page (arrow) or playing a video (play).'};
+function btnMatrix(variant, title, use, uses, play) { return matrix({title: title, use: use, dark: /inverted/.test(variant), tokens: BT[variant], rows: btnRows(variant, uses, play)}); }
+var U = {standard: 'No icon: the default.', left: 'Context, or an action such as downloading.', right: 'Going to another page.', play: 'Playing a video: "Watch Video" or "See It in Action". The play icon comes before the label.'};
 var SIZES = sizes([
   ['Size', 'Height', 'Padding, from the outer edge', 'Corners', 'Label', 'Icon', 'Outline (secondary)', 'Use'],
   ['Large', '50px', ['14px 20px · ', code('spacing-sm'), ' ', code('spacing-lg')], [code('radius-md'), ' 12px'], [code('button-label'), ' Wix Madefor Text SemiBold 16px'], ['16px, 4px gap \u00b7 ', code('spacing-5xs')], '2px, drawn inside', 'Page-level calls to action'],
@@ -133,9 +121,8 @@ var SIZES = sizes([
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', {className: 'pv'},
   sec('Sizes', 'Two sizes. The padding is measured from the outer edge, as in Figma; the 2px outline of a secondary button is drawn inside it, so outlined and filled buttons are the same size.', SIZES),
   sec('Primary', 'Tier 1: conversion calls to action. Red filled; darker red on hover; darkest when pressed; gray when disabled. One per view, never next to another primary.',
-    btnMatrix('primary', 'Primary', 'For the most important call to action on the page: form fills, trials, demos, sign-ups. Small inside cards and smaller modules, and on mobile.', U),
-    matrix({title: 'Primary, playing a video', use: 'A primary button that plays a video carries the play icon at its right: the same triangle as the play button on the video. "Watch Video" for a recording, "See It in Action" for a product demo. It is also the button variant of the video play button (see Media).', tokens: BT.primary, rows: playRows('primary')}),
-    btnMatrix('primary-inverted', 'Primary inverted', 'The same call to action on dark or photo grounds: white fill, red label.', U)),
+    btnMatrix('primary', 'Primary', 'For the most important call to action on the page: form fills, trials, demos, sign-ups. Small inside cards and smaller modules, and on mobile.', U, true),
+    btnMatrix('primary-inverted', 'Primary inverted', 'The same call to action on dark or photo grounds: white fill, red label.', U, true)),
   sec('Secondary', 'Tier 2: supportive calls to action. Outlined in red, blue or white depending on the ground; filled on hover.',
     btnMatrix('secondary', 'Secondary', 'For lesser calls to action: explore, compare, keep learning. Often within smaller modules such as cards.', U),
     btnMatrix('secondary-alt', 'Secondary alternative (blue)', 'An alternative secondary call to action beside an equally important one, such as "Join Waitlist" next to "Register".', U),

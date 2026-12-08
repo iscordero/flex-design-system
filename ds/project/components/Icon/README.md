@@ -53,7 +53,7 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 - Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components.
 - Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders.
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
-- `play` marks a button that plays a video ("Watch Video", "See It in Action"), at its right. It is filled, not a line icon, so it matches the play button on the video itself.
+- `play` marks a button that plays a video ("Watch Video", "See It in Action"), before its label. It is filled, not a line icon, so it matches the play button on the video itself.
 
 ## Accessibility
 
