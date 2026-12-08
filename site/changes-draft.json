@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "c847d00bc904aaaf511815d252de3867dc0bd617",
  "pr": null,
  "items": [
@@ -94,6 +94,12 @@
  ],
  "shots": [],
  "v": 2,
+ "why": [
+  {
+   "about": "Media",
+   "text": "The guide's five photo pictures were re-encoded from AVIF to WebP so the design system copy in Claude can be opened by people outside the organization. They look the same."
+  }
+ ],
  "headline": "Updated Media guide",
  "highlights": [
   "Updated guide: Media"
