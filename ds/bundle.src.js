@@ -1656,18 +1656,21 @@
 
   /* ── Page modules (Figma: Hero, Typographic Headers, General Content Modules) ── */
   var MEDIA_GLYPH = 'M75 9.375L12.5 9.375C11.671 9.375 10.876 9.704 10.29 10.29C9.704 10.876 9.375 11.671 9.375 12.5L9.375 75C9.375 75.829 9.704 76.624 10.29 77.21C10.876 77.796 11.671 78.125 12.5 78.125L75 78.125C75.829 78.125 76.624 77.796 77.21 77.21C77.796 76.624 78.125 75.829 78.125 75L78.125 12.5C78.125 11.671 77.796 10.876 77.21 10.29C76.624 9.704 75.829 9.375 75 9.375ZM12.5 0C9.185 0 6.005 1.317 3.661 3.661C1.317 6.005 0 9.185 0 12.5L0 75C0 78.315 1.317 81.495 3.661 83.839C6.005 86.183 9.185 87.5 12.5 87.5L75 87.5C78.315 87.5 81.495 86.183 83.839 83.839C86.183 81.495 87.5 78.315 87.5 75L87.5 12.5C87.5 9.185 86.183 6.005 83.839 3.661C81.495 1.317 78.315 0 75 0L12.5 0ZM68.75 61.606L53.125 43.75L37.65 61.438L28.125 50L18.75 61.25L18.75 68.75L68.75 68.75L68.75 61.606ZM34.375 43.75C36.861 43.75 39.246 42.762 41.004 41.004C42.762 39.246 43.75 36.861 43.75 34.375C43.75 31.889 42.762 29.504 41.004 27.746C39.246 25.988 36.861 25 34.375 25C31.889 25 29.504 25.988 27.746 27.746C25.988 29.504 25 31.889 25 34.375C25 36.861 25.988 39.246 27.746 41.004C29.504 42.762 31.889 43.75 34.375 43.75Z';
-  /* The play button: a 64px white disc with an Asphalt triangle. */
+  /* The play button: a 64px white disc with an Asphalt triangle. The "play" icon is the same triangle, at icon size. */
   function playButton(label, onClick, cls) {
     return h('button', { type: 'button', className: cx('q-play', cls), 'aria-label': label || 'Play video', onClick: onClick },
       h('svg', { viewBox: '0 0 64 64', width: 64, height: 64, 'aria-hidden': 'true' },
         h('path', { d: 'M26 19.6L46.2 32L26 44.4Z', fill: 'currentColor', stroke: 'currentColor', strokeWidth: 2, strokeLinejoin: 'round' })));
   }
-  /* Media — an image, or a video poster with the play button; with no source it shows the gray placeholder from Figma. */
+  /* Media — an image, or a video poster with the play button; with no source it shows the gray placeholder from Figma.
+     fit: "cover" (default) fills the box and crops the picture to its shape; "width" shows the whole picture at the box's
+     full width and lets the box take the picture's height, so no ratio applies (images only: a video keeps its 16:9 box). */
   function Media(p) {
     var ps = React.useState(false), playing = ps[0], setPlaying = ps[1];
-    var style = p.ratio ? Object.assign({ aspectRatio: String(p.ratio) }, p.style) : p.style;
     var video = p.video, vsrc = typeof video === 'string' ? video : null;
     var poster = p.poster || p.src;
+    var fit = p.fit === 'width' && !video && !!p.src;
+    var style = fit ? Object.assign({ aspectRatio: 'auto' }, p.style) : p.ratio ? Object.assign({ aspectRatio: String(p.ratio) }, p.style) : p.style;
     if (video) {
       if (playing && vsrc) return h('div', { className: cx('q-media', 'q-media--video', 'is-playing', p.className), style: style },
         h('video', { src: vsrc, poster: poster, controls: true, autoPlay: true, playsInline: true }));
@@ -1676,7 +1679,7 @@
         p.children,
         playButton(p.playLabel, function (e) { if (p.onPlay) p.onPlay(e); if (vsrc && !e.defaultPrevented) setPlaying(true); }, 'q-media__play'));
     }
-    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', p.className), style: style },
+    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', fit && 'q-media--fit', p.className), style: style },
       p.src ? h('img', { src: p.src, alt: p.alt || '' }) : h('svg', { className: 'q-media__glyph', viewBox: '0 0 87.5 87.5', 'aria-hidden': 'true' }, h('path', { d: MEDIA_GLYPH, fill: 'currentColor', fillRule: 'evenodd' })),
       p.children);
   }

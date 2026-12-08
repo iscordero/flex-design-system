@@ -45,7 +45,7 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 
 **Line icons, in the Hugeicons style** (24px grid, round caps and joins, the Hugeicons stroke weight at each size): `download`, `arrow-right`, `arrow-left`, `outlink`, `search`, `check`, `plus`, `cross`, `more`, `chevron-right|left|up|down`, `filter`, `menu`, `time`, `view-list|month|grid`, the status icons `alert-triangle`, `alert-circle`, `info`, `check-circle`, `x-circle`, `file`, `party` and `cookie`, the objects `image`, `user`, `mic` and `browser`, `link-square` (a link out of a square), and `social-url`.
 
-**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`.
+**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons, the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`, and `play`: the triangle from the video play button, at icon size.
 
 - Components that name these (Button, TextLink, cards, events, SocialButton) keep using them. For anything new, use Hugeicons.
 - `general-events`, `general-webinar` and `general-resource` are 56 × 43 line icons for hub promo cards: `size` sets their height (43 there).
@@ -53,6 +53,7 @@ Each size sets the box and the stroke weight together. The stroke is drawn at th
 - Where the newer line icons are used: `info` marks information messages (Toast, AlertDialog, NotificationBar); `more` is the button behind collapsed breadcrumbs; `mic` marks Speaking Engagement events. `image`, `user`, `browser` and `link-square` are ready for new components.
 - Placeholder images (the empty avatar and the empty media) keep their filled glyphs: line icons are for UI elements, at the five sizes, not for placeholders.
 - `outlink` marks links that leave qualys.com; `arrow-right` marks links that stay.
+- `play` marks a button that plays a video ("Watch Video", "See It in Action"), before its label. It is filled, not a line icon, so it matches the play button on the video itself.
 
 ## Accessibility
 
