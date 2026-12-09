@@ -2,62 +2,14 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 2,
- "base": "8ef7777b70a1a27a2b8dc483f1b577c61d6e7597",
+ "commits": 0,
+ "base": "c847d00bc904aaaf511815d252de3867dc0bd617",
  "pr": null,
  "items": [
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Button",
-   "what": [
-    "look",
-    "props",
-    "docs"
-   ],
-   "weight": 22,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Provide:** the label as children (Title Case, verb first: \"Get a Demo\", \"Register Now\", \"Download Report\"), a `variant`, a `size`, and `href` when it navigates (renders an `<a>`). `iconLeft=\"download\"` for downloads; `iconLeft=\"play\"` for playing a video; `iconRight=\"arrow-right\"` for going to another page. `disabled` for the disabled state.",
-     "was": "**Provide:** the label as children (Title Case, verb first: \"Get a Demo\", \"Register Now\", \"Download Report\"), a `variant`, a `size`, and `href` when it navigates (renders an `<a>`). `iconLeft=\"download\"` for downloads; `iconRight=\"arrow-right\"` for going to another page (or a play icon for media). `disabled` for the disabled state."
-    },
-    {
-     "kind": "added",
-     "text": "**Play:** a primary button that plays a video carries the play icon before its label, `<Button iconLeft=\"play\">Watch Video</Button>`. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo. The icon is the triangle from the video play button, so the two read as one control."
-    },
-    {
-     "kind": "changed",
-     "text": "**Names:** every configuration has a name, `btn-{variant}-{size}[-icon-left | -icon-right | -play]-{state}`, with the states `default`, `hover`, `active` and `disabled` (for example `btn-secondary-alt-sm-icon-right-hover`). The preview lists each one with its tokens and when to use it.",
-     "was": "**Names:** every configuration has a name, `btn-{variant}-{size}[-icon-left | -icon-right]-{state}`, with the states `default`, `hover`, `active` and `disabled` (for example `btn-secondary-alt-sm-icon-right-hover`). The preview lists each one with its tokens and when to use it."
-    }
-   ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Icon",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 2,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons, the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`, and `play`: the triangle from the video play button, at icon size.",
-     "was": "**Filled glyphs, kept as drawn:** the five `event-*` icons, the three `general-*` promo icons and the network marks `social-linkedin|x|facebook|instagram|vimeo|youtube`."
-    },
-    {
-     "kind": "added",
-     "text": "`play` marks a button that plays a video (\"Watch Video\", \"See It in Action\"), before its label. It is filled, not a line icon, so it matches the play button on the video itself."
-    }
-   ]
-  },
   {
    "type": "component",
    "action": "changed",
@@ -67,107 +19,35 @@
     "props",
     "docs"
    ],
-   "weight": 31,
+   "weight": 22,
    "notes": [
     {
+     "kind": "added",
+     "text": "Option: Inset · Prop: `fit=\"inset\"` · What it does: The whole picture sits inside a Polar Blue box (`surface-blue-100`) with the same padding on all four sides: `spacing-2xl`, which is 32px, and 16px on mobile. The picture has `radius-media` corners. Nothing is cropped. · Use it for: A product screenshot or device mockup that should read as a framed piece on its own ground, not as part of the page."
+    },
+    {
      "kind": "changed",
-     "text": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder. Optionally `fit` for an image.",
-     "was": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder."
+     "text": "**Fit to width** and **Inset** don't use `ratio` or the module's ratio: the box takes its height from the picture, so a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy.",
+     "was": "**Fit to width** doesn't use `ratio` or the module's ratio: a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy. It has no gray ground, so a picture with a transparent ground sits on the section."
+    },
+    {
+     "kind": "added",
+     "text": "**Fit to width** has no gray ground, so a picture with a transparent ground sits on the section."
+    },
+    {
+     "kind": "added",
+     "text": "**Inset** keeps its padding even because the box follows the picture: the box is the picture's height plus the padding, top and bottom. Its ground is always Polar Blue, so don't use it in a Polar Blue section or container, where the box would disappear."
     },
     {
      "kind": "changed",
-     "text": "`radius-lg` corners. Set the box's shape with `ratio` (for example `\"16 / 9\"`); inside a module the module sets it.",
-     "was": "`radius-lg`, and the picture always covers the box. Set the shape with `ratio` (for example `\"16 / 9\"`); inside a module the module sets it."
+     "text": "In each case a picture narrower than its box is scaled up to fill the width, so supply it large enough to stay sharp.",
+     "was": "Either way a picture narrower than its box is scaled up to the box's width, so supply it large enough to stay sharp."
     },
     {
      "kind": "added",
-     "text": "An image sits in its box in one of two ways. Choose with `fit`; in a module, pass it with the picture: `media={{ src, alt, fit: \"width\" }}`."
-    },
-    {
-     "kind": "added",
-     "text": "Option: Cover · Prop: `fit=\"cover\"` (default) · What it does: The picture fills the box and is cropped to the box's shape. The box keeps its ratio, so media line up from module to module. · Use it for: Photography and video posters, where losing the edges does no harm."
-    },
-    {
-     "kind": "added",
-     "text": "Option: Fit to width · Prop: `fit=\"width\"` · What it does: The whole picture shows at the box's full width, and the box takes the picture's own height. Nothing is cropped. · Use it for: Product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole."
-    },
-    {
-     "kind": "added",
-     "text": "**Cover** crops from the center: keep the subject in the middle of the picture and clear of the edges. The same picture is cropped differently on mobile, where the box is closer to square."
-    }
-   ],
-   "moreNotes": 3,
-   "propsAdded": [
-    {
-     "name": "fit",
-     "doc": "how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height. A video always covers."
+     "text": "**Inset** draws no outline or shadow around the picture. A screenshot whose own ground is very light blends into Polar Blue at its edges; the padding is still even."
     }
    ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "TestimonialCard",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 3,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Figma name: Large Testimonial Card · What it shows: 939px wide in a carousel; the full width of the content column when it is the only card. 400px tall at least (taller for a long quote; cards in a row match the tallest), the quote in `quote-lg` (32px)",
-     "was": "What it shows: 939px wide and 400px tall at least (taller for a long quote; cards in a row match the tallest), the quote in `quote-lg` (32px)"
-    },
-    {
-     "kind": "added",
-     "text": "**A single card:** when the Large card is the only quote in its section, it takes the full width of the content column. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide."
-    },
-    {
-     "kind": "removed",
-     "text": "**On its own:** place the card in a section (`.q-section` › `.q-section__inner`), centered at up to 939px, the Large card's Figma width."
-    }
-   ]
-  },
-  {
-   "type": "guide",
-   "name": "Tier 1: primary (conversion)",
-   "guide": "Buttons and Links",
-   "gid": "guide-8",
-   "section": "Tier 1: primary (conversion)",
-   "action": "changed",
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker red on hover, gray when disabled. Large or small, never next to another primary. An icon is optional and only for a universal action, such as Download, Book a Meeting or playing a video.",
-     "was": "Red filled: `primary`, or `primary-inverted` on dark and photo grounds. A darker red on hover, gray when disabled. Large or small, never next to another primary. An icon is optional and only for a universal action, such as Download or Book a Meeting."
-    },
-    {
-     "kind": "added",
-     "text": "Label: Watch Video / See It in Action · Icon: Yes, the play icon"
-    },
-    {
-     "kind": "added",
-     "text": "A primary button that plays a video carries the play icon before its label: the same triangle as the play button on the video. Use \"Watch Video\" for a recording and \"See It in Action\" for a product demo."
-    }
-   ],
-   "minor": true
-  },
-  {
-   "type": "guide",
-   "name": "Utility icons",
-   "guide": "Icons and Logos",
-   "gid": "guide-6",
-   "section": "Utility icons",
-   "action": "changed",
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Mic marks Speaking Engagement and more is the collapsed breadcrumbs button; image, user, browser and link-square are ready for new components. Placeholder images (the empty avatar and media) keep their filled glyphs. One utility icon is filled: play, the triangle from the video play button, for buttons that play a video (\"Watch Video\", \"See It in Action\"). It is shown on the Icon page.",
-     "was": "**Utility icons** are the icons Flex's components are built with, kept in the Icons group and the `Icon` component: download, arrow-right / arrow-left, outlink, search, check, filter, menu, time, chevrons in four directions, plus, cross, more and the calendar's view icons (list, month, grid). They are line icons drawn in the Hugeicons style (24px grid, round caps and joins), so they sit beside Hugeicons at the same stroke weight at every size; the `Icon` component sets the weight. Mic marks Speaking Engagement and more is the collapsed breadcrumbs button; image, user, browser and link-square are ready for new components. Placeholder images (the empty avatar and media) keep their filled glyphs."
-    }
-   ],
-   "minor": true
   },
   {
    "type": "guide",
@@ -175,19 +55,15 @@
    "guide": "Media",
    "gid": "guide-9",
    "section": "Cover or fit to width",
-   "action": "added",
+   "action": "changed",
    "notes": [
     {
-     "kind": "added",
-     "text": "A picture sits in a module's media box in one of two ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. Video always covers its 16:9 box. The Media page shows both."
+     "kind": "changed",
+     "text": "A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Polar Blue box, with the same padding on all four sides: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three.",
+     "was": "A picture sits in a module's media box in one of two ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. Video always covers its 16:9 box. The Media page shows both."
     }
-   ]
-  },
-  {
-   "type": "asset",
-   "action": "added",
-   "name": "icon-play.svg",
-   "group": "Icons"
+   ],
+   "minor": true
   },
   {
    "type": "site",
@@ -199,98 +75,21 @@
  "shots": [
   {
    "name": "Media",
-   "label": "Placeholder / Image · cover (default) / Image · fit to width / Video",
+   "label": "Product image · fit to width / Product image · inset: Polar Blue, the same padding on every",
    "new": true,
    "after": "changes/draft/Media-0-after.webp"
   },
   {
    "name": "Media",
-   "label": "Cover: a product image loses its sides / Fit to width: it stays whole",
-   "new": true,
-   "after": "changes/draft/Media-2-after.webp"
-  },
-  {
-   "name": "Media",
-   "label": "Placeholder / Image / Video",
-   "before": "changes/draft/Media-90-before.webp",
-   "removed": true
-  },
-  {
-   "name": "Button",
-   "label": "Primary",
-   "before": "changes/draft/Button-0-before.webp",
-   "after": "changes/draft/Button-0-after.webp"
-  },
-  {
-   "name": "Button",
-   "label": "Primary (2)",
-   "before": "changes/draft/Button-1-before.webp",
-   "after": "changes/draft/Button-1-after.webp"
-  },
-  {
-   "name": "Button",
-   "label": "Secondary",
-   "before": "changes/draft/Button-2-before.webp",
-   "after": "changes/draft/Button-2-after.webp",
-   "moreParts": 1
-  },
-  {
-   "name": "TestimonialCard",
-   "label": "Large · in a carousel, 939px",
-   "new": true,
-   "after": "changes/draft/TestimonialCard-0-after.webp"
-  },
-  {
-   "name": "TestimonialCard",
-   "label": "Large · a single card: the full width of the content column",
-   "new": true,
-   "after": "changes/draft/TestimonialCard-1-after.webp"
-  },
-  {
-   "name": "TestimonialCard",
-   "label": "Large",
-   "before": "changes/draft/TestimonialCard-90-before.webp",
-   "removed": true
-  },
-  {
-   "name": "Icon",
-   "label": "Qualys utility icons",
-   "before": "changes/draft/Icon-0-before.webp",
-   "after": "changes/draft/Icon-0-after.webp"
+   "label": "Cover: a product image loses its sides / Fit to width: it stays whole / Inset: whole, with 16px padding",
+   "before": "changes/draft/Media-1-before.webp",
+   "after": "changes/draft/Media-1-after.webp"
   }
  ],
  "v": 2,
- "why": [
-  {
-   "about": "Media",
-   "text": "The usage notes needed to explain the choice between covering the box and fitting to width, and videos needed a labeled play button (Watch Video, See It in Action) as a variant of the play disc."
-  },
-  {
-   "about": "Media",
-   "text": "On review, a video keeps the white play disc; the labeled play button is a row of the primary button instead."
-  },
-  {
-   "about": "Button",
-   "text": "A primary button needed a play icon for the Watch Video and See It in Action calls to action, reusing the play button's triangle."
-  },
-  {
-   "about": "Button",
-   "text": "The play button is shown with the primary button's icon types, with the play icon before the label."
-  },
-  {
-   "about": "TestimonialCard",
-   "text": "A single Large card should use the full width instead of being held at 939px."
-  },
-  {
-   "about": "Icon",
-   "text": "The play icon was added so buttons can reuse the video play button's triangle."
-  }
- ],
- "headline": "Updated icons · Updated 4 components · Updated Media guide",
+ "headline": "Updated Media",
  "highlights": [
-  "Icons: 1 added",
-  "Updated components: 4, including Media, Button and TestimonialCard",
-  "Updated guide: Media"
+  "Updated Media"
  ],
  "minor": false
 }

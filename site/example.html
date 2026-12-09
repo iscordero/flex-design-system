@@ -1352,6 +1352,9 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 /* fit="width": the whole picture at the box's full width. The box takes the picture's height (Media clears the ratio), so nothing is cropped; no gray ground, so a picture with a transparent ground sits on the section */
 .q-media--fit { display: block; background: none; }
 .q-media--fit > img { position: static; height: auto; }
+/* fit="inset": the whole picture inside a Polar Blue box, the same padding on all four sides (32px, 16px on mobile). The box takes the picture's height plus the padding, which is what keeps the padding even */
+.q-media--inset { box-sizing: border-box; padding: var(--spacing-2xl); background: var(--surface-blue-100); }
+.q-media--inset > img { border-radius: var(--radius-media); }
 .q-play { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--surface-neutral-100); color: var(--asphalt); cursor: pointer; transition: transform 200ms ease-in-out; }
 .q-play:hover { transform: scale(1.06); }
 .q-play:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -4538,12 +4541,14 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   }
   /* Media — an image, or a video poster with the play button; with no source it shows the gray placeholder from Figma.
      fit: "cover" (default) fills the box and crops the picture to its shape; "width" shows the whole picture at the box's
-     full width and lets the box take the picture's height, so no ratio applies (images only: a video keeps its 16:9 box). */
+     full width and lets the box take the picture's height, so no ratio applies; "inset" does the same inside a Polar Blue
+     box with the same padding on every side (images only: a video keeps its 16:9 box). */
   function Media(p) {
     var ps = React.useState(false), playing = ps[0], setPlaying = ps[1];
     var video = p.video, vsrc = typeof video === 'string' ? video : null;
     var poster = p.poster || p.src;
-    var fit = p.fit === 'width' && !video && !!p.src;
+    var inset = p.fit === 'inset' && !video && !!p.src;
+    var fit = (inset || p.fit === 'width') && !video && !!p.src;
     var style = fit ? Object.assign({ aspectRatio: 'auto' }, p.style) : p.ratio ? Object.assign({ aspectRatio: String(p.ratio) }, p.style) : p.style;
     if (video) {
       if (playing && vsrc) return h('div', { className: cx('q-media', 'q-media--video', 'is-playing', p.className), style: style },
@@ -4553,7 +4558,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         p.children,
         playButton(p.playLabel, function (e) { if (p.onPlay) p.onPlay(e); if (vsrc && !e.defaultPrevented) setPlaying(true); }, 'q-media__play'));
     }
-    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', fit && 'q-media--fit', p.className), style: style },
+    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', fit && 'q-media--fit', inset && 'q-media--inset', p.className), style: style },
       p.src ? h('img', { src: p.src, alt: p.alt || '' }) : h('svg', { className: 'q-media__glyph', viewBox: '0 0 87.5 87.5', 'aria-hidden': 'true' }, h('path', { d: MEDIA_GLYPH, fill: 'currentColor', fillRule: 'evenodd' })),
       p.children);
   }
