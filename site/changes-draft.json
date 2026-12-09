@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "33a1757965445014c3ac4bdbbbed82db8c4b44a1",
  "pr": null,
  "items": [
@@ -856,6 +856,108 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Typography",
+   "text": "The trademark symbol was too large next to product names; it now matches the size used on the Qualys home page hero."
+  },
+  {
+   "about": "Trademark (TM)",
+   "text": "The trademark symbol was too large next to product names; it now matches the size used on the Qualys home page hero."
+  },
+  {
+   "about": "TabModule",
+   "text": "Centered tabs are the default, and headings always line up with the top of the image, whatever the length of the copy."
+  },
+  {
+   "about": "StandardTable",
+   "text": "Columns are sized in proportion to their content, so tables don't show large white gaps when content lengths differ."
+  },
+  {
+   "about": "copy-max",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds."
+  },
+  {
+   "about": "Copy width",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds."
+  },
+  {
+   "about": "Line length",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds."
+  },
+  {
+   "about": "Hero",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds. Eyebrows use Dark Navy."
+  },
+  {
+   "about": "TypographicHeader",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds. Eyebrows are all caps in Dark Navy."
+  },
+  {
+   "about": "DrawerCard",
+   "text": "Copy should never run the full width of the screen; it stops at two thirds."
+  },
+  {
+   "about": "AccordionModule",
+   "text": "Copy should never run the full width of the screen; eyebrows are all caps in Dark Navy."
+  },
+  {
+   "about": "CardModule",
+   "text": "Eyebrows are all caps at smaller sizes and use Dark Navy."
+  },
+  {
+   "about": "GeneralContent",
+   "text": "Eyebrows are all caps at smaller sizes and use Dark Navy, and the examples show eyebrow text."
+  },
+  {
+   "about": "Eyebrows",
+   "text": "Eyebrows are all caps at smaller sizes and use the new Dark Navy."
+  },
+  {
+   "about": "text-eyebrow",
+   "text": "Eyebrows use the new Dark Navy."
+  },
+  {
+   "about": "Text",
+   "text": "Eyebrows use the new Dark Navy."
+  },
+  {
+   "about": "TestimonialCarousel",
+   "text": "Quotes are sized against the longest testimonial so the cards and controls fit one screen, with a large or medium option."
+  },
+  {
+   "about": "TestimonialCard",
+   "text": "Quotes are sized against the longest testimonial so the cards and controls fit one screen, with a large or medium option."
+  },
+  {
+   "about": "Carousel",
+   "text": "The slide indicator controls stay centered, with the buttons beneath the progress bar."
+  },
+  {
+   "about": "Footer",
+   "text": "The footer uses Dark Navy (#1D2737) instead of black, the same on every page and at every width."
+  },
+  {
+   "about": "surface-blue-600",
+   "text": "The footer uses Dark Navy (#1D2737) instead of black."
+  },
+  {
+   "about": "navy",
+   "text": "The footer and eyebrows use Dark Navy (#1D2737)."
+  },
+  {
+   "about": "Surfaces",
+   "text": "The footer uses Dark Navy (#1D2737) instead of black."
+  },
+  {
+   "about": "Centered or left-aligned",
+   "text": "Designers needed a rule for when to center and when to left-align, with examples."
+  },
+  {
+   "about": "Page cadence",
+   "text": "Pages needed a rhythm so sections don't blend together or follow a rote pattern."
+  }
+ ],
  "headline": "New tokens (4) · Updated 18 components · Updated 3 guides",
  "highlights": [
   "Colors added: navy (#1d2737), surface-blue-600 (navy, #1d2737) and text-eyebrow (navy, #1d2737)",
