@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Media" height=1154 width=1248 subtitle="Component · The media slot the modules share: the placeholder, an image that covers its box, fits its width or sits inset on Polar Blue, and a video with the play button." -->
+<!-- @dsCard group="Components · Media" height=1026 width=1248 subtitle="Component · The media slot the modules share: the placeholder, an image that covers its box, fits its width or sits inset on Misty Blue, and a video with the play button." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -27,12 +27,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
     col('Video', h(Q.Media, {ratio: '16 / 9', video: true}))),
   row(
     col('Product screenshot \u00b7 fit to width', h(Q.Media, {fit: 'width', src: DASH, alt: DASH_ALT})),
-    col('Product screenshot \u00b7 inset on Polar Blue, with a soft shadow', h(Q.Media, {fit: 'inset', src: DASH, alt: DASH_ALT}))),
+    col('Inset on Misty Blue \u00b7 32px padding (default)', h(Q.Media, {fit: 'inset', src: DASH, alt: DASH_ALT})),
+    col('Inset \u00b7 24px padding', h(Q.Media, {fit: 'inset', padding: 'sm', src: DASH, alt: DASH_ALT}))),
   h('div', {className: 'cap'}, 'Mobile'),
   h('div', {className: 'phones'},
     mob('Cover: a product screenshot loses its sides', h(Q.Media, {ratio: '67 / 50', src: DASH, alt: DASH_ALT})),
     mob('Fit to width: it stays whole', h(Q.Media, {fit: 'width', src: DASH, alt: DASH_ALT})),
-    mob('Inset: whole, with 16px padding', h(Q.Media, {fit: 'inset', src: DASH, alt: DASH_ALT})))));
+    mob('Inset: whole, with 16px padding at both sizes', h(Q.Media, {fit: 'inset', src: DASH, alt: DASH_ALT})))));
 </script>
 </body>
 </html>
