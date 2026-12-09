@@ -10542,6 +10542,215 @@
    ],
    "minor": false,
    "order": 179675390400
+  },
+  {
+   "id": "9e0a45d",
+   "sha": "9e0a45dfbeb76348085ebc5c95d9e3b2202b99ea",
+   "date": "2026-12-09",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 12,
+    "url": "https://github.com/iscordero/flex-design-system/pull/12"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Media",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 28,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "Option: Inset · Prop: `fit=\"inset\"` · What it does: The whole picture sits inside a Polar Blue box (`surface-blue-100`) with the same padding on all four sides: `spacing-2xl`, which is 32px, and 16px on mobile. The picture has `radius-media` corners and a soft shadow (`shadow-dropdown`). Nothing is cropped. · Use it for: A product screenshot or device mockup that should read as a framed piece on its own ground, not as part of the page."
+      },
+      {
+       "kind": "changed",
+       "text": "**Fit to width** and **Inset** don't use `ratio` or the module's ratio: the box takes its height from the picture, so a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy.",
+       "was": "**Fit to width** doesn't use `ratio` or the module's ratio: a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy. It has no gray ground, so a picture with a transparent ground sits on the section."
+      },
+      {
+       "kind": "added",
+       "text": "**Fit to width** has no gray ground, so a picture with a transparent ground sits on the section."
+      },
+      {
+       "kind": "added",
+       "text": "**Inset** keeps its padding even because the box follows the picture: the box is the picture's height plus the padding, top and bottom. Its ground is always Polar Blue, so don't use it in a Polar Blue section or container, where the box would disappear. The shadow follows the picture's shape, so a device mockup with a transparent ground gets the device's shadow, not a rectangle's; it sets a light screenshot's edges apart from the Polar Blue."
+      },
+      {
+       "kind": "changed",
+       "text": "In each case a picture narrower than its box is scaled up to fill the width, so supply it large enough to stay sharp.",
+       "was": "Either way a picture narrower than its box is scaled up to the box's width, so supply it large enough to stay sharp."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Cover or fit to width",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Cover or fit to width",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Polar Blue box, with the same padding on all four sides and a soft shadow under the picture: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three.",
+       "was": "A picture sits in a module's media box in one of two ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. Video always covers its 16:9 box. The Media page shows both."
+      }
+     ],
+     "minor": true
+    },
+    {
+     "type": "asset",
+     "action": "added",
+     "name": "product-identity-dashboard.webp",
+     "group": "Images"
+    }
+   ],
+   "shots": [
+    {
+     "name": "Media",
+     "label": "Product screenshot · fit to width / Product screenshot · inset on Polar Blue, with a soft shadow",
+     "new": true,
+     "after": "changes/9e0a45d/Media-0-after.webp"
+    },
+    {
+     "name": "Media",
+     "label": "Cover: a product screenshot loses its sides / Fit to width: it stays whole / Inset: whole, with 16px padding",
+     "before": "changes/9e0a45d/Media-1-before.webp",
+     "after": "changes/9e0a45d/Media-1-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Media",
+     "text": "A way was asked for to show a product screenshot whole on a Polar Blue background, with the same padding all around and a soft shadow so its edges stand out."
+    },
+    {
+     "about": "product-identity-dashboard.webp",
+     "text": "A flat product screenshot for the Media examples, to show a flat UI instead of a device."
+    }
+   ],
+   "headline": "Updated images · Updated Media",
+   "highlights": [
+    "Images: 1 added",
+    "Updated Media"
+   ],
+   "minor": false,
+   "order": 179683862400
+  },
+  {
+   "id": "3555026",
+   "sha": "35550263c78a2419afc88f32bb21e5a44cacd71b",
+   "date": "2026-12-09",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 15,
+    "url": "https://github.com/iscordero/flex-design-system/pull/15"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Media",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 14,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder. Optionally `fit` for an image, and `padding` with an inset image.",
+       "was": "**Provide:** `src` and `alt` for an image; `video` and `poster` for a video. With neither it shows the Figma placeholder. Optionally `fit` for an image."
+      },
+      {
+       "kind": "changed",
+       "text": "Option: Inset · What it does: The whole picture sits inside a Misty Blue box (`surface-blue-200`) with the same padding on all four sides: 32px (`spacing-2xl`), or 24px (`spacing-xl`) with `padding=\"sm\"`. Both are 16px on mobile. The picture has `radius-media` corners and a soft shadow (`shadow-dropdown`). Nothing is cropped.",
+       "was": "What it does: The whole picture sits inside a Polar Blue box (`surface-blue-100`) with the same padding on all four sides: `spacing-2xl`, which is 32px, and 16px on mobile. The picture has `radius-media` corners and a soft shadow (`shadow-dropdown`). Nothing is cropped."
+      },
+      {
+       "kind": "changed",
+       "text": "**Inset** keeps its padding even because the box follows the picture: the box is the picture's height plus the padding, top and bottom. Its ground is always Misty Blue, so don't use it on a Misty Blue ground, where the box would disappear. The shadow follows the picture's shape, so a device mockup with a transparent ground gets the device's shadow, not a rectangle's; it sets a light screenshot's edges apart from the Misty Blue.",
+       "was": "**Inset** keeps its padding even because the box follows the picture: the box is the picture's height plus the padding, top and bottom. Its ground is always Polar Blue, so don't use it in a Polar Blue section or container, where the box would disappear. The shadow follows the picture's shape, so a device mockup with a transparent ground gets the device's shadow, not a rectangle's; it sets a light screenshot's edges apart from the Polar Blue."
+      },
+      {
+       "kind": "added",
+       "text": "**Inset padding:** 32px is the default. Choose 24px with `padding=\"sm\"` (in a module, `media={{ src, alt, fit: \"inset\", padding: \"sm\" }}`) when the picture should be larger in its box, for example in a narrow column. On mobile both are 16px."
+      }
+     ],
+     "propsAdded": [
+      {
+       "name": "padding",
+       "doc": "with fit=\"inset\", the padding around the picture: 'lg' (default) is 32px, 'sm' is 24px; both are 16px on mobile"
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Cover or fit to width",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Cover or fit to width",
+     "action": "changed",
+     "wording": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Misty Blue box, with the same padding on all four sides (32px, or 24px as an option) and a soft shadow under the picture: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three.",
+       "was": "A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Polar Blue box, with the same padding on all four sides and a soft shadow under the picture: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three."
+      }
+     ],
+     "minor": true
+    }
+   ],
+   "shots": [
+    {
+     "name": "Media",
+     "label": "Product screenshot · fit to width / Inset on Misty Blue · 32px padding (default) / Inset · 24px padding",
+     "new": true,
+     "after": "changes/3555026/Media-0-after.webp"
+    },
+    {
+     "name": "Media",
+     "label": "Cover: a product screenshot loses its sides / Fit to width: it stays whole / Inset: whole, with 16px padding at both sizes",
+     "before": "changes/3555026/Media-1-before.webp",
+     "after": "changes/3555026/Media-1-after.webp"
+    },
+    {
+     "name": "Media",
+     "label": "Product screenshot · fit to width / Product screenshot · inset on Polar Blue, with a soft shadow",
+     "before": "changes/3555026/Media-90-before.webp",
+     "removed": true
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Media",
+     "text": "The inset box's background was changed to Misty Blue (blue 200), and a 24px padding option was asked for alongside the 32px default."
+    }
+   ],
+   "headline": "Updated Media",
+   "highlights": [
+    "Updated Media"
+   ],
+   "minor": false,
+   "order": 179684008300
   }
  ]
 }

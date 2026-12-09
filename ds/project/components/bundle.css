@@ -1152,6 +1152,10 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 /* fit="width": the whole picture at the box's full width. The box takes the picture's height (Media clears the ratio), so nothing is cropped; no gray ground, so a picture with a transparent ground sits on the section */
 .q-media--fit { display: block; background: none; }
 .q-media--fit > img { position: static; height: auto; }
+/* fit="inset": the whole picture inside a Misty Blue box (surface-blue-200), the same padding on all four sides: 32px, or 24px with padding="sm"; both are 16px on mobile. The box takes the picture's height plus the padding, which is what keeps the padding even. The soft shadow is a drop-shadow so it follows a transparent picture's shape; shadow-dropdown reaches 16px, which fits inside the mobile padding (the card shadow would be cut off by the box) */
+.q-media--inset { box-sizing: border-box; padding: var(--spacing-2xl); background: var(--surface-blue-200); }
+.q-media--inset-sm { padding: var(--spacing-xl); }
+.q-media--inset > img { border-radius: var(--radius-media); filter: drop-shadow(var(--shadow-dropdown)); }
 .q-play { position: relative; display: flex; flex: none; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--surface-neutral-100); color: var(--asphalt); cursor: pointer; transition: transform 200ms ease-in-out; }
 .q-play:hover { transform: scale(1.06); }
 .q-play:focus-visible { outline: none; box-shadow: var(--focus-ring); }
