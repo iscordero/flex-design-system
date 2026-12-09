@@ -811,8 +811,10 @@ export interface MediaProps {
   onPlay?: (event: React.MouseEvent) => void;
   /** accessible name of the play button, default "Play video" */
   playLabel?: string;
-  /** how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height; 'inset' shows the whole picture inside a Polar Blue box with the same padding on every side and a soft shadow. A video always covers. */
+  /** how an image sits in the box: 'cover' (default) fills it and is cropped to its shape; 'width' shows the whole picture at the full width and the box takes the picture's height; 'inset' shows the whole picture inside a Misty Blue box with the same padding on every side and a soft shadow. A video always covers. */
   fit?: 'cover' | 'width' | 'inset';
+  /** with fit="inset", the padding around the picture: 'lg' (default) is 32px, 'sm' is 24px; both are 16px on mobile */
+  padding?: 'lg' | 'sm';
   /** CSS aspect-ratio, for example "16 / 9"; not used with fit="width" or fit="inset" */
   ratio?: string | number;
   style?: React.CSSProperties;
