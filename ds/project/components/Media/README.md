@@ -11,16 +11,19 @@ The image or video slot the block modules share: Hero, GeneralContent, TabModule
 - Give the play button a name with `playLabel` when "Play video" isn't specific enough.
 - Write `alt` text that says what the picture shows; leave it empty for decoration.
 
-## Cover or fit to width
+## Cover, fit to width or inset
 
-An image sits in its box in one of two ways. Choose with `fit`; in a module, pass it with the picture: `media={{ src, alt, fit: "width" }}`.
+An image sits in its box in one of three ways. Choose with `fit`; in a module, pass it with the picture: `media={{ src, alt, fit: "width" }}`.
 
 | Option | Prop | What it does | Use it for |
 | --- | --- | --- | --- |
 | Cover | `fit="cover"` (default) | The picture fills the box and is cropped to the box's shape. The box keeps its ratio, so media line up from module to module. | Photography and video posters, where losing the edges does no harm. |
 | Fit to width | `fit="width"` | The whole picture shows at the box's full width, and the box takes the picture's own height. Nothing is cropped. | Product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. |
+| Inset | `fit="inset"` | The whole picture sits inside a Polar Blue box (`surface-blue-100`) with the same padding on all four sides: `spacing-2xl`, which is 32px, and 16px on mobile. The picture has `radius-media` corners and a soft shadow (`shadow-dropdown`). Nothing is cropped. | A product screenshot or device mockup that should read as a framed piece on its own ground, not as part of the page. |
 
 - **Cover** crops from the center: keep the subject in the middle of the picture and clear of the edges. The same picture is cropped differently on mobile, where the box is closer to square.
-- **Fit to width** doesn't use `ratio` or the module's ratio: a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy. It has no gray ground, so a picture with a transparent ground sits on the section.
-- Either way a picture narrower than its box is scaled up to the box's width, so supply it large enough to stay sharp.
+- **Fit to width** and **Inset** don't use `ratio` or the module's ratio: the box takes its height from the picture, so a tall picture makes a tall box. Crop the file itself to the shape you want, close to 16:9 beside copy.
+- **Fit to width** has no gray ground, so a picture with a transparent ground sits on the section.
+- **Inset** keeps its padding even because the box follows the picture: the box is the picture's height plus the padding, top and bottom. Its ground is always Polar Blue, so don't use it in a Polar Blue section or container, where the box would disappear. The shadow follows the picture's shape, so a device mockup with a transparent ground gets the device's shadow, not a rectangle's; it sets a light screenshot's edges apart from the Polar Blue.
+- In each case a picture narrower than its box is scaled up to fill the width, so supply it large enough to stay sharp.
 - A video always covers its 16:9 box; use a 16:9 poster.
