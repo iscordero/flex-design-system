@@ -33,7 +33,7 @@ Aspect ratios: 16:9 for heroes and for card images (Event, Webinar, Resource and
 
 ### Cover or fit to width
 
-A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Polar Blue box, with the same padding on all four sides and a soft shadow under the picture: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three.
+A picture sits in a module's media box in one of three ways. **Cover**, the default, fills the box and crops the picture to the box's shape: use it for photography and video posters, and keep the subject in the middle, clear of the edges. **Fit to width** shows the whole picture at the box's full width and lets the box take the picture's own height, so nothing is cropped: use it for product screenshots, device mockups, diagrams, charts and anything with text or interface that must stay whole. **Inset** is fit to width inside a Misty Blue box, with the same padding on all four sides (32px, or 24px as an option) and a soft shadow under the picture: use it when a product screenshot or device mockup should read as a framed piece on its own ground. Video always covers its 16:9 box. The Media page shows all three.
 
 ### Photo heroes
 

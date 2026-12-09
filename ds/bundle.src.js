@@ -1664,8 +1664,9 @@
   }
   /* Media — an image, or a video poster with the play button; with no source it shows the gray placeholder from Figma.
      fit: "cover" (default) fills the box and crops the picture to its shape; "width" shows the whole picture at the box's
-     full width and lets the box take the picture's height, so no ratio applies; "inset" does the same inside a Polar Blue
-     box with the same padding on every side and a soft shadow under the picture (images only: a video keeps its 16:9 box). */
+     full width and lets the box take the picture's height, so no ratio applies; "inset" does the same inside a Misty Blue
+     box with the same padding on every side and a soft shadow under the picture (images only: a video keeps its 16:9 box).
+     padding: with "inset", "lg" (default) is 32px and "sm" is 24px; both are 16px on mobile. */
   function Media(p) {
     var ps = React.useState(false), playing = ps[0], setPlaying = ps[1];
     var video = p.video, vsrc = typeof video === 'string' ? video : null;
@@ -1681,7 +1682,7 @@
         p.children,
         playButton(p.playLabel, function (e) { if (p.onPlay) p.onPlay(e); if (vsrc && !e.defaultPrevented) setPlaying(true); }, 'q-media__play'));
     }
-    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', fit && 'q-media--fit', inset && 'q-media--inset', p.className), style: style },
+    return h('div', { className: cx('q-media', !p.src && 'q-media--empty', fit && 'q-media--fit', inset && 'q-media--inset', inset && p.padding === 'sm' && 'q-media--inset-sm', p.className), style: style },
       p.src ? h('img', { src: p.src, alt: p.alt || '' }) : h('svg', { className: 'q-media__glyph', viewBox: '0 0 87.5 87.5', 'aria-hidden': 'true' }, h('path', { d: MEDIA_GLYPH, fill: 'currentColor', fillRule: 'evenodd' })),
       p.children);
   }
