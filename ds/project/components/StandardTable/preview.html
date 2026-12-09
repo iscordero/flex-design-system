@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Tables" height=2995 width=1440 subtitle="Block module · A plain table of copy: standard, compact for data, striped rows; stacks or scrolls on phones." -->
+<!-- @dsCard group="Page modules · Tables" height=4536 width=1440 subtitle="Block module · A plain table of copy: standard, compact for data, striped rows; stacks or scrolls on phones." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -28,11 +28,24 @@ var DROWS = [
   ['Latin America', '9,385', '64', '402', '1,388', '90%', '7.2', 'M. Costa'],
   ['Middle East', '6,112', '41', '275', '942', '87%', '8.6', 'L. Haddad'],
   ['Africa', '3,940', '22', '160', '611', '83%', '10.3', 'N. Okafor']];
+/* Column sizing: each column's share follows the length of its content. */
+var LONG = 'Continuous discovery and assessment of every asset across on-premises, cloud, container and remote environments, with findings normalized, deduplicated and ranked by the chance of exploitation and the value of the asset, so remediation starts where it lowers risk the most.';
+var MIXED = {label: 'Controls checked', columns: ['#', 'Control', 'What It Checks', 'Status'], rows: [
+  ['1', 'Asset inventory', 'Finds every asset across on-premises, cloud and remote environments, and keeps the inventory current as assets come and go.', 'Passed'],
+  ['2', 'Patch compliance', 'Finds missing patches and deploys them from the same console.', 'Failed'],
+  ['12', 'Configuration', 'Checks configurations against CIS benchmarks.', 'Passed']]};
+var EXTREME = {label: 'Findings', columns: ['ID', 'Finding', 'Fixed'], rows: [['A1', LONG + ' ' + LONG, 'Yes'], ['B2', 'Short note.', 'No'], ['C3', LONG, 'Yes']]};
+var SHORT = {label: 'Plans', columns: ['Plan', 'Seats', 'Price'], rows: [['Starter', '25', '$1,200'], ['Team', '100', '$4,000'], ['Enterprise', 'Unlimited', 'Custom']]};
+function fit(data, extra) { return h(Q.StandardTable, Object.assign({}, data, extra)); }
 function std(extra) { return h(Q.StandardTable, Object.assign({label: 'Qualys modules compared', columns: COLS, rows: ROWS}, extra)); }
 function cmp(extra) { return h(Q.StandardTable, Object.assign({label: 'Vulnerabilities by region', size: 'compact', rowHeaders: true, columns: DCOLS, rows: DROWS}, extra)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Standard'), std(),
   cap('Standard · striped'), std({striped: true}),
+  cap('Column sizing · short and long columns: each column\u2019s width follows the length of its content'), fit(MIXED),
+  cap('Column sizing · the same table with equal columns (columnSizing="equal"), for comparison: gaps beside the short values, more wrapping in the long column'), fit(MIXED, {columnSizing: 'equal'}),
+  cap('Column sizing · large differences: a very long cell wraps; its column is never more than six times the narrowest'), fit(EXTREME),
+  cap('Column sizing · short values only: the table is as wide as its content can use, not the full column'), fit(SHORT),
   cap('Compact · data, numbers right-aligned, first column as row headers'), cmp(),
   cap('Compact · striped'), cmp({striped: true}),
   cap('Mobile — standard stacks each row; compact scrolls sideways with the first column held'), h('div', {className: 'phones'},

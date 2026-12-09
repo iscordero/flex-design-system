@@ -1,0 +1,867 @@
+{
+ "id": "draft",
+ "sha": "",
+ "draft": true,
+ "date": "2026-12-09",
+ "author": "Claude",
+ "with": [],
+ "approvedBy": [],
+ "commits": 0,
+ "base": "33a1757965445014c3ac4bdbbbed82db8c4b44a1",
+ "pr": null,
+ "items": [
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "AccordionModule",
+   "what": [
+    "look"
+   ],
+   "weight": 9
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "AppGrid",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 11,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Copy:** 800px wide at most (and never more than two thirds of the screen, `copy-max`): the heading in `h2`, 16px, the body in `paragraph-rg`, then a blue TextLink with an arrow. 48px below it, the cards.",
+     "was": "**Copy:** 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a blue TextLink with an arrow. 48px below it, the cards."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Card",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 2,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Eyebrow:** Wix Madefor Text SemiBold 14px, uppercase, +5%, `text-eyebrow` (Dark Navy). **Tag name:** Medium 16px, `text-accent-primary`. Either sits 10px above the heading.",
+     "was": "**Eyebrow:** Wix Madefor Text SemiBold 14px, uppercase, +5%, `text-secondary`. **Tag name:** Medium 16px, `text-accent-primary`. Either sits 10px above the heading."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "CardModule",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 11,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Copy block:** eyebrow, heading (h2), body and buttons, at most 800px wide (and never more than two thirds of the screen, `copy-max`); 48px above the cards (24px on mobile). `align=\"center\"` centers it.",
+     "was": "**Copy block:** eyebrow, heading (h2), body and buttons, at most 800px wide; 48px above the cards (24px on mobile). `align=\"center\"` centers it."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Carousel",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 18,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** the cards as children, a `label` that names the set (\"Latest resources\"), and optionally `variant=\"single\"`, `slideWidth`, a `title`, a `link` and `controls`.",
+     "was": "**Provide:** the cards as children, a `label` that names the set (\"Latest resources\"), and optionally `variant=\"single\"`, `slideWidth`, a `title` and a `link`."
+    },
+    {
+     "kind": "changed",
+     "text": "**Controls,** 36px under the cards and centered on the column: the progress bar in the middle, then the two buttons centered 24px beneath it. This is the default for every carousel, so the slide indicator always sits in the same place. `controls=\"right\"` puts the bar and the buttons on one row at the right of the column (bar, 48px, buttons), which is 28px shorter; use it only where the height matters more than the balance.",
+     "was": "**Controls,** 36px under the cards and right-aligned to the column: the progress bar, 48px, then the two buttons."
+    }
+   ],
+   "propsAdded": [
+    {
+     "name": "controls",
+     "doc": "where the progress bar and buttons sit: 'center' (default) puts the bar in the middle with the buttons centered beneath it; 'right' puts both on one row at the right"
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "DrawerCard",
+   "what": [
+    "look"
+   ],
+   "weight": 1
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "ExamplePage",
+   "what": [
+    "look"
+   ],
+   "weight": 2,
+   "follows": [
+    "CardModule",
+    "Carousel",
+    "Footer",
+    "GeneralContent",
+    "Hero",
+    "Nav",
+    "TabModule",
+    "TestimonialCarousel"
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Footer",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 8,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Ground:** `surface-blue-600` (Dark Navy, #1D2737), the same on every page and at every width; the footer is the only place this surface is used. A 402 × 40px notch rises from the top edge, centered, on a strip of the page ground (`surface-neutral-200`) built into the footer; the shield (75px wide) sits 15px below it. Content runs up to 1440px wide (`content-max`).",
+     "was": "**Ground:** `surface-neutral-600`. A 402 × 40px notch rises from the top edge, centered, on a strip of the page ground (`surface-neutral-200`) built into the footer; the shield (75px wide) sits 15px below it. Content runs up to 1440px wide (`content-max`)."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "FormModal",
+   "wording": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "600px wide. The header is the Modal header with the eyebrow (SemiBold 12px uppercase, `text-eyebrow` Dark Navy) and a 14px subtitle; the line under it runs edge to edge.",
+     "was": "600px wide. The header is the Modal header with the eyebrow (SemiBold 12px uppercase, blue) and a 14px subtitle; the line under it runs edge to edge."
+    }
+   ],
+   "minor": true
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "GeneralContent",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 14,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Copy:** eyebrow in `eyebrow-lg` (18px, all caps, `text-eyebrow` Dark Navy), 12px, the heading in `h2` (SemiBold 38px), 12px, the body in `paragraph-rg`, 32px, the actions.",
+     "was": "**Copy:** eyebrow in `eyebrow-lg` (`text-secondary`), 12px, the heading in `h2` (SemiBold 38px), 12px, the body in `paragraph-rg`, 32px, the actions."
+    },
+    {
+     "kind": "changed",
+     "text": "**Mobile (under 768px):** 24px × 20px padding; images 67:50, videos 16:9; eyebrow 16px (all caps), heading 24px (`h2` on mobile); buttons stack full width with the TextLink centered under them. Banners get 16px padding and the play button moves to the bottom right corner.",
+     "was": "**Mobile (under 768px):** 24px × 20px padding; images 67:50, videos 16:9; eyebrow 16px, heading 24px (`h2` on mobile); buttons stack full width with the TextLink centered under them. Banners get 16px padding and the play button moves to the bottom right corner."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Hero",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 22,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Copy:** eyebrow in `eyebrow-xl` (22px, Title Case, `text-eyebrow` Dark Navy; white on a dark photo; 16px and all caps on mobile), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart.",
+     "was": "**Copy:** eyebrow in `eyebrow-xl` (22px, `text-secondary`), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart."
+    },
+    {
+     "kind": "changed",
+     "text": "**Left and center:** the copy block is two thirds of the screen at most, never more than 960px (`copy-max`); centered heroes center everything.",
+     "was": "**Left and center:** the copy block is 1000px at most; centered heroes center everything."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Nav",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 2,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Role: Eyebrow (\"PLATFORM APPS\", \"PARTNERS\") · Style: `eyebrow-xs` 12px, `text-eyebrow` (Dark Navy)",
+     "was": "Style: `eyebrow-xs` 12px, `text-secondary`"
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "StandardTable",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 40,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `columns` (titles, or `{ title, width, align }`) and `rows` (one array of cells per row, in column order, or `{ cells }`). Optionally `size`, `striped`, `rowHeaders`, `columnSizing` and a `label` naming the table for screen readers.",
+     "was": "**Provide:** `columns` (titles, or `{ title, width, align }`) and `rows` (one array of cells per row, in column order, or `{ cells }`). Optionally `size`, `striped`, `rowHeaders` and a `label` naming the table for screen readers."
+    },
+    {
+     "kind": "changed",
+     "text": "**Columns:** sized by their content (see Column sizing). 24px between columns and 24px inside the card's left and right edges.",
+     "was": "**Columns:** equal shares of the width by default; `width` gives a column a larger share (`2`) or a fixed track (`\"200px\"`). 24px between columns and 24px inside the card's left and right edges."
+    },
+    {
+     "kind": "added",
+     "text": "Columns are sized from what is in them, so a column of short values doesn't get the room of a column of sentences, and no column is left with a large empty gap. The rule is computed from the text (no measuring in the browser), so it gives the same result everywhere:"
+    },
+    {
+     "kind": "added",
+     "text": "**Length.** A column's length is the character count of its longest cell. Its title counts in full up to 16 characters; a longer title counts for half its length (it wraps onto two lines)."
+    },
+    {
+     "kind": "added",
+     "text": "**Limits.** The length is held between **8** and **48** characters, and is never less than the column's longest word (up to 20 characters). This is how large differences are handled: however long a cell is, the widest column is at most six times the narrowest, and the long text wraps instead of squeezing the others."
+    },
+    {
+     "kind": "added",
+     "text": "**Share.** Each column gets its length divided by the sum of the lengths, as a share of the row. Columns grow and shrink together as the table does."
+    }
+   ],
+   "moreNotes": 11,
+   "propsAdded": [
+    {
+     "name": "columnSizing",
+     "doc": "how columns share the row. 'content' (default): in proportion to the length of each column's longest cell, held between 8 and 48 characters, and the table is no wider than twice what its content needs. 'equal': equal shares, full width"
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "TabModule",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 45,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `items` — one per tab, each with `label`, `title`, `body`, `actions` and `media` — and optionally `align=\"left\"` and `label` (what the tabs are, for screen readers).",
+     "was": "**Provide:** `items` — one per tab, each with `label`, `title`, `body`, `actions` and `media` — and optionally `align=\"center\"` and `label` (what the tabs are, for screen readers)."
+    },
+    {
+     "kind": "changed",
+     "text": "**Tabs:** the Tabs component, centered at the top of the card; `align=\"left\"` puts them at the top left. Use up to eight short labels; longer sets scroll sideways.",
+     "was": "**Tabs:** the Tabs component, at the top left, or centered with `align=\"center\"`. Use up to eight short labels; longer sets scroll sideways."
+    },
+    {
+     "kind": "changed",
+     "text": "**Content,** 48px under the tabs: copy and media in two equal columns, 48px apart, lined up at the top (see Alignment and copy length).",
+     "was": "**Content,** 48px under the tabs: copy and media in two equal columns, 48px apart, centered on each other."
+    },
+    {
+     "kind": "added",
+     "text": "**Tablet (under 1024px):** one column, as in GeneralContent and AccordionModule: the copy, 32px, then the media at 16:9."
+    },
+    {
+     "kind": "added",
+     "text": "The rule for developers, tested with one-line to three-line headings and bodies from one sentence to three paragraphs (about 1,250 characters), at 1440, 1024, 768 and 390px:"
+    },
+    {
+     "kind": "added",
+     "text": "**Top-aligned, always.** The copy and the media start on the same line: the first line of the copy (the eyebrow if there is one, otherwise the heading) is level with the top edge of the media on every tab. Nothing is centered top to bottom, so a longer or shorter heading never moves where the copy starts."
+    }
+   ],
+   "moreNotes": 7
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Tag",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 2,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Eyebrow tag** (`variant=\"eyebrow\"`): `eyebrow-xs`, 12px SemiBold capitals with +5% letter spacing in `text-eyebrow` (Dark Navy). A small overline on a card or tile. Both take `href` to become links.",
+     "was": "**Eyebrow tag** (`variant=\"eyebrow\"`): `eyebrow-xs`, 12px SemiBold capitals with +5% letter spacing in `text-primary`. A small overline on a card or tile. Both take `href` to become links."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "TestimonialCard",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 11,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `quote`, `name`, `company`, `logo` and `logoAlt`; optionally `avatar`, `link`, `size`, `quoteSize`, `image` or `video`.",
+     "was": "**Provide:** `quote`, `name`, `company`, `logo` and `logoAlt`; optionally `avatar`, `link`, `size`, `image` or `video`."
+    },
+    {
+     "kind": "added",
+     "text": "**Quote size:** `quoteSize=\"md\"` sets the quote one step smaller for long quotes: `quote-md` (24px) on the large card, `quote-sm` (20px) on small and video cards. Large suits quotes of up to 200 characters (100 on a photo), medium up to about 600. In a TestimonialCarousel the module picks one size for all its cards (see its Quote size section)."
+    },
+    {
+     "kind": "changed",
+     "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”). Up to about 600 characters works at the medium quote size; beyond that, cut the quote.",
+     "was": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”)."
+    },
+    {
+     "kind": "added",
+     "text": "Don't let a quote run the full width of a wide card: it stops at two thirds of the screen (`copy-max`)."
+    }
+   ],
+   "propsAdded": [
+    {
+     "name": "quoteSize",
+     "doc": "the quote's type size: 'lg' (default: 32px on the large card, 24px on the small card) or 'md', one step down (24px and 20px), for long quotes"
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "TestimonialCarousel",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 41,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `items` (TestimonialCard props) and `size`; optionally a `title`, a `link`, `quoteSize` and `controls`.",
+     "was": "**Provide:** `items` (TestimonialCard props) and `size`; optionally a `title` and a `link`."
+    },
+    {
+     "kind": "changed",
+     "text": "Progress bar and buttons as in Carousel, 36px under the cards: the bar centered, the buttons centered 24px beneath it (`controls=\"right\"` puts them on one row at the right).",
+     "was": "Progress bar and buttons as in Carousel, right-aligned, 36px under the cards."
+    },
+    {
+     "kind": "added",
+     "text": "Every card in the module uses one quote size, chosen against the **longest** quote, so the cards, the progress bar and the buttons fit one screen together."
+    },
+    {
+     "kind": "added",
+     "text": "`quoteSize`: `lg` · Large card: `quote-lg` 32px · Small and video cards: `quote-md` 24px · Use it for: Short quotes: up to 200 characters (100 on a photo)"
+    },
+    {
+     "kind": "added",
+     "text": "`quoteSize`: `md` · Large card: `quote-md` 24px · Small and video cards: `quote-sm` 20px · Use it for: Long quotes: up to about 600 characters"
+    },
+    {
+     "kind": "added",
+     "text": "`quoteSize`: `auto` (default) · Large card: Picks for you · Use it for: Large while the longest quote is within the limit, medium once any quote is longer"
+    }
+   ],
+   "moreNotes": 6,
+   "propsAdded": [
+    {
+     "name": "quoteSize",
+     "doc": "one quote size for every card. 'auto' (default): large while the longest quote is up to 200 characters (100 on a photo), medium beyond that; 'lg' or 'md' sets it by hand"
+    },
+    {
+     "name": "controls",
+     "doc": "'center' (default): the progress bar in the middle with the buttons centered beneath it; 'right': both on one row at the right"
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "TypographicHeader",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 12,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "Section on `surface-neutral-200`, 48px top and bottom. The copy sits in a block two thirds of the screen wide, 960px at most (`copy-max`), centered in the page.",
+     "was": "Section on `surface-neutral-200`, 48px top and bottom. The copy sits in a 1000px block, centered in the page."
+    },
+    {
+     "kind": "changed",
+     "text": "**Eyebrow:** `eyebrow-lg` (Wix Madefor Text SemiBold 18px, all caps, 5% letter spacing), `text-eyebrow` (Dark Navy).",
+     "was": "**Eyebrow:** `eyebrow-lg` (Wix Madefor Text SemiBold 18px, 5% letter spacing), `text-secondary`."
+    },
+    {
+     "kind": "changed",
+     "text": "The left-aligned block is a `copy-max` block (two thirds of the screen, 960px at most) centered in the content column, as Figma draws it. Say if it should line up with the column edge instead.",
+     "was": "The left-aligned block is a 1000px block centered in the content column, as Figma draws it. Say if it should line up with the column edge instead."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Typography",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 2,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 22% of the text size in every style (8px at least; 12px beside 56px display text), with its top on the text's cap height. See the Typography guide.",
+     "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 50% of headings, display text and stats, 60% of body text (8px at least), with its top on the text's cap height. See the Typography guide."
+    }
+   ]
+  },
+  {
+   "type": "token",
+   "name": "copy-max",
+   "family": "layout",
+   "usage": "The widest a block of copy may be: two thirds of the screen, 960px at most (two thirds of the 1440px content column). It is never forced under 640px, so on tablets and phones copy fills its column. Copy never runs the full width of a desktop page.",
+   "action": "added",
+   "to": "clamp(640px, 66.667cqw, 960px)"
+  },
+  {
+   "type": "token",
+   "name": "navy",
+   "family": "color",
+   "usage": "Dark Navy. The footer surface and eyebrow text. White on it 15.0:1, Rhino 7.3:1; on white 15.0:1.",
+   "action": "added",
+   "to": "#1d2737",
+   "toColor": "#1d2737"
+  },
+  {
+   "type": "token",
+   "name": "surface-blue-600",
+   "family": "color",
+   "usage": "Dark Navy as a surface: the footer. White text 15.0:1, Rhino links 7.3:1.",
+   "action": "added",
+   "to": "{navy}",
+   "toColor": "#1d2737"
+  },
+  {
+   "type": "token",
+   "name": "text-eyebrow",
+   "family": "color",
+   "usage": "Eyebrow text on light surfaces (15.0:1 on white). On dark surfaces an eyebrow takes the surface's text color.",
+   "action": "added",
+   "to": "{navy}",
+   "toColor": "#1d2737"
+  },
+  {
+   "type": "guide",
+   "name": "Surfaces",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Surfaces",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**One page background everywhere:** `surface-neutral-200` (Warm Off White) is the ground of every page, section and module, so a page reads as one surface. Don't alternate light sections with White or Ecru; separate them with spacing. Cards, the nav, fields and menus are white (`surface-neutral-100`); Ecru (`surface-neutral-300`) is only for small fills inside a module, such as a featured table column or a highlight. A profile grid sits on its own panel, `avatar-container-bg` (Linen, #F1F0E9). Light blue sections and CTA form containers use `surface-blue-100` (Polar Blue); blue sections `surface-blue-300`; dark sections, dark heroes and dark cards `surface-neutral-600` (Charcoal). The footer alone uses `surface-blue-600` (Dark Navy, #1D2737), on every page and at every width; don't use Charcoal or black for it, and don't use Dark Navy for other sections. Text fields, form dropdowns and menus are white; filter dropdowns use `filter-bg` and contained search bars `search-bg`.",
+     "was": "**One page background everywhere:** `surface-neutral-200` (Warm Off White) is the ground of every page, section and module, so a page reads as one surface. Don't alternate light sections with White or Ecru; separate them with spacing. Cards, the nav, fields and menus are white (`surface-neutral-100`); Ecru (`surface-neutral-300`) is only for small fills inside a module, such as a featured table column or a highlight. A profile grid sits on its own panel, `avatar-container-bg` (Linen, #F1F0E9). Light blue sections and CTA form containers use `surface-blue-100` (Polar Blue); blue sections `surface-blue-300`; dark sections, dark heroes, the footer and dark cards `surface-neutral-600` (Charcoal). Text fields, form dropdowns and menus are white; filter dropdowns use `filter-bg` and contained search bars `search-bg`."
+    },
+    {
+     "kind": "changed",
+     "text": "Picture: Seven surfaces stacked like page sections: Warm Off White page background, Ecru and White alternate sections, Polar Blue light blue sections, Qualys Blue sections, Charcoal dark sections, Dark Navy footer."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Text",
+   "guide": "Color",
+   "gid": "guide-2",
+   "section": "Text",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "`text-primary` (Charcoal) for headings and body on any light ground; `text-secondary` (Asphalt) for disclaimers, placeholders and metadata; `text-inverted` on charcoal and blue. `text-accent-primary` (Qualys Blue) for emphasis in cards and drawers; `text-accent-secondary` (Qualys Red) for button text links; `text-eyebrow` (Dark Navy) for eyebrows on light grounds.",
+     "was": "`text-primary` (Charcoal) for headings and body on any light ground; `text-secondary` (Asphalt) for disclaimers, placeholders and metadata; `text-inverted` on charcoal and blue. `text-accent-primary` (Qualys Blue) for emphasis in cards and drawers; `text-accent-secondary` (Qualys Red) for button text links."
+    },
+    {
+     "kind": "changed",
+     "text": "Picture: Six text colors with their tokens: text-primary for headings and body, text-secondary for metadata, text-inverted on charcoal, text-accent-primary in blue for emphasis, text-accent-secondary in red for button text links, text-eyebrow in Dark Navy for eyebrows."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Content column",
+   "guide": "Layout, Spacing and Radius",
+   "gid": "guide-4",
+   "section": "Content column",
+   "action": "changed",
+   "wording": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "The content well is what is left of the screen between the page margins. It grows to a max width of 1440px (`container-max`); on wider screens it stays 1440px, centered, with the 56px margins either side. The navigation, the footer and every block module use the whole well for their content: `content-max` is 1440px, the same as `container-max`. Copy keeps a narrower measure inside it (see Copy width). A module's background runs the full width; photo heroes, carousels and the logo row may run to the edge.",
+     "was": "The content well is what is left of the screen between the page margins. It grows to a max width of 1440px (`container-max`); on wider screens it stays 1440px, centered, with the 56px margins either side. The navigation, the footer and every block module use the whole well for their content: `content-max` is 1440px, the same as `container-max`. Long text keeps its own measure inside it (hero copy up to 800px, headings up to 740px). A module's background runs the full width; photo heroes, carousels and the logo row may run to the edge."
+    }
+   ],
+   "minor": true
+  },
+  {
+   "type": "guide",
+   "name": "Copy width",
+   "guide": "Layout, Spacing and Radius",
+   "gid": "guide-4",
+   "section": "Copy width",
+   "action": "added",
+   "notes": [
+    {
+     "kind": "added",
+     "text": "**Copy never runs the full width of the screen.** A block of copy with nothing beside it (eyebrow, heading, body and buttons) stops at `copy-max`: two thirds of the screen, and never more than 960px. A third of the row stays open, and lines stay short enough to read. `copy-max` sets the width only: the block still sits on the left edge of the content well, or in the middle when the module is centered."
+    },
+    {
+     "kind": "added",
+     "text": "It applies to the copy of Hero, TypographicHeader and GeneralContent (`layout=\"full\"`), a TabModule tab with no media, drawers, drawer cards and testimonial quotes. Copy that already sits in a narrower space (beside media, in a column, in a card) keeps that space; carousel headings stay at 740px. Tables are the exception: their columns are sized by their content (see StandardTable). Under 960px of screen, two thirds would be too narrow to read, so copy uses the width it has, up to 640px; on a phone that is the full width between the page margins."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Centered or left-aligned",
+   "guide": "Layout, Spacing and Radius",
+   "gid": "guide-4",
+   "section": "Centered or left-aligned",
+   "action": "added",
+   "notes": [
+    {
+     "kind": "added",
+     "text": "Alignment follows what the module holds, not taste."
+    },
+    {
+     "kind": "added",
+     "text": "Long text: body copy of more than about three lines, or more than one paragraph. Centered lines start in a different place each time, which makes long text hard to follow."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Page cadence",
+   "guide": "Layout, Spacing and Radius",
+   "gid": "guide-4",
+   "section": "Page cadence",
+   "action": "added",
+   "notes": [
+    {
+     "kind": "added",
+     "text": "A page is read as a rhythm of sections. When every section has the same shape, they blend together and the page reads as one long list; when each differs from its neighbors, people can see where one idea ends and the next begins."
+    },
+    {
+     "kind": "added",
+     "text": "**Open and close once.** One Hero at the top, one closing call to action at the bottom."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Eyebrows",
+   "guide": "Typography",
+   "gid": "guide-3",
+   "section": "Eyebrows",
+   "action": "changed",
+   "big": true,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Eyebrows** `eyebrow-xl` 22 (above display text; Title Case, no letter spacing), `eyebrow-lg` 18 / `eyebrow-md` 16 (above headings, card headings), `eyebrow-sm` 14 / `eyebrow-xs` 12 (nav menu, card headings). SemiBold. Every eyebrow at 18px or smaller is uppercase with +5% letter spacing; only the 22px `eyebrow-xl` is Title Case with no letter spacing, and on mobile, where it drops to 16px, it is uppercase like the rest. Eyebrows are `text-eyebrow` (Dark Navy) on light grounds and take the text color of a dark or blue ground.",
+     "was": "**Eyebrows** `eyebrow-xl` 22 (above display text; Title Case, no letter spacing), `eyebrow-lg` 18 / `eyebrow-md` 16 (above headings, card headings), `eyebrow-sm` 14 / `eyebrow-xs` 12 (nav menu, card headings). SemiBold; all but xl are uppercase with +5% letter spacing; `text-accent-primary` on light grounds."
+    },
+    {
+     "kind": "changed",
+     "text": "Picture: The five eyebrow sizes in Dark Navy: eyebrow-xl 22 in Title Case, then 18, 16, 14 and 12 in uppercase."
+    }
+   ]
+  },
+  {
+   "type": "guide",
+   "name": "Trademark (TM)",
+   "guide": "Typography",
+   "gid": "guide-3",
+   "section": "Trademark (TM)",
+   "action": "changed",
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Smaller:** TM is 22% of the text size in every style, and never under 8px so it stays readable. That is 12px beside 56px display text, the size on the qualys.com home page hero. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
+     "was": "**Smaller:** headings, display text and stats take TM at 50% of their size; body text at 60%, and never under 8px so it stays readable. Sizes round to whole pixels. The TM keeps the weight of the text around it."
+    },
+    {
+     "kind": "changed",
+     "text": "Style: `display-xl` · TM desktop: 14px · TM mobile: 8px",
+     "was": "TM desktop: 32px · TM mobile: 18px"
+    },
+    {
+     "kind": "changed",
+     "text": "Style: `display-lg` · TM desktop: 12px · TM mobile: 8px",
+     "was": "TM desktop: 28px · TM mobile: 18px"
+    },
+    {
+     "kind": "changed",
+     "text": "Style: `h1` · TM desktop: 10px · TM mobile: 8px",
+     "was": "TM desktop: 22px · TM mobile: 16px"
+    }
+   ],
+   "moreNotes": 8,
+   "minor": true
+  },
+  {
+   "type": "guide",
+   "name": "Line length",
+   "guide": "Typography",
+   "gid": "guide-3",
+   "section": "Line length",
+   "action": "added",
+   "notes": [
+    {
+     "kind": "added",
+     "text": "Copy never runs the full width of the screen. A block of copy with nothing beside it stops at `copy-max`: two thirds of the screen, 960px at most. The Layout guide (Copy width) has the rule, a picture and the check."
+    }
+   ]
+  },
+  {
+   "type": "site",
+   "action": "changed",
+   "name": "Reference site",
+   "minor": true
+  }
+ ],
+ "shots": [
+  {
+   "name": "TabModule",
+   "label": "Centered tabs (the default)",
+   "before": "changes/draft/TabModule-0-before.webp",
+   "after": "changes/draft/TabModule-0-after.webp"
+  },
+  {
+   "name": "TabModule",
+   "label": "Eight tabs",
+   "new": true,
+   "after": "changes/draft/TabModule-1-after.webp"
+  },
+  {
+   "name": "TabModule",
+   "label": "Different copy lengths: every tab starts level with the top of the media, and the card kee",
+   "new": true,
+   "after": "changes/draft/TabModule-2-after.webp",
+   "moreParts": 3
+  },
+  {
+   "name": "TestimonialCarousel",
+   "label": "Large",
+   "before": "changes/draft/TestimonialCarousel-0-before.webp",
+   "after": "changes/draft/TestimonialCarousel-0-after.webp"
+  },
+  {
+   "name": "TestimonialCarousel",
+   "label": "Quote size, large (quoteSize=\"lg\"): short quotes, up to 200 characters. The default at thi",
+   "new": true,
+   "after": "changes/draft/TestimonialCarousel-1-after.webp"
+  },
+  {
+   "name": "TestimonialCarousel",
+   "label": "Quote size, medium (quoteSize=\"md\"): the same short quotes",
+   "new": true,
+   "after": "changes/draft/TestimonialCarousel-2-after.webp",
+   "moreParts": 9
+  },
+  {
+   "name": "TestimonialCarousel",
+   "label": "Large, on a photo",
+   "before": "changes/draft/TestimonialCarousel-90-before.webp",
+   "removed": true
+  },
+  {
+   "name": "StandardTable",
+   "label": "Standard",
+   "before": "changes/draft/StandardTable-0-before.webp",
+   "after": "changes/draft/StandardTable-0-after.webp"
+  },
+  {
+   "name": "StandardTable",
+   "label": "Standard · striped",
+   "before": "changes/draft/StandardTable-1-before.webp",
+   "after": "changes/draft/StandardTable-1-after.webp"
+  },
+  {
+   "name": "StandardTable",
+   "label": "Column sizing · short and long columns: each column’s width follows the length of its cont",
+   "new": true,
+   "after": "changes/draft/StandardTable-2-after.webp",
+   "moreParts": 5
+  },
+  {
+   "name": "Hero",
+   "label": "Left-aligned text · Impact",
+   "before": "changes/draft/Hero-0-before.webp",
+   "after": "changes/draft/Hero-0-after.webp"
+  },
+  {
+   "name": "Hero",
+   "label": "Center-aligned · Standard",
+   "before": "changes/draft/Hero-1-before.webp",
+   "after": "changes/draft/Hero-1-after.webp"
+  },
+  {
+   "name": "Hero",
+   "label": "Center-aligned on a photo",
+   "before": "changes/draft/Hero-2-before.webp",
+   "after": "changes/draft/Hero-2-after.webp",
+   "moreParts": 1
+  },
+  {
+   "name": "Carousel",
+   "label": "Multi card: the progress bar centered, the buttons centered beneath it (default)",
+   "new": true,
+   "after": "changes/draft/Carousel-0-after.webp"
+  },
+  {
+   "name": "Carousel",
+   "label": "Single card",
+   "before": "changes/draft/Carousel-1-before.webp",
+   "after": "changes/draft/Carousel-1-after.webp"
+  },
+  {
+   "name": "Carousel",
+   "label": "With a heading and a View All link",
+   "before": "changes/draft/Carousel-2-before.webp",
+   "after": "changes/draft/Carousel-2-after.webp",
+   "moreParts": 1
+  },
+  {
+   "name": "Carousel",
+   "label": "Multi card",
+   "before": "changes/draft/Carousel-90-before.webp",
+   "removed": true
+  },
+  {
+   "name": "GeneralContent",
+   "label": "Media right · primary button",
+   "before": "changes/draft/GeneralContent-0-before.webp",
+   "after": "changes/draft/GeneralContent-0-after.webp"
+  },
+  {
+   "name": "GeneralContent",
+   "label": "Media left · primary and secondary",
+   "before": "changes/draft/GeneralContent-1-before.webp",
+   "after": "changes/draft/GeneralContent-1-after.webp"
+  },
+  {
+   "name": "GeneralContent",
+   "label": "Video right · primary and tertiary",
+   "before": "changes/draft/GeneralContent-2-before.webp",
+   "after": "changes/draft/GeneralContent-2-after.webp",
+   "moreParts": 4
+  },
+  {
+   "name": "TypographicHeader",
+   "label": "Left-aligned",
+   "before": "changes/draft/TypographicHeader-0-before.webp",
+   "after": "changes/draft/TypographicHeader-0-after.webp"
+  },
+  {
+   "name": "TypographicHeader",
+   "label": "Centered",
+   "before": "changes/draft/TypographicHeader-1-before.webp",
+   "after": "changes/draft/TypographicHeader-1-after.webp"
+  },
+  {
+   "name": "TypographicHeader",
+   "label": "Mobile",
+   "before": "changes/draft/TypographicHeader-2-before.webp",
+   "after": "changes/draft/TypographicHeader-2-after.webp"
+  },
+  {
+   "name": "CardModule",
+   "label": "4 in a row, with a copy block",
+   "before": "changes/draft/CardModule-0-before.webp",
+   "after": "changes/draft/CardModule-0-after.webp"
+  },
+  {
+   "name": "CardModule",
+   "label": "1 card, centered copy",
+   "before": "changes/draft/CardModule-1-before.webp",
+   "after": "changes/draft/CardModule-1-after.webp"
+  },
+  {
+   "name": "CardModule",
+   "label": "Mobile",
+   "before": "changes/draft/CardModule-2-before.webp",
+   "after": "changes/draft/CardModule-2-after.webp"
+  },
+  {
+   "name": "TestimonialCard",
+   "label": "Large · a single card: the full width of the content column",
+   "before": "changes/draft/TestimonialCard-0-before.webp",
+   "after": "changes/draft/TestimonialCard-0-after.webp"
+  },
+  {
+   "name": "Footer",
+   "label": "Desktop",
+   "before": "changes/draft/Footer-0-before.webp",
+   "after": "changes/draft/Footer-0-after.webp"
+  },
+  {
+   "name": "Footer",
+   "label": "Mobile",
+   "before": "changes/draft/Footer-1-before.webp",
+   "after": "changes/draft/Footer-1-after.webp"
+  }
+ ],
+ "v": 2,
+ "headline": "New tokens (4) · Updated 18 components · Updated 3 guides",
+ "highlights": [
+  "Colors added: navy (#1d2737), surface-blue-600 (navy, #1d2737) and text-eyebrow (navy, #1d2737)",
+  "Layout token added: copy-max (clamp(640px, 66.667cqw, 960px))",
+  "Updated components: 18, including TabModule, TestimonialCarousel and StandardTable",
+  "Updated guides: Layout, Spacing and Radius, Color and Typography"
+ ],
+ "minor": false
+}

@@ -3,7 +3,7 @@
 
 A customer quote from the Figma Testimonials page: the customer's logo, the quote, who said it and a link to the story.
 
-**Provide:** `quote`, `name`, `company`, `logo` and `logoAlt`; optionally `avatar`, `link`, `size`, `image` or `video`.
+**Provide:** `quote`, `name`, `company`, `logo` and `logoAlt`; optionally `avatar`, `link`, `size`, `quoteSize`, `image` or `video`.
 
 | Figma name | Props | What it shows |
 |---|---|---|
@@ -15,6 +15,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 - White, `radius-lg`, `shadow-drawer`. Padding is 36px (large) or 24px (small).
 - **Hanging punctuation:** the opening quotation mark sits in the margin, just left of the text, so the quote's first letter lines up with the logo above, the lines below and the avatar. The card does this itself when the quote starts with a quotation mark (“, ‘, „, « or "). A quote passed as elements instead of text can wrap its opening mark in `<span className="q-hang">“</span>`.
 - **Logo:** up to 60px tall, at the top left; 24px below it, the quote.
+- **Quote size:** `quoteSize="md"` sets the quote one step smaller for long quotes: `quote-md` (24px) on the large card, `quote-sm` (20px) on small and video cards. Large suits quotes of up to 200 characters (100 on a photo), medium up to about 600. In a TestimonialCarousel the module picks one size for all its cards (see its Quote size section).
 - **Foot,** pinned to the bottom: a 40px Avatar with the name (Wix Madefor Text SemiBold 16px) over the company (`text-secondary`), and on the right a blue TextLink with the arrow, "Read the Story".
 - **On a photo:** the picture fills the card with a hairline edge; the content sits on a panel 62% wide, white at 90%, `radius-md`, 24px padding.
 - **With a video:** the clip is 312px wide with `radius-rg`, 24px from the copy, with the play button. The person shows without an avatar. With no video, leave `video` out and the quote takes the full width.
@@ -30,7 +31,8 @@ Video behavior, from the Figma usage notes:
 
 Do / Don't:
 
-- Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”).
+- Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”). Up to about 600 characters works at the medium quote size; beyond that, cut the quote.
+- Don't let a quote run the full width of a wide card: it stops at two thirds of the screen (`copy-max`).
 - Do give the logo `logoAlt` text (the company name).
 - Don't use a busy photo behind the panel.
 

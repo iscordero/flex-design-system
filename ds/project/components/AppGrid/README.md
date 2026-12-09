@@ -7,7 +7,7 @@ The app suite: one card per product family, each with its icon, name and an opti
 
 **Sizes**
 
-- **Copy:** 800px wide at most: the heading in `h2`, 16px, the body in `paragraph-rg`, then a blue TextLink with an arrow. 48px below it, the cards.
+- **Copy:** 800px wide at most (and never more than two thirds of the screen, `copy-max`): the heading in `h2`, 16px, the body in `paragraph-rg`, then a blue TextLink with an arrow. 48px below it, the cards.
 - **Alignment:** `align="center"` (default) centers each card's icon, name and subtext. `align="left"` sets them on the left, the icon over the name and subtext at the card's left padding. The copy above stays centered either way, so the heading sits in the same place whichever the cards use. The apps and the rule are the same either way.
 - **Cards:** as many 220px columns as fit, 24px (`gutter`) apart: five families fill a desktop row. Each card is `surface-neutral-100`, `radius-lg`, `shadow-card`, 24px padding, and cards in a row share the tallest height.
 - **Card head:** an 80px Feature Icon over the family name in `h3` (SemiBold 24px), 16px apart.

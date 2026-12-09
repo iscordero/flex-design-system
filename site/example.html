@@ -19,6 +19,7 @@
 --warning-strong:#d98000;
 --cobalt:#194c7a;
 --azul:#165c9d;
+--navy:#1d2737;
 --crimson:#be0a00;
 --pepper:#a20900;
 --off-white:#fafafa;
@@ -31,11 +32,13 @@
 --surface-blue-100:var(--polar-blue);
 --surface-blue-200:var(--misty-blue);
 --surface-blue-300:var(--qualys-blue);
+--surface-blue-600:var(--navy);
 --text-primary:var(--charcoal);
 --text-secondary:var(--asphalt);
 --text-inverted:var(--white);
 --text-accent-primary:var(--qualys-blue);
 --text-accent-secondary:var(--qualys-red);
+--text-eyebrow:var(--navy);
 --stroke-neutral-100:var(--white);
 --stroke-neutral-200:var(--warm-off-white);
 --stroke-neutral-400:var(--ash);
@@ -148,6 +151,7 @@
 --gutter:24px;
 --container-max:1440px;
 --content-max:1440px;
+--copy-max:clamp(640px, 66.667cqw, 960px);
 --icon-xs:12px;
 --icon-sm:16px;
 --icon-md:20px;
@@ -562,7 +566,7 @@
 .q-tag--text { display: inline-block; font-weight: 500; font-size: 18px; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-accent-primary); text-decoration: none; }
 /* Label tag: a plain 16px Regular label. Eyebrow tag: 12px SemiBold capitals with +5% letter spacing. */
 .q-tag--label { display: inline-block; font-family: var(--font-body); font-weight: 400; font-size: 16px; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-primary); text-decoration: none; }
-.q-tag--eyebrow { display: inline-block; font-weight: 600; font-size: 12px; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-primary); text-decoration: none; }
+.q-tag--eyebrow { display: inline-block; font-weight: 600; font-size: 12px; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); text-decoration: none; }
 a.q-tag--text { transition: color 150ms ease-in-out; }
 a.q-tag--text:hover { color: var(--link-primary-hover); }
 a.q-tag--text:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-xs); }
@@ -903,7 +907,7 @@ a.q-tag--text:focus-visible { outline: none; box-shadow: var(--focus-ring); bord
 
 /* ── Card Module (Figma: Card Module) ── */
 /* Copy block, 48px, then the cards. 1–4 across; six sit 3 × 2. The cards in a row share one height, and each card's text link sits on the same line at the bottom. */
-.q-cardmod__copy { max-width: 800px; margin-bottom: var(--spacing-3xl); }
+.q-cardmod__copy { max-width: min(800px, var(--copy-max)); margin-bottom: var(--spacing-3xl); }
 .q-cardmod--center .q-cardmod__copy { margin-inline: auto; text-align: center; }
 .q-cardmod--center .q-copy__actions { justify-content: center; }
 .q-cardmod .q-copy__eyebrow + .q-copy__title { margin-top: var(--spacing-5xs); }
@@ -948,7 +952,7 @@ a.q-card:hover .q-btn--primary, a.q-promo:hover .q-btn--primary, a.q-card.is-hov
 .q-scard__icon img, .q-scard__icon svg { display: block; width: 56px; height: 56px; }
 /* The text grows, so tags, badge and CTA sit on the bottom edge and line up across a row in any layout. */
 .q-scard__text { display: flex; flex-direction: column; flex: 1 1 auto; }
-.q-scard__eyebrow { margin-bottom: var(--spacing-2xs); font-family: var(--font-heading); font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-secondary); }
+.q-scard__eyebrow { margin-bottom: var(--spacing-2xs); font-family: var(--font-heading); font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-scard__tagname { margin-bottom: var(--spacing-2xs); font-family: var(--font-heading); font-weight: 500; font-size: 16px; line-height: 1; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-accent-primary); }
 .q-scard__tagname span { display: block; }
 @supports (text-box: trim-both cap alphabetic) { .q-scard__tagname span, .q-card__cat { text-box: trim-both cap alphabetic; } }
@@ -1206,7 +1210,7 @@ a.q-promo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @keyframes q-nav-open { from { opacity: 0; transform: translateY(-24px); clip-path: inset(24px -48px 100% -48px); } to { opacity: 1; transform: none; clip-path: inset(0 -48px -64px -48px); } }
 @keyframes q-nav-close { from { opacity: 1; transform: none; clip-path: inset(0 -48px -64px -48px); } to { opacity: 0; transform: translateY(-24px); clip-path: inset(24px -48px 100% -48px); } }
 @keyframes q-nav-fade { from { opacity: 0; } to { opacity: 1; } }
-.q-nav__eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-secondary); }
+.q-nav__eyebrow { font-family: var(--font-heading); font-weight: 600; font-size: 14px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-nav__eyebrow--rule { padding-bottom: var(--spacing-lg); border-bottom: 1px solid var(--stroke-neutral-500); }
 /* Mega menu: a 300px warm rail (overview, then the capability filter) and the groups of links in two columns */
 .q-mega { display: flex; align-items: stretch; }
@@ -1333,7 +1337,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-section__inner { box-sizing: border-box; max-width: calc(var(--content-max, 1440px) + 112px); margin-inline: auto; padding: var(--spacing-4xl) var(--spacing-5xl); }
 /* Copy block: eyebrow-lg, h2, paragraph-rg, then the buttons */
 .q-copy { min-width: 0; }
-.q-copy__eyebrow { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; color: var(--text-secondary); }
+/* Copy width: a block of copy is never wider than copy-max, two thirds of the screen (960px at most), so text never runs the full
+   width of a desktop page. Split layouts hold copy in a narrower column; this caps the modules where copy has the whole column.
+   A drawer that holds a layout (comparison rows, a grid, a table) rather than text keeps its full width. */
+:where(.q-section__inner > .q-copy), .q-theader__copy, .q-hero__copy, .q-tabmod__copy:only-child, .q-drawer__text:not(:has(> div, > section, > table, > figure)), .q-dcard__title, .q-dcard__body:not(:has(> div, > section, > table, > figure)), .q-tcard__quote { max-width: var(--copy-max); }
+.q-copy__eyebrow { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-copy__title { margin: var(--spacing-xs) 0 0; font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; letter-spacing: -2%; color: var(--text-primary); }
 .q-copy__title:first-child { margin-top: 0; }
 .q-copy__body { margin: var(--spacing-xs) 0 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; }
@@ -1364,8 +1372,8 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 
 /* ── Hero (Figma: Hero) ── */
 .q-hero { position: relative; }
-.q-hero__copy { max-width: 1000px; }
-.q-hero .q-copy__eyebrow { font-size: 22px; letter-spacing: 0; }
+/* eyebrow-xl is the one Title Case eyebrow, at 22px; at its 16px mobile size it is all caps like the smaller ones */
+.q-hero .q-copy__eyebrow { font-size: 22px; letter-spacing: 0; text-transform: none; }
 .q-hero .q-copy__title { font-weight: 700; font-size: clamp(36px, 6.25cqw, 64px); line-height: 1; letter-spacing: -0.03em; letter-spacing: -3%; }
 .q-hero--rg .q-copy__title, .q-hero--form .q-copy__title { font-size: clamp(36px, 5.47cqw, 56px); }
 .q-hero .q-copy__body { margin-top: var(--spacing-xl); font-size: 24px; }
@@ -1409,20 +1417,21 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero--left .q-hero__panel--light .q-hero__shade { background: linear-gradient(90deg, color-mix(in srgb, var(--surface-neutral-100) 92%, transparent) 0%, color-mix(in srgb, var(--surface-neutral-100) 88%, transparent) 50%, color-mix(in srgb, var(--surface-neutral-100) 30%, transparent) 92%); }
 .q-hero__panelin { position: relative; box-sizing: border-box; padding: var(--spacing-3xl); }
 .q-hero__panel .q-copy__eyebrow, .q-hero__panel .q-copy__title, .q-hero__panel .q-copy__body { color: inherit; }
+.q-hero__panel--light .q-copy__eyebrow { color: var(--text-eyebrow); } /* on the light veil the eyebrow is Dark Navy, as on any light surface */
 .q-hero--bg .q-copy__actions { gap: var(--spacing-rg); }
 .q-hero--bg .q-copy__actions .q-textlink { margin-inline: 0; }
 .q-hero--bleed { background: var(--surface-neutral-200); } /* the module carries its own ground, around the inset photo card */
 /* Photo hero: a rounded card inset 16px from the window (8px on phones), its copy on the page's content column */
 .q-hero--bleed > .q-section__inner { max-width: none; padding: var(--spacing-rg); }
 .q-hero--bleed .q-hero__panelin { max-width: calc(var(--content-max, 1440px) + 112px - 2 * var(--spacing-rg)); margin-inline: auto; padding: var(--spacing-5xl) var(--spacing-3xl); }
-.q-hero--bleed .q-hero__copy { max-width: 800px; }
+.q-hero--bleed .q-hero__copy { max-width: min(800px, var(--copy-max)); }
 /* Left-aligned on a photo, in the content column: 56px above and below the copy, 36px at the sides */
 .q-hero--contained.q-hero--left .q-hero__panelin { padding: var(--spacing-5xl) var(--spacing-3xl); }
-.q-hero--contained.q-hero--left .q-hero__copy { max-width: 800px; }
-.q-hero--bleed.q-hero--center .q-hero__copy { max-width: 1000px; }
+.q-hero--contained.q-hero--left .q-hero__copy { max-width: min(800px, var(--copy-max)); }
+.q-hero--bleed.q-hero--center .q-hero__copy { max-width: var(--copy-max); }
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
-.q-theader__copy { max-width: 1000px; margin-inline: auto; }
+.q-theader__copy { margin-inline: auto; }
 .q-theader .q-copy__title { margin-top: var(--spacing-4xs); }
 .q-theader .q-copy__body { max-width: 800px; }
 .q-theader--center .q-theader__copy { text-align: center; }
@@ -1466,7 +1475,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-copy__actions .q-btn { width: 100%; }
   .q-copy__actions .q-textlink { align-self: center; margin: var(--spacing-5xs) 0 0; }
   .q-copy__actions .q-textlink:only-child { align-self: flex-start; margin: 0; }
-  .q-hero .q-copy__eyebrow { font-size: 16px; }
+  .q-hero .q-copy__eyebrow { font-size: 16px; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; }
   .q-hero .q-copy__title, .q-hero--rg .q-copy__title, .q-hero--form .q-copy__title { font-size: 36px; }
   .q-hero .q-copy__body { margin-top: var(--spacing-rg); font-size: 18px; }
   .q-hero--split .q-copy__body, .q-hero--form .q-copy__body, .q-hero--center.q-hero--rg .q-copy__body, .q-hero--split.q-hero--rg .q-copy__body { font-size: 16px; }
@@ -1499,10 +1508,17 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 
 /* ── Tab module (Figma: Tab Modules) ── */
 .q-tabmod__card { box-sizing: border-box; padding: var(--spacing-3xl); border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); }
-.q-tabmod .q-tabs { align-items: stretch; gap: var(--spacing-4xl); }
-.q-tabmod .q-tabs__list { align-self: flex-start; }
-.q-tabmod--center .q-tabs__list { align-self: center; }
-.q-tabmod__row { display: flex; align-items: center; gap: var(--spacing-4xl); }
+/* The tabs sit in the middle of the card; align="left" moves them to the left edge.
+   Copy and media line up at the top: the first line of the copy (the eyebrow, or the heading) starts level with the top edge
+   of the media on every tab, whatever the length of the heading and body, and longer copy grows downward, past the media if it must.
+   Every panel sits in the same grid cell, hidden ones included, so the card is as tall as its tallest tab and neither the card
+   nor the page under it moves when the tab changes. */
+.q-tabmod .q-tabs { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--spacing-4xl); }
+.q-tabmod .q-tabs__list { grid-row: 1; justify-self: center; }
+.q-tabmod--left .q-tabs__list { justify-self: start; }
+.q-tabmod .q-tabs__panel { grid-area: 2 / 1; display: block; }
+.q-tabmod .q-tabs__panel[hidden] { visibility: hidden; }
+.q-tabmod__row { display: flex; align-items: flex-start; gap: var(--spacing-4xl); }
 .q-tabmod__row > * { flex: 1 1 0; min-width: 0; }
 .q-tabmod__media .q-media { aspect-ratio: 16 / 9; }
 .q-tabmod .q-copy__body, .q-tabmod .q-copy__actions { margin-top: var(--spacing-xl); }
@@ -1602,11 +1618,18 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-cta__card .q-copy__title, .q-cta__card .q-copy__body { color: inherit; }
 .q-cta__card .q-copy__body { margin-top: var(--spacing-rg); font-size: 18px; }
 .q-cta__card .q-copy__actions { margin-top: var(--spacing-xl); }
+@container (max-width: 1023px) {
+  /* One column under 1024px, as in GeneralContent and AccordionModule: the copy, then the media. Each tab takes its own height,
+     so the media follows its copy with no gap. With autoplay the card keeps the height of its tallest tab (the spare room falls
+     under the media), so the page doesn't move by itself. */
+  .q-tabmod .q-tabs:not(.q-tabs--auto) .q-tabs__panel[hidden] { display: none; }
+  .q-tabmod__row { flex-direction: column; align-items: stretch; gap: var(--spacing-2xl-static); }
+  .q-tabmod__row > * { flex: none; }
+}
 @container (max-width: 767px) {
   .q-tabmod__card { padding: var(--spacing-xl-static); }
   .q-tabmod .q-tabs { gap: var(--spacing-xl-static); }
-  .q-tabmod__row { flex-direction: column; align-items: stretch; gap: var(--spacing-xl-static); }
-  .q-tabmod__row > * { flex: none; }
+  .q-tabmod__row { gap: var(--spacing-xl-static); }
   .q-tabmod__media .q-media { aspect-ratio: 287 / 250; }
   .q-tabmod .q-copy__actions { align-items: flex-start; }
   .q-tabmod .q-copy__actions .q-btn { width: auto; }
@@ -1641,6 +1664,10 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-carousel__btn:disabled { opacity: 0.4; cursor: default; }
 .q-carousel--roomy .q-carousel__viewport { margin-top: var(--spacing-5xl); }
 .q-carousel--roomy .q-carousel__controls { padding-bottom: var(--spacing-6xl); }
+/* Controls are centered: the progress bar in the middle of the column, the buttons centered beneath it.
+   controls="right" keeps the earlier layout, bar and buttons on one row at the right. */
+.q-carousel--controls-center .q-carousel__controls { flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--spacing-xl); }
+.q-carousel--controls-center .q-carousel__progress { flex: none; width: min(377px, 100%); }
 @media (prefers-reduced-motion: reduce) { .q-carousel__progress > span, .q-carousel__btn { transition: none; } }
 
 /* ── Testimonials (Figma: Testimonials) ── */
@@ -1658,6 +1685,9 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-tcard--lg { min-height: calc(var(--spacing-6xl) * 4); }
 .q-tcard--sm { padding: var(--spacing-xl); }
 .q-tcard--sm .q-tcard__quote { margin-bottom: var(--spacing-xl); font-size: 24px; letter-spacing: -0.02em; letter-spacing: -2%; }
+/* quoteSize="md": the quote one type step down, for long quotes: quote-md (24px) on the large card, quote-sm (20px) on small and video cards */
+.q-tcard--quote-md.q-tcard--lg .q-tcard__quote { margin-bottom: var(--spacing-xl); font-size: 24px; letter-spacing: -0.02em; letter-spacing: -2%; }
+.q-tcard--quote-md.q-tcard--sm .q-tcard__quote { font-size: 20px; letter-spacing: -0.01em; letter-spacing: -1%; }
 /* On a photo: the quote sits on a white 90% panel, 580 of 939 wide */
 .q-tcard--image { box-shadow: inset 0 0 0 1px var(--image-outline), var(--shadow-drawer); }
 .q-tcard--image .q-tcard__content { flex: 0 1 61.8%; box-sizing: border-box; padding: var(--spacing-xl); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-neutral-100) 90%, transparent); }
@@ -1709,6 +1739,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-tcarousel--lg > *, .q-tcarousel--video > * { --q-slide: calc(100cqw - 72px); }
   .q-tcard--lg { min-height: 0; }
   .q-tcard--lg .q-tcard__quote { font-size: 24px; letter-spacing: -0.02em; letter-spacing: -2%; }
+  .q-tcard--quote-md.q-tcard--lg .q-tcard__quote { font-size: 20px; letter-spacing: -0.01em; letter-spacing: -1%; }
 }
 @container (max-width: 767px) {
   .q-carousel > * { --q-edge: 20px; --q-slide: 300px; }
@@ -1779,7 +1810,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-modal__panel--lg { max-width: 600px; }
 .q-modal__head { display: flex; flex: none; align-items: flex-start; gap: var(--spacing-rg); margin: 0 var(--spacing-xl); padding: var(--spacing-xl) 0 var(--spacing-rg); border-bottom: 1px solid var(--stroke-neutral-400); }
 .q-modal__heading { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.q-modal__eyebrow { margin-bottom: var(--spacing-2xs); font-family: var(--font-heading); font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-accent-primary); }
+.q-modal__eyebrow { margin-bottom: var(--spacing-2xs); font-family: var(--font-heading); font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-modal__title { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-primary); }
 .q-modal__panel--lg .q-modal__title, .q-modal__title--lg { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; letter-spacing: -2%; }
 .q-modal__subtitle { margin: var(--spacing-5xs) 0 0; font-size: 14px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-secondary); }
@@ -2133,8 +2164,8 @@ a.q-cal__rowtitle:focus-visible { outline: none; border-radius: var(--radius-xs)
 /* ── Footer (Figma: Footer) ── */
 /* Charcoal, with a raised notch above the shield. Content up to 1440px wide (content-max): lead block left, link columns right, legal line centered. */
 .q-footer { container-type: inline-size; background: var(--surface-neutral-200); /* the strip around the notch carries the page ground */ color: var(--text-inverted); font-family: var(--font-body); }
-.q-footer__notch { display: block; width: 402px; max-width: 100%; height: 41px; margin: 0 auto -1px; color: var(--surface-neutral-600); }
-.q-footer__bg { background: var(--surface-neutral-600); }
+.q-footer__notch { display: block; width: 402px; max-width: 100%; height: 41px; margin: 0 auto -1px; color: var(--surface-blue-600); }
+.q-footer__bg { background: var(--surface-blue-600); }
 .q-footer__inner { box-sizing: border-box; max-width: calc(var(--content-max, 1440px) + 2 * var(--margin-desktop)); margin-inline: auto; padding: calc(var(--spacing-rg) - 1px) var(--margin-desktop) var(--spacing-5xl); }
 .q-footer__logo { display: block; width: 75px; margin: 0 auto; }
 .q-footer__logo img { display: block; width: 100%; height: auto; }
@@ -2149,7 +2180,7 @@ a.q-cal__rowtitle:focus-visible { outline: none; border-radius: var(--radius-xs)
 .q-footer__submit { display: flex; flex: none; align-items: center; justify-content: center; width: 56px; height: 42px; margin: 0; padding: 0; border: 0; border-radius: var(--radius-media); background: var(--button-bg-primary-default); color: var(--text-inverted); box-shadow: var(--shadow-dropdown); cursor: pointer; transition: background-color 200ms ease-in-out; }
 .q-footer__submit:hover { background: var(--button-bg-primary-hover); }
 .q-footer__submit:active { background: var(--button-bg-primary-pressed); }
-.q-footer__submit:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-neutral-600), 0 0 0 4px var(--surface-neutral-100); }
+.q-footer__submit:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-blue-600), 0 0 0 4px var(--surface-neutral-100); }
 .q-footer__social { display: flex; flex-wrap: wrap; gap: var(--spacing-3xs); margin-top: var(--spacing-3xl); }
 .q-footer__socialbtn, .q-footer__socialbtn.q-social--plain { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 44px; height: 44px; border-radius: var(--radius-rg); color: var(--rhino); font-family: var(--font-body); font-weight: 600; font-size: 16px; text-decoration: none; transition: color 150ms ease-in-out; }
 .q-footer__socialbtn:hover, .q-footer__socialbtn.q-social--plain:hover { color: var(--text-inverted); }
@@ -2164,7 +2195,7 @@ a.q-cal__rowtitle:focus-visible { outline: none; border-radius: var(--radius-xs)
 .q-footer__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-4xs) var(--spacing-md); margin: var(--spacing-lg) 0 0; text-align: center; font-size: 14px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--rhino); }
 .q-footer__legal a { color: inherit; text-decoration: none; }
 .q-footer__legal a:hover { color: var(--text-inverted); text-decoration: underline; }
-.q-footer a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-neutral-600), 0 0 0 4px var(--surface-neutral-100); border-radius: var(--radius-xs); }
+.q-footer a:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-blue-600), 0 0 0 4px var(--surface-neutral-100); border-radius: var(--radius-xs); }
 @container (max-width: 1023px) {
   .q-footer__inner { padding-inline: var(--margin-tablet); }
   .q-footer__main { flex-direction: column; }
@@ -2312,7 +2343,7 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 /* ── MarketingTable: a branded comparison table as a page section (header row on a photo, Feature Icon row headings, one featured column) ── */
 /* ── Table: a plain table of copy (same parts as MarketingTable, no photo header or row icons) ── */
 .q-table__card { overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-neutral-100); box-shadow: var(--shadow-card); }
-.q-table__table { --q-table-pad: var(--spacing-xl); --q-table-gap: var(--spacing-xl); padding-block: var(--spacing-xl-static) var(--spacing-3xs); }
+.q-table__table { --q-table-pad: var(--spacing-xl); --q-table-gap: var(--spacing-xl); --q-table-share: calc((100% - (var(--q-table-n) - 1) * var(--q-table-gap)) / var(--q-table-n)); /* an equal share of the row, the least a column is ever held to */ font-family: var(--font-body); font-size: 16px; padding-block: var(--spacing-xl-static) var(--spacing-3xs); }
 .q-table__row { display: grid; grid-template-columns: var(--q-table-cols); column-gap: var(--q-table-gap); padding-inline: var(--q-table-pad); }
 .q-table__head .q-table__row { padding-bottom: var(--spacing-xl-static); border-bottom: 1px solid var(--stroke-neutral-500); }
 .q-table__th { min-width: 0; font-family: var(--font-heading); font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--text-primary); text-wrap: balance; }
@@ -2323,8 +2354,15 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-table__th.is-right, .q-table__cell.is-right { text-align: right; }
 .q-table__th.is-center, .q-table__cell.is-center { text-align: center; }
 .q-table__label { display: none; }
+/* Sized by content (the default): the card is no wider than its content can use, at most twice the room its columns' lengths need
+   (--q-table-ch characters at about 0.55em each, plus the gaps and the side padding), so a table of short values sits narrower than
+   the content column, at its left edge, instead of stretching into white gaps. Once that width reaches three quarters of the column
+   the card fills the column instead (the second term turns huge), so a table is never just a little short of the edge. */
+.q-table--fit .q-table__card { --q-table-hug: calc(var(--q-table-ch) * 2 * 0.55 * 16px + (var(--q-table-n) + 1) * var(--spacing-xl)); max-width: max(var(--q-table-hug), (var(--q-table-hug) - 75%) * 9999); }
+.q-table--fit.q-table--compact .q-table__card { --q-table-hug: calc(var(--q-table-ch) * 2 * 0.55 * 14px + (var(--q-table-n) + 1) * var(--spacing-rg)); }
+.q-table--fit.q-table--mobile .q-table__card { max-width: none; }
 /* Compact: data. 14px type, 8px row padding, 16px between columns, numbers in even widths; the grid scrolls sideways when the columns can't fit at 96px each */
-.q-table--compact .q-table__table { --q-table-pad: var(--spacing-rg); --q-table-gap: var(--spacing-rg); min-width: calc(var(--q-table-n) * 96px + (var(--q-table-n) - 1) * var(--spacing-rg) + var(--spacing-rg) * 2); padding-block: var(--spacing-rg) var(--spacing-5xs); }
+.q-table--compact .q-table__table { --q-table-pad: var(--spacing-rg); --q-table-gap: var(--spacing-rg); --q-table-colmin: 96px; font-size: 14px; min-width: calc(var(--q-table-n) * 96px + (var(--q-table-n) - 1) * var(--spacing-rg) + var(--spacing-rg) * 2); padding-block: var(--spacing-rg) var(--spacing-5xs); }
 .q-table--compact .q-table__head .q-table__row { padding-bottom: var(--spacing-xs); }
 .q-table--compact .q-table__th, .q-table--compact .q-table__cell { font-size: 14px; font-variant-numeric: tabular-nums; }
 .q-table--compact .q-table__body .q-table__row { padding-block: var(--spacing-3xs); }
@@ -2334,7 +2372,7 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-table--striped .q-table__body .q-table__row + .q-table__row { border-top: 0; }
 .q-table--striped .q-table__body .q-table__row:nth-child(even) { background: var(--surface-neutral-300); }
 /* Mobile, compact: the first column stays in place while the rest scroll under it */
-.q-table--compact.q-table--mobile .q-table__table { min-width: calc(var(--q-table-n) * 120px + (var(--q-table-n) - 1) * var(--spacing-rg) + var(--spacing-rg) * 2); }
+.q-table--compact.q-table--mobile .q-table__table { --q-table-colmin: 120px; min-width: calc(var(--q-table-n) * 120px + (var(--q-table-n) - 1) * var(--spacing-rg) + var(--spacing-rg) * 2); }
 .q-table--compact.q-table--mobile .q-table__th:first-child, .q-table--compact.q-table--mobile .q-table__cell:first-child { position: sticky; left: 0; z-index: 1; margin-left: calc(-1 * var(--q-table-pad)); padding-left: var(--q-table-pad); background: var(--surface-neutral-100); box-shadow: 1px 0 0 var(--stroke-neutral-400); }
 .q-table--compact.q-table--mobile.q-table--striped .q-table__body .q-table__row:nth-child(even) .q-table__cell:first-child { background: var(--surface-neutral-300); }
 .q-table--mobile > .q-section__inner { padding-inline: var(--spacing-lg); }
@@ -2453,6 +2491,11 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .eyebrow-lg-600 { font-size: 16px; }
   .eyebrow-lg-700 { font-size: 16px; }
 }
+/* Eyebrows are all caps at 18px and under. eyebrow-xl is Title Case at 22px, and all caps with 5% tracking at its 16px mobile size. */
+.eyebrow-lg, .eyebrow-md, .eyebrow-sm, .eyebrow-xs, .eyebrow-lg-600, .eyebrow-lg-700 { text-transform: uppercase; }
+@media (max-width: 767px) {
+  .eyebrow-xl, .eyebrow-xl-600, .eyebrow-xl-700 { letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; }
+}
 /* tokens.css gives letter spacing in percent; browsers that do not read percent yet get the same value in em. */
 @supports not (letter-spacing: 1%) {
   .display-xl, .display-lg, .quote-lg { letter-spacing: -0.03em; }
@@ -2462,14 +2505,17 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .tag-xs { letter-spacing: 0.03em; }
   .button-label, .stat-lg, .stat-md { letter-spacing: -0.005em; }
 }
-/* Trademark: the letters TM in <sup class="q-tm">TM</sup>, smaller than the text and with their top on the text's cap height.
-   Headings and display text take TM at half their size; body text at 60%, never under 8px; sizes round to whole pixels.
-   The raise is (1 − ratio) × cap height ÷ ratio, in the TM's own em: cap height is 0.719 in Wix Madefor Text, 0.703 in IBM Plex Sans.
-   line-height: 0 keeps the TM from opening up the line spacing. */
-.q-tm { --q-tm: 0.6; --q-tm-cap: 0.703; font-size: calc(var(--q-tm) * 1em); font-size: max(8px, round(nearest, calc(var(--q-tm) * 1em), 1px));
+/* Trademark: the letters TM in <sup class="q-tm">TM</sup>, much smaller than the text and with their top on the text's cap height.
+   One rule for every style: TM is 22% of the text size (12px beside 56px display text, as on the qualys.com hero), never under 8px,
+   rounded to whole pixels. The text's own size reaches the TM as --q-tm-em (a registered length, set on the TM's parent), so the
+   raise is exact even when the 8px floor applies: (text size - TM size) x cap height, where cap height is 0.719 in Wix Madefor Text
+   and 0.703 in IBM Plex Sans. line-height: 0 keeps the TM from opening up the line spacing. */
+@property --q-tm-em { syntax: "<length>"; inherits: true; initial-value: 16px; }
+:has(> .q-tm) { --q-tm-em: 1em; }
+.q-tm { --q-tm: 0.22; --q-tm-cap: 0.703; font-size: max(8px, calc(var(--q-tm) * 1em)); font-size: max(8px, round(nearest, calc(var(--q-tm-em) * var(--q-tm)), 1px));
   font-style: inherit; font-weight: inherit; line-height: 0; letter-spacing: 0; text-transform: none;
-  vertical-align: calc((1 - var(--q-tm)) * var(--q-tm-cap) / var(--q-tm) * 1em); }
-:is(h1, h2, h3, h4, h5, h6, .display-xl, .display-lg, .h1, .h2, .h3, .h4, .h5, .stat-lg, .stat-md, [class*="__title"], [class*="__heading"]) .q-tm { --q-tm: 0.5; --q-tm-cap: 0.719; }
+  vertical-align: calc((var(--q-tm-em) - 1em) * var(--q-tm-cap)); }
+:is(h1, h2, h3, h4, h5, h6, .display-xl, .display-lg, .h1, .h2, .h3, .h4, .h5, .stat-lg, .stat-md, [class*="__title"], [class*="__heading"]) .q-tm { --q-tm-cap: 0.719; }
 
 /* Hanging punctuation: an opening quotation mark sits in the margin, outside the text, so the quote's first letter lines up
    with the lines below it (and with the logo or heading above). Wrap the mark: <span class="q-hang">“</span>. The mark sits at
@@ -2521,7 +2567,7 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 .q-featurelist__label a:hover { color: var(--hyperlink-default); }
 
 /* ── AppGrid: one card per product family, apps as links that turn into hyperlinks on hover ── */
-.q-appgrid__copy { max-width: 800px; margin: 0 auto var(--spacing-4xl); text-align: center; }
+.q-appgrid__copy { max-width: min(800px, var(--copy-max)); margin: 0 auto var(--spacing-4xl); text-align: center; }
 .q-appgrid__copy .q-copy__body { margin-top: var(--spacing-rg); }
 .q-appgrid__copy .q-copy__actions { flex-direction: row; justify-content: center; }
 /* Left-aligned cards: each card's head starts at the left. The copy above stays centered, so the heading keeps its place. */
@@ -4649,14 +4695,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       h('div', { className: 'q-section__inner' }, inner));
   }
 
-  /* TabModule — a white card with the Tabs across the top; each tab has its own heading, copy, actions and media. */
+  /* TabModule — a white card with the Tabs across the top (centered; align: 'left' for the left edge); each tab has its own
+     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab. */
   function TabModule(p) {
     var items = (p.items || []).map(function (it, i) {
       return { id: it.id != null ? it.id : i, label: it.label, content: h('div', { className: 'q-tabmod__row' },
         h('div', { className: 'q-copy q-tabmod__copy' }, copyParts(it, p.titleLevel || 2)),
         it.media !== undefined || p.media !== undefined ? h('div', { className: 'q-tabmod__media' }, mediaOf(it.media !== undefined ? it.media : p.media)) : null) };
     });
-    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'center' && 'q-tabmod--center', p.className), id: p.id },
+    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
         h('div', { className: 'q-tabmod__card' },
           h(Tabs, { items: items, value: p.value, defaultValue: p.defaultValue, onChange: p.onChange, label: p.label, autoplay: p.autoplay }))));
@@ -4763,7 +4810,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   }
 
   /* Carousel — a row of cards you scroll sideways, with the progress bar and the previous / next buttons.
-     variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column). */
+     variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column).
+     controls 'center' (default: the progress bar in the middle, the buttons centered beneath it) or 'right' (bar and buttons on one row at the right). */
   function Carousel(p) {
     var slides = React.Children.toArray(p.children);
     var vp = React.useRef(null);
@@ -4790,7 +4838,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var head = p.title || link ? h('div', { className: cx('q-section__inner q-carousel__head', !p.title && 'q-carousel__head--link') },
       p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null,
       link ? h(TextLink, { tone: 'blue', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null) : null;
-    return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
+    return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', p.controls !== 'right' && 'q-carousel--controls-center', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
       head,
       h('div', { className: 'q-carousel__viewport', ref: vp, onScroll: measure, tabIndex: 0, role: 'group', 'aria-label': p.label ? p.label + ', scrollable' : 'Scrollable' },
         h('ul', { className: 'q-carousel__track' }, slides.map(function (c, i) { return h('li', { key: i, className: 'q-carousel__slide' }, c); }))),
@@ -4810,7 +4858,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     return m ? [h('span', { key: 'hang', className: 'q-hang' }, m[1]), q.slice(m[0].length)] : q;
   }
   /* TestimonialCard — a customer quote: their logo, the quote, who said it and a link to the story.
-     size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it. */
+     size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it.
+     quoteSize 'lg' (default) | 'md': the quote one type step smaller, for long quotes. */
   function TestimonialCard(p) {
     var size = p.size === 'sm' || p.video ? 'sm' : 'lg', link = p.link, video = p.video;
     if (typeof link === 'string') link = { href: link };
@@ -4824,14 +4873,21 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         link ? h(TextLink, { tone: 'blue', arrow: true, href: link.href, onClick: link.onClick }, link.label || 'Read the Story') : null)
     ];
     var content = h('div', { className: 'q-tcard__content' }, body);
-    return h('figure', { className: cx('q-tcard', 'q-tcard--' + size, p.image && 'q-tcard--image', video && 'q-tcard--video', p.className), style: p.image ? { backgroundImage: 'url("' + p.image + '")' } : undefined },
+    return h('figure', { className: cx('q-tcard', 'q-tcard--' + size, p.quoteSize === 'md' && 'q-tcard--quote-md', p.image && 'q-tcard--image', video && 'q-tcard--video', p.className), style: p.image ? { backgroundImage: 'url("' + p.image + '")' } : undefined },
       content,
       video ? h('div', { className: 'q-tcard__video' }, mediaOf(video === true ? { video: true } : video)) : null);
   }
   /* TestimonialCarousel — TestimonialCards in the Carousel, with the roomier 100px section padding. */
   /* title and link ("Read More Success Stories"): the link sits top right, at the heading's right, as in Carousel. */
+  /* quoteSize: every card in the module uses one quote size, set against the longest quote so the cards and the controls fit one
+     screen. 'auto' (default) uses large while the longest quote is within TESTIMONIAL_LARGE_MAX characters (half that on a photo,
+     where the panel is narrower) and medium beyond; 'lg' or 'md' sets it by hand. */
+  var TESTIMONIAL_LARGE_MAX = 200;
+  function textLength(n) { return nodeText(n).length; }
   function TestimonialCarousel(p) {
     var items = p.items || [], size = p.size || 'lg';
+    var quoteSize = p.quoteSize === 'lg' || p.quoteSize === 'md' ? p.quoteSize
+      : items.some(function (it) { return textLength(it.quote) > (it.image ? TESTIMONIAL_LARGE_MAX / 2 : TESTIMONIAL_LARGE_MAX); }) ? 'md' : 'lg';
     var label = p.label || (p.title ? undefined : 'Customer stories');
     var headId = useId(p.id && p.id + '-title');
     /* Fewer than three quotes: no carousel (Flex rule). The cards share one row and fill the content column. */
@@ -4842,10 +4898,10 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         h('div', { className: 'q-section__inner' },
           p.title || linkNode ? h('div', { className: cx('q-carousel__head q-tcarousel__head', !p.title && 'q-carousel__head--link') }, p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null, linkNode) : null,
           h('div', { className: 'q-tcarousel__row' },
-            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }))));
+            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg', quoteSize: quoteSize }, it)); }))));
     }
-    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
-      items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }));
+    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel, controls: p.controls },
+      items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg', quoteSize: quoteSize }, it)); }));
   }
 
   /* LogoImg — a logo sized for optical balance: every logo gets about the same area in its cell, so a square mark is not
@@ -5128,22 +5184,61 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   /* StandardTable — a plain table of copy: a header row, then rows of text, in a white card. The same parts as MarketingTable
      (a role="table" grid, header and body row groups, each cell labeled with its column on phones) without the photo header or row icons.
      size 'standard' (default) | 'compact' (tighter, smaller, for data); striped tints every other row.
-     columns [{ title, width, align }] or strings: 2 to 6 columns (compact: up to 8); width is a share of the row (default 1).
+     columns [{ title, width, align }] or strings: 2 to 6 columns (compact: up to 8). Columns are sized by their content (see TABLE_FIT below).
      rows [[...cells]] or [{ cells }]. rowHeaders makes the first cell of each row its header (SemiBold).
      Phones: standard stacks each row as a block, every cell under its column name; compact keeps the grid and scrolls sideways,
      with the first column held in place. */
   var TABLE_MIN = 2, TABLE_MAX = { standard: 6, compact: 8 };
+  /* Column sizing by content (columnSizing 'content', the default): a column's share of the row follows the length of what is in it,
+     so a column of short values doesn't get the room of a column of sentences.
+       1. A column's length is the character count of its longest cell. Its title counts in full up to TABLE_FIT.keep characters;
+          a longer title counts for half its length (it wraps onto two lines), and no less than TABLE_FIT.keep.
+       2. The length is held between TABLE_FIT.min and TABLE_FIT.max characters, and is never less than the column's longest word
+          (up to TABLE_FIT.word characters). The cap is what handles large differences: however long a cell is, the widest column
+          is at most max / min = 6 times the narrowest, and the long text wraps instead of squeezing the other columns.
+       3. Each column gets length / (sum of lengths) of the row's width, a CSS fr share, so the columns grow and shrink together.
+       4. Short content stays on one line: a column of up to TABLE_FIT.keep characters never gets less than its content needs (its
+          length in ch) or an equal share of the row, whichever is smaller. Longer columns are held to TABLE_FIT.min characters the
+          same way. When room runs short, the long columns wrap first.
+       5. The table is no wider than its content can use: at most TABLE_FIT.spread times the room its lengths need (see
+          .q-table--fit in bundle.css). A table of short values sits narrower than the content column instead of stretching into gaps.
+     A string width ("200px") fixes that column and the rest share what is left. A number width on any column, or
+     columnSizing 'equal', turns this off for the table: the columns share the row as given (1 each by default). */
+  var TABLE_FIT = { min: 8, max: 48, word: 20, keep: 16, spread: 2 };
+  function nodeText(n) {
+    if (n == null || typeof n === 'boolean') return '';
+    if (typeof n === 'string' || typeof n === 'number') return String(n);
+    if (Array.isArray(n)) return n.map(nodeText).join('');
+    return n.props ? nodeText(n.props.children) : '';
+  }
+  function longestWord(t) { return t.split(/\s+/).reduce(function (a, w) { return Math.max(a, w.length); }, 0); }
+  function tableFit(cols, rows) {
+    return cols.map(function (c, k) {
+      var title = nodeText(c.title).trim(), word = longestWord(title);
+      var len = title.length <= TABLE_FIT.keep ? title.length : Math.max(TABLE_FIT.keep, Math.ceil(title.length / 2));
+      rows.forEach(function (r) {
+        var cells = Array.isArray(r) ? r : (r.cells || []), t = nodeText(cells[k]).trim();
+        len = Math.max(len, t.length); word = Math.max(word, longestWord(t));
+      });
+      return Math.min(TABLE_FIT.max, Math.max(TABLE_FIT.min, Math.min(TABLE_FIT.word, word), len));
+    });
+  }
   function StandardTable(p) {
     var size = p.size === 'compact' ? 'compact' : 'standard', max = TABLE_MAX[size];
     var all = (p.columns || []).map(function (c) { return typeof c === 'string' || React.isValidElement(c) ? { title: c } : c; });
     var cols = all.slice(0, max);
     if (all.length > max && window.console) console.warn('StandardTable: at most ' + max + ' columns (' + size + '); the rest are left out.');
     if (cols.length < TABLE_MIN && window.console) console.warn('StandardTable: give it at least ' + TABLE_MIN + ' columns; for one, use a list.');
-    var tpl = cols.map(function (c) { var w = c.width; return typeof w === 'string' ? w : 'minmax(0, ' + (w || 1) + 'fr)'; }).join(' ');
-    var ref = React.useRef(null), mobile = useNarrow(ref, 768, p.layout);
+    var byContent = p.columnSizing !== 'equal' && !cols.some(function (c) { return typeof c.width === 'number'; });
+    var fit = byContent ? tableFit(cols, p.rows || []) : null;
+    var hug = byContent && !cols.some(function (c) { return typeof c.width === 'string'; });
+    var tpl = cols.map(function (c, i) { var w = c.width; return typeof w === 'string' ? w : fit ? 'minmax(max(var(--q-table-colmin, 0px), min(' + (fit[i] <= TABLE_FIT.keep ? fit[i] : TABLE_FIT.min) + 'ch, var(--q-table-share))), ' + fit[i] + 'fr)' : 'minmax(var(--q-table-colmin, 0px), ' + (w || 1) + 'fr)'; }).join(' ');
+    /* A standard table stacks under 768px, or sooner when its columns would average under 128px (five columns under 856px, six under
+       1008px), so a wide table doesn't squeeze its columns on a tablet. A compact table keeps its grid and scrolls. */
     var scroll = size === 'compact';
+    var ref = React.useRef(null), mobile = useNarrow(ref, scroll ? 768 : Math.max(768, cols.length * 128 + (cols.length - 1) * 24 + 120), p.layout);
     function align(c) { return c.align === 'right' || c.align === 'center' ? 'is-' + c.align : null; }
-    var table = h('div', { className: 'q-table__table', role: 'table', 'aria-label': p.label, style: { '--q-table-cols': tpl, '--q-table-n': cols.length } },
+    var table = h('div', { className: 'q-table__table', role: 'table', 'aria-label': p.label, style: { '--q-table-cols': tpl } },
       h('div', { className: 'q-table__head', role: 'rowgroup' },
         h('div', { className: 'q-table__row q-table__row--head', role: 'row' }, cols.map(function (c, i) {
           return h('div', { key: i, className: cx('q-table__th', align(c)), role: 'columnheader' }, c.title);
@@ -5157,9 +5252,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
             h('span', { className: 'q-table__value' }, cells[k]));
         }));
       })));
-    return h('section', { ref: ref, className: cx('q-section', 'q-table', 'q-table--' + size, p.striped && 'q-table--striped', mobile && 'q-table--mobile', mobile && !scroll && 'q-table--stacked', p.className), id: p.id },
+    return h('section', { ref: ref, className: cx('q-section', 'q-table', 'q-table--' + size, hug && 'q-table--fit', p.striped && 'q-table--striped', mobile && 'q-table--mobile', mobile && !scroll && 'q-table--stacked', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
-        h('div', { className: 'q-table__card' },
+        h('div', { className: 'q-table__card', style: { '--q-table-n': cols.length, '--q-table-ch': hug ? fit.reduce(function (a, b) { return a + b; }, 0) : undefined } },
           scroll ? h('div', { className: 'q-table__scroll', tabIndex: 0, role: 'region', 'aria-label': (p.label ? p.label + ', ' : '') + 'scrolls sideways' }, table) : table)));
   }
 
@@ -5927,7 +6022,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   }
 
   /* Footer */
-  /* Footer — Charcoal footer with the shield in a raised notch: a lead block with a URL form and social links,
+  /* Footer — Dark Navy footer with the shield in a raised notch: a lead block with a URL form and social links,
      link columns, and a centered legal line. */
   var FOOTER_NOTCH = 'M0 40C6.4 40 12.3 37 16.1 32L31.4 12C37 4.5 45.9 0 55.4 0H346.6C356.1 0 365 4.5 370.6 12L385.9 32C389.7 37 395.6 40 402 40Z';
   function Footer(p) {
@@ -6146,7 +6241,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   h(Q.CardModule, {eyebrow: 'Why Qualys', title: 'Built for Security and IT Teams', items: CARDS}),
   h(Q.GeneralContent, {layout: 'full', media: {src: OFFICE}}),
   h(Q.TestimonialCarousel, {size: 'lg', items: stories(), label: 'Customer stories'}),
-  h(Q.GeneralContent, {layout: 'banner', title: 'Join Your Peers at ROCon', body: 'Three days of talks, labs and roadmaps from the people who run risk operations every day.', actions: h(Q.Button, null, 'Register Now'), media: {src: BUILDING}}),
+  h(Q.GeneralContent, {layout: 'banner', eyebrow: 'Annual Conference', title: 'Join Your Peers at ROCon', body: 'Three days of talks, labs and roadmaps from the people who run risk operations every day.', actions: h(Q.Button, null, 'Register Now'), media: {src: BUILDING}}),
   h(Q.TestimonialCarousel, {size: 'video', items: stories({video: {video: true, src: OFFICE}}), label: 'Video stories'}),
   h(Q.FeatureMatrix, {title: 'How Qualys Compares', columns: COLS, sections: SECTIONS}),
   sectionHead('Latest Resources'),

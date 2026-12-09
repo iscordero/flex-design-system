@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Carousels and logos" height=2696 width=1440 subtitle="Block module · Cards you scroll sideways, several at once or one across, with progress bar and arrows." -->
+<!-- @dsCard group="Page modules · Carousels and logos" height=3411 width=1440 subtitle="Block module · Cards you scroll sideways, several at once or one across, with progress bar and arrows." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,9 +18,10 @@ function ev(i) { return h(Q.EventCard, {key: i, layout: 'featured', href: '#', e
 function multi() { return h(Q.Carousel, {label: 'Resources'}, [0, 1, 2, 3, 4, 5].map(res)); }
 function headed() { return h(Q.Carousel, {title: 'The Latest in Enterprise Cyber Risk and Security', link: {label: 'View All Resources', href: '#'}}, [0, 1, 2, 3, 4, 5].map(res)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
-  cap('Multi card'), multi(),
+  cap('Multi card: the progress bar centered, the buttons centered beneath it (default)'), multi(),
   cap('Single card'), h(Q.Carousel, {variant: 'single', label: 'Featured events'}, [0, 1, 2].map(ev)),
   cap('With a heading and a View All link'), headed(),
+  cap('Controls on one row at the right: controls="right"'), h(Q.Carousel, {label: 'Resources', controls: 'right'}, [0, 1, 2, 3, 4, 5].map(res)),
   cap('Mobile'), h('div', {className: 'phones'}, h('div', {className: 'phone'}, multi()), h('div', {className: 'phone'}, headed()))));
 </script>
 </body>
