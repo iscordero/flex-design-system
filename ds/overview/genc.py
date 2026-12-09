@@ -5,7 +5,7 @@ MORE={'g4-elevation':128,'g6-logo-colors':128,'g2-gradient':128,'g7-notification
 def enc(f,name):
     im=Image.open(f).convert('RGBA')
     if name in LOSSY:
-        b=io.BytesIO(); im.save(b,'AVIF',quality=40,speed=6); return b.getvalue(),'avif'
+        b=io.BytesIO(); im.save(b,'WEBP',quality=90,method=6); return b.getvalue(),'webp'   # WebP, not AVIF: Claude's sharing check can't read AVIF
     a=im.getchannel('A'); flat=Image.new('RGB',im.size,(252,251,247)); flat.paste(im,(0,0),im)
     q=flat.quantize(MORE.get(name,48 if name.startswith('g6') else 64),method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert('RGBA'); q.putalpha(a)
     b=io.BytesIO(); q.save(b,'WEBP',lossless=True,quality=100,method=6); return b.getvalue(),'webp'

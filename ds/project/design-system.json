@@ -488,6 +488,12 @@
           "name": "visual-star.svg",
           "size": 151485,
           "type": "image/svg+xml"
+        },
+        "product-identity-dashboard.webp": {
+          "blob": "389b48af5e0be4e3fc2c96febf3964ab",
+          "name": "product-identity-dashboard.webp",
+          "size": 83922,
+          "type": "image/webp"
         }
       },
       "name": "Images",
@@ -497,7 +503,8 @@
         "hero-bg-building.jpg",
         "hero-bg-office.jpg",
         "header-capitol.jpg",
-        "visual-star.svg"
+        "visual-star.svg",
+        "product-identity-dashboard.webp"
       ],
       "tile": "l"
     },
@@ -618,9 +625,9 @@
     "Images"
   ],
   "lastChange": {
-    "at": "2026-12-08T18:26:57Z",
+    "at": "2026-12-09T19:30:01Z",
     "by": "Isabel",
-    "note": "Refresh from the repository through December 8: Media cover or fit to width, a Play row on the primary button, a single testimonial card at full width, and the changes published since November 25. Utility icons redrawn; 8 icons added.",
+    "note": "Media guide: the five photo pictures are now WebP instead of AVIF (they look the same). The Images notes describe the product screenshot.",
     "via": "Claude Code"
   },
   "layout": "files",
