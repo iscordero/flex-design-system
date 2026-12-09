@@ -10751,6 +10751,111 @@
    ],
    "minor": false,
    "order": 179684008300
+  },
+  {
+   "id": "0f8f8e9",
+   "sha": "0f8f8e9dfef55855b9a245f56e3418f3be4219f3",
+   "date": "2026-12-09",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 11,
+    "url": "https://github.com/iscordero/flex-design-system/pull/11"
+   },
+   "items": [
+    {
+     "type": "guide",
+     "name": "Photography",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Photography",
+     "action": "changed",
+     "big": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Picture: Two photos of people at work in offices, cool to neutral in tone."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Heroes and video banners",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Heroes and video banners",
+     "action": "changed",
+     "big": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Picture: A hero photo under a dark overlay with a white heading and a red button, and a video banner with a white play disc."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Photo heroes",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Photo heroes",
+     "action": "changed",
+     "big": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Picture: The two hero photos with the calm area marked where the copy sits: white text on the building photo, charcoal text on the office photo."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Product images",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Product images",
+     "action": "changed",
+     "big": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Picture: A promo strip on the blue gradient with a white heading, a red button and a transparent product image of a laptop."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Form headers",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Form headers",
+     "action": "changed",
+     "big": true,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Picture: A wide photo of people shaking hands, cropped 30 to 11, 600 by 220px."
+      }
+     ]
+    }
+   ],
+   "shots": [],
+   "v": 2,
+   "why": [
+    {
+     "about": "Media",
+     "text": "The guide's five photo pictures were re-encoded from AVIF to WebP so the design system copy in Claude can be opened by people outside the organization. They look the same."
+    }
+   ],
+   "headline": "Updated Media guide",
+   "highlights": [
+    "Updated guide: Media"
+   ],
+   "minor": false,
+   "order": 179684457900
   }
  ]
 }
