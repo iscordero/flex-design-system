@@ -13,7 +13,7 @@
 var Q = window.Qualys, h = React.createElement;
 function cap(t) { return h('div', {className: 'cap'}, t); }
 function phone(t, node) { return h('div', null, cap(t).props.children ? h('div', {className: 'cap', style: {paddingLeft: 0}}, t) : null, h('div', {className: 'phone'}, node)); }
-var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323', DASH = '/_blob/286c02e3a3a3396ac9a7963cf72b4385';
+var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323', DASH = '/_blob/389b48af5e0be4e3fc2c96febf3964ab';
 var OFFICE_ALT = 'A presenter talking to a small audience in a bright office', DASH_ALT = 'The Qualys identity risk dashboard: a TruRisk score of 785, its trend over three months and the contributing factors';
 function col(t, node) { return h('div', {className: 'col'}, h('div', {className: 'cap'}, t), node); }
 function row() { return h('div', {className: 'row'}, [].slice.call(arguments)); }

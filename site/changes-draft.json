@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
+ "commits": 2,
  "base": "c847d00bc904aaaf511815d252de3867dc0bd617",
  "pr": null,
  "items": [
@@ -93,6 +93,10 @@
   {
    "about": "Media",
    "text": "A way was asked for to show a product image whole on a Polar Blue background, with the same padding all around."
+  },
+  {
+   "about": "Media",
+   "text": "The inset picture has a soft shadow so a light screenshot's edges stand out from the Polar Blue, and the examples show a flat product screenshot instead of a device."
   }
  ],
  "headline": "Updated images · Updated Media",
