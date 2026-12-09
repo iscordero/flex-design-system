@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "093f95a7c34bf9eb89cba5310dfd4fa33289f5db",
  "pr": null,
  "items": [
@@ -93,6 +93,12 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Media",
+   "text": "The inset box's background was changed to Misty Blue (blue 200), and a 24px padding option was asked for alongside the 32px default."
+  }
+ ],
  "headline": "Updated Media",
  "highlights": [
   "Updated Media"
