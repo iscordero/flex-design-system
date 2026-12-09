@@ -1665,7 +1665,7 @@
   /* Media — an image, or a video poster with the play button; with no source it shows the gray placeholder from Figma.
      fit: "cover" (default) fills the box and crops the picture to its shape; "width" shows the whole picture at the box's
      full width and lets the box take the picture's height, so no ratio applies; "inset" does the same inside a Polar Blue
-     box with the same padding on every side (images only: a video keeps its 16:9 box). */
+     box with the same padding on every side and a soft shadow under the picture (images only: a video keeps its 16:9 box). */
   function Media(p) {
     var ps = React.useState(false), playing = ps[0], setPlaying = ps[1];
     var video = p.video, vsrc = typeof video === 'string' ? video : null;

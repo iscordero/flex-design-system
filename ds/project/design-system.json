@@ -432,6 +432,12 @@
           "name": "visual-star.svg",
           "size": 151485,
           "type": "image/svg+xml"
+        },
+        "product-identity-dashboard.webp": {
+          "blob": "286c02e3a3a3396ac9a7963cf72b4385",
+          "name": "product-identity-dashboard.webp",
+          "size": 83922,
+          "type": "image/webp"
         }
       },
       "name": "Images",
@@ -441,7 +447,8 @@
         "hero-bg-building.jpg",
         "hero-bg-office.jpg",
         "header-capitol.jpg",
-        "visual-star.svg"
+        "visual-star.svg",
+        "product-identity-dashboard.webp"
       ],
       "tile": "l"
     },
