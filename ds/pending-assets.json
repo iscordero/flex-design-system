@@ -16,6 +16,180 @@
    "image/svg+xml"
   ]
  },
+ "Icons": {
+  "icon-arrow-left.svg": [
+   "aba5b1c125ed838ef2ef00901e1129c8",
+   231,
+   "image/svg+xml"
+  ],
+  "icon-arrow-right.svg": [
+   "0c9bd85175bd8eac517470e014e01b6a",
+   232,
+   "image/svg+xml"
+  ],
+  "icon-cross.svg": [
+   "153fc1f32c65b24966cd9e893b813380",
+   227,
+   "image/svg+xml"
+  ],
+  "icon-download.svg": [
+   "fd739a90a1b7a7f11da650c1df7b4a27",
+   376,
+   "image/svg+xml"
+  ],
+  "icon-filter.svg": [
+   "ee2878cf5dc6ed75b678ccf4bc2df16b",
+   442,
+   "image/svg+xml"
+  ],
+  "icon-outlink.svg": [
+   "16b7a018a0a3977deb658f2076f711f8",
+   227,
+   "image/svg+xml"
+  ],
+  "icon-plus.svg": [
+   "81376ea1b6bf1068c29014cbc938ae11",
+   223,
+   "image/svg+xml"
+  ],
+  "icon-time.svg": [
+   "dc742f86f5ea7ee496131d5862eec3f6",
+   428,
+   "image/svg+xml"
+  ],
+  "icon-menu.svg": [
+   "7b86eaed57f9fdfc4a746cd2031f8a24",
+   230,
+   "image/svg+xml"
+  ],
+  "icon-view-list.svg": [
+   "9e3dc45c60d9354b73c43b3f19c2526e",
+   262,
+   "image/svg+xml"
+  ],
+  "icon-view-month.svg": [
+   "952811071ed6959bc010883bc23d6272",
+   676,
+   "image/svg+xml"
+  ],
+  "icon-view-grid.svg": [
+   "c803a2e82544a88295f462c1d5997e93",
+   275,
+   "image/svg+xml"
+  ],
+  "icon-search.svg": [
+   "c32a5ec0a54b0d828cd361b8776031ba",
+   326,
+   "image/svg+xml"
+  ],
+  "icon-check.svg": [
+   "29be2aa6c3c6350e328b69fa9250e508",
+   234,
+   "image/svg+xml"
+  ],
+  "icon-chevron-right.svg": [
+   "455da464d93db8d62961fcb69a8b1dc8",
+   222,
+   "image/svg+xml"
+  ],
+  "icon-chevron-left.svg": [
+   "538ee5103b8abb5d0bed453b07f059ff",
+   223,
+   "image/svg+xml"
+  ],
+  "icon-chevron-up.svg": [
+   "5c9245653f2082334167944c49f41439",
+   223,
+   "image/svg+xml"
+  ],
+  "icon-chevron-down.svg": [
+   "509ec39eee017295da6398ba77dd7142",
+   222,
+   "image/svg+xml"
+  ],
+  "icon-alert-triangle.svg": [
+   "87ee4001b3aaa78e36eba87101bcf53f",
+   753,
+   "image/svg+xml"
+  ],
+  "icon-alert-circle.svg": [
+   "e4a4979cbc3ba13709ba0543b6ec840c",
+   328,
+   "image/svg+xml"
+  ],
+  "icon-check-circle.svg": [
+   "14f595e228207438de5dbd670dd06324",
+   553,
+   "image/svg+xml"
+  ],
+  "icon-x-circle.svg": [
+   "05816e76629ed3e40d33358a874b7729",
+   328,
+   "image/svg+xml"
+  ],
+  "icon-file.svg": [
+   "cf8da9442b56b5f27dbf20e1ac497937",
+   445,
+   "image/svg+xml"
+  ],
+  "icon-party.svg": [
+   "a343eaf04716e9546d6fe633aab14aa4",
+   1345,
+   "image/svg+xml"
+  ],
+  "icon-cookie.svg": [
+   "3427537dacd96bf07064ac8b5f3ce6f0",
+   1660,
+   "image/svg+xml"
+  ],
+  "icon-browser.svg": [
+   "563cf90817fe31407eb04b82f26bfd2a",
+   572,
+   "image/svg+xml"
+  ],
+  "icon-image.svg": [
+   "8d60451d3d96613c0bc7c21a851ff296",
+   458,
+   "image/svg+xml"
+  ],
+  "icon-info.svg": [
+   "363d94eb65e2bc36d39000acb7750bdc",
+   329,
+   "image/svg+xml"
+  ],
+  "icon-link-square.svg": [
+   "8198c0e52bc7d4a9fc9db1a5766934a2",
+   748,
+   "image/svg+xml"
+  ],
+  "icon-mic.svg": [
+   "0efcf21d5a3002e9225ffd25323eaf11",
+   643,
+   "image/svg+xml"
+  ],
+  "icon-more.svg": [
+   "30257a1544515e878c217173844976c0",
+   567,
+   "image/svg+xml"
+  ],
+  "icon-play.svg": [
+   "ef4abb145365bd5631deef60964f3786",
+   256,
+   "image/svg+xml"
+  ],
+  "icon-user.svg": [
+   "e4fb4754f473123ec331a17bc81668a0",
+   464,
+   "image/svg+xml"
+  ]
+ },
+ "Social~20Icons": {
+  "icon-url.svg": [
+   "54a1f7945048e1bcc37ed1de753c5755",
+   883,
+   "image/svg+xml"
+  ]
+ },
  "Images": {
   "product-identity-dashboard.webp": [
    "389b48af5e0be4e3fc2c96febf3964ab",
