@@ -139,7 +139,7 @@ body{font-family:var(--font-body);color:var(--text-primary);background:var(--sur
     var sec = el('section', 'grp'); pv.appendChild(sec);
     var hd = el('h2', 'grp__name', 'Trademark (TM) superscript'); sec.appendChild(hd);
     var note = el('p', 'tm-note');
-    note.innerHTML = 'Type the letters TM in <code>&lt;sup class="q-tm"&gt;TM&lt;/sup&gt;</code>, right after the word. The TM\u2019s top lines up with the cap height of the text. In every style the TM keeps the qualys.com proportions: 12px beside 56px text and 9px beside 27px text, never under 8px. Sizes round to whole pixels and follow the mobile sizes by themselves.';
+    note.innerHTML = 'Type the letters TM in <code>&lt;sup class="q-tm"&gt;TM&lt;/sup&gt;</code>, right after the word. The TM\u2019s top lines up with the cap height of the text. The TM is 10px beside 56px display text and shrinks slowly with the text, never under 8px: 8px beside any text of 38px or less. Sizes round to whole pixels and follow the mobile sizes by themselves.';
     sec.appendChild(note);
     var head = el('div', 'head'); ['Style', 'Text', 'TM size', 'Ratio', 'Weight', 'Sample'].forEach(function (c) { head.appendChild(el('span', null, c)); }); sec.appendChild(head);
     TM_STYLES.forEach(function (st) {
