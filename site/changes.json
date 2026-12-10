@@ -11803,6 +11803,96 @@
    ],
    "minor": false,
    "order": 179687026000
+  },
+  {
+   "id": "13e0bad",
+   "sha": "13e0bad8c95b974887b4e40da638173f6affc175",
+   "date": "2026-12-10",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 17,
+    "url": "https://github.com/iscordero/flex-design-system/pull/17"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Typography",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 2,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM keeps the qualys.com proportions in every style (12px beside 56px text, 9px beside 27px text, 8px at least), with its top on the text's cap height. See the Typography guide.",
+       "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 22% of the text size in every style (8px at least; 12px beside 56px display text), with its top on the text's cap height. See the Typography guide."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Trademark (TM)",
+     "guide": "Typography",
+     "gid": "guide-3",
+     "section": "Trademark (TM)",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Smaller:** the TM keeps the proportions used on qualys.com: 12px beside 56px text and 9px beside 27px text. Every other size follows the same line, so the TM shrinks more slowly than the text and stays readable beside small type. It is never under 8px. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
+       "was": "**Smaller:** TM is 22% of the text size in every style, and never under 8px so it stays readable. That is 12px beside 56px display text, the size on the qualys.com home page hero. Sizes round to whole pixels. The TM keeps the weight of the text around it."
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `display-xl` · TM desktop: 13px · TM mobile: 10px",
+       "was": "TM desktop: 14px · TM mobile: 8px"
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `display-lg` · TM mobile: 10px",
+       "was": "TM mobile: 8px"
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `h1` · TM desktop: 11px · TM mobile: 10px",
+       "was": "TM desktop: 10px · TM mobile: 8px"
+      }
+     ],
+     "moreNotes": 4,
+     "minor": true
+    }
+   ],
+   "shots": [
+    {
+     "name": "Typography",
+     "label": "Preview (2)",
+     "before": "changes/13e0bad/Typography-0-before.webp",
+     "after": "changes/13e0bad/Typography-0-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Trademark (TM)",
+     "text": "The TM should keep the proportions of the current qualys.com site: 12px beside 56px text and 9px beside 27px text."
+    },
+    {
+     "about": "Typography",
+     "text": "The TM should keep the proportions of the current qualys.com site: 12px beside 56px text and 9px beside 27px text."
+    }
+   ],
+   "headline": "Updated Typography",
+   "highlights": [
+    "Updated Typography"
+   ],
+   "minor": false,
+   "order": 179692459800
   }
  ]
 }
