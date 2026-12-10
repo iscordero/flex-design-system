@@ -21,7 +21,7 @@ The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a d
 **Layout**
 
 - Section on `surface-neutral-200`, 48px top and bottom, content in the content column (`content-max`, up to 1440px).
-- **Copy:** eyebrow in `eyebrow-xl` (22px, Title Case, `text-eyebrow` Dark Navy; white on a dark photo; 16px and all caps on mobile), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart.
+- **Copy:** eyebrow in `eyebrow-xl` (22px, Title Case, `text-eyebrow` Dark Navy; white on a dark photo; 16px on mobile, still Title Case), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart.
 - **Body size:** 24px (`paragraph-lg`) in the left-aligned and centered Impact heroes; 18px beside media or a form and in the centered Standard hero; 16px in the split Standard hero.
 - **Split:** copy up to 600px (at every width above mobile), 56px (`spacing-5xl`), media. Images are 14:9 (560 × 360) and videos 16:9, both `radius-lg`. Impact centers the copy on the media; Standard aligns both to the top.
 - **Left and center:** the copy block is two thirds of the screen at most, never more than 960px (`copy-max`); centered heroes center everything.

@@ -2,6 +2,7 @@
 // 960px at most, 640px at least). Usage: node copywidth.js [width=1440] [Component,Component]. Build the test pages first.
 // FONTS_CSS=<file.css> adds local fonts where Google Fonts can't load.
 // Tables are left out: their columns are sized by their content (see StandardTable, Column sizing).
+// So is content inside cards (drawer cards, testimonial cards in a carousel or a row of two): it uses the card's width.
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const T=__dirname+'/';
 const pages=(process.argv[3]?process.argv[3].split(','):fs.readdirSync(T).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5)));
@@ -14,7 +15,7 @@ for(const name of pages){
   const seen=new Set();
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while(n=walker.nextNode()){
-   if(!n.nodeValue.trim())continue;const el=n.parentElement;if(!el||el.closest(".cap,.phone,.phones,.rule,.q-table,script,style,[hidden]"))continue;
+   if(!n.nodeValue.trim())continue;const el=n.parentElement;if(!el||el.closest(".cap,.phone,.phones,.rule,.q-table,.q-dcard,.q-carousel .q-tcard,.q-tcarousel__row > .q-tcard:not(:only-child),script,style,[hidden]"))continue;
    const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;
    // block ancestor that lays out the line
    let blk=el;while(blk&&getComputedStyle(blk).display.startsWith('inline'))blk=blk.parentElement;if(!blk||seen.has(blk)||!blk.closest('[class^="q-"], [class*=" q-"]'))continue;

@@ -19,7 +19,7 @@ A customer quote from the Figma Testimonials page: the customer's logo, the quot
 - **Foot,** pinned to the bottom: a 40px Avatar with the name (Wix Madefor Text SemiBold 16px) over the company (`text-secondary`), and on the right a blue TextLink with the arrow, "Read the Story".
 - **On a photo:** the picture fills the card with a hairline edge; the content sits on a panel 62% wide, white at 90%, `radius-md`, 24px padding.
 - **With a video:** the clip is 312px wide with `radius-rg`, 24px from the copy, with the play button. The person shows without an avatar. With no video, leave `video` out and the quote takes the full width.
-- **A single card:** when the Large card is the only quote in its section, it takes the full width of the content column. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide.
+- **A single card:** when the Large card is the only quote in its section, it takes the full width of the content column, and its quote stops at two thirds of the screen (`copy-max`) so it never runs the full width. In a carousel or a row of two, the quote uses the card's width. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide.
 - **More success stories:** the link to all customer stories belongs to the module, not the card: TestimonialCarousel's `link` puts it top right, above the cards, with or without a heading. The card's own link stays "Read the Story".
 - **Mobile (in TestimonialCarousel or on its own in a section):** the same card as on desktop (white, `radius-lg`, `shadow-drawer`, no outline, the small card's 24px padding), 300px wide in the carousel; the quote drops to 16px; the link moves under the person. A video moves to the top at 16:9.
 
@@ -32,7 +32,6 @@ Video behavior, from the Figma usage notes:
 Do / Don't:
 
 - Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”). Up to about 600 characters works at the medium quote size; beyond that, cut the quote.
-- Don't let a quote run the full width of a wide card: it stops at two thirds of the screen (`copy-max`).
 - Do give the logo `logoAlt` text (the company name).
 - Don't use a busy photo behind the panel.
 

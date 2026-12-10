@@ -1887,7 +1887,7 @@
 
   /* Carousel — a row of cards you scroll sideways, with the progress bar and the previous / next buttons.
      variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column).
-     controls 'center' (default: the progress bar in the middle, the buttons centered beneath it) or 'right' (bar and buttons on one row at the right). */
+     controls: the progress bar and the buttons sit side by side on one row, 'center' (default) or 'right' of the column. */
   function Carousel(p) {
     var slides = React.Children.toArray(p.children);
     var vp = React.useRef(null);

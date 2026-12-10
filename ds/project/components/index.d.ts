@@ -1052,7 +1052,7 @@ export interface CarouselProps {
   slideWidth?: number | string;
   /** 'lg' gives 100px above and below instead of 48px */
   spacing?: 'rg' | 'lg';
-  /** where the progress bar and buttons sit: 'center' (default) puts the bar in the middle with the buttons centered beneath it; 'right' puts both on one row at the right */
+  /** where the progress bar and buttons sit. They share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge */
   controls?: 'center' | 'right';
   /** a heading above the cards, on the content column (it also names the carousel when there is no label) */
   title?: React.ReactNode;
@@ -1097,7 +1097,7 @@ export interface TestimonialCarouselProps {
   size?: 'lg' | 'sm' | 'video';
   /** one quote size for every card. 'auto' (default): large while the longest quote is up to 200 characters (100 on a photo), medium beyond that; 'lg' or 'md' sets it by hand */
   quoteSize?: 'auto' | 'lg' | 'md';
-  /** 'center' (default): the progress bar in the middle with the buttons centered beneath it; 'right': both on one row at the right */
+  /** the progress bar and buttons share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge */
   controls?: 'center' | 'right';
   /** a heading above the cards (it also names the module when there is no label) */
   title?: React.ReactNode;

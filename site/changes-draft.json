@@ -2,11 +2,11 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
+ "commits": 2,
  "base": "33a1757965445014c3ac4bdbbbed82db8c4b44a1",
  "pr": null,
  "items": [
@@ -17,7 +17,7 @@
    "what": [
     "look"
    ],
-   "weight": 9
+   "weight": 7
   },
   {
    "type": "component",
@@ -27,7 +27,7 @@
     "look",
     "docs"
    ],
-   "weight": 11,
+   "weight": 9,
    "notes": [
     {
      "kind": "changed",
@@ -61,7 +61,7 @@
     "look",
     "docs"
    ],
-   "weight": 11,
+   "weight": 9,
    "notes": [
     {
      "kind": "changed",
@@ -79,7 +79,7 @@
     "props",
     "docs"
    ],
-   "weight": 18,
+   "weight": 16,
    "notes": [
     {
      "kind": "changed",
@@ -88,25 +88,16 @@
     },
     {
      "kind": "changed",
-     "text": "**Controls,** 36px under the cards and centered on the column: the progress bar in the middle, then the two buttons centered 24px beneath it. This is the default for every carousel, so the slide indicator always sits in the same place. `controls=\"right\"` puts the bar and the buttons on one row at the right of the column (bar, 48px, buttons), which is 28px shorter; use it only where the height matters more than the balance.",
+     "text": "**Controls,** 36px under the cards: the progress bar and the two buttons side by side on one row (bar, 48px, buttons), centered on the column. This is the default for every carousel, so the slide indicator always sits in the same place. `controls=\"right\"` puts the same row at the right edge of the column.",
      "was": "**Controls,** 36px under the cards and right-aligned to the column: the progress bar, 48px, then the two buttons."
     }
    ],
    "propsAdded": [
     {
      "name": "controls",
-     "doc": "where the progress bar and buttons sit: 'center' (default) puts the bar in the middle with the buttons centered beneath it; 'right' puts both on one row at the right"
+     "doc": "where the progress bar and buttons sit. They share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge"
     }
    ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "DrawerCard",
-   "what": [
-    "look"
-   ],
-   "weight": 1
   },
   {
    "type": "component",
@@ -166,7 +157,7 @@
     "look",
     "docs"
    ],
-   "weight": 14,
+   "weight": 12,
    "notes": [
     {
      "kind": "changed",
@@ -188,11 +179,11 @@
     "look",
     "docs"
    ],
-   "weight": 22,
+   "weight": 18,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Copy:** eyebrow in `eyebrow-xl` (22px, Title Case, `text-eyebrow` Dark Navy; white on a dark photo; 16px and all caps on mobile), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart.",
+     "text": "**Copy:** eyebrow in `eyebrow-xl` (22px, Title Case, `text-eyebrow` Dark Navy; white on a dark photo; 16px on mobile, still Title Case), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart.",
      "was": "**Copy:** eyebrow in `eyebrow-xl` (22px, `text-secondary`), 12px; the heading in `display-xl` (Impact) or `display-lg` (Standard), `text-primary`; 24px (Impact) or 16px (Standard); the body; 36px; the actions, 8px apart."
     },
     {
@@ -274,7 +265,7 @@
     "props",
     "docs"
    ],
-   "weight": 45,
+   "weight": 43,
    "notes": [
     {
      "kind": "changed",
@@ -332,7 +323,7 @@
     "props",
     "docs"
    ],
-   "weight": 11,
+   "weight": 12,
    "notes": [
     {
      "kind": "changed",
@@ -345,12 +336,13 @@
     },
     {
      "kind": "changed",
-     "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”). Up to about 600 characters works at the medium quote size; beyond that, cut the quote.",
-     "was": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”)."
+     "text": "**A single card:** when the Large card is the only quote in its section, it takes the full width of the content column, and its quote stops at two thirds of the screen (`copy-max`) so it never runs the full width. In a carousel or a row of two, the quote uses the card's width. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide.",
+     "was": "**A single card:** when the Large card is the only quote in its section, it takes the full width of the content column. Don't hold it at 939px or center it: 939px is its width in a carousel, where the next card peeks in. Use TestimonialCarousel with one item, or place the card in a section (`.q-section` › `.q-section__inner`); either way it fills the column. The photo version does the same, with its panel still 62% wide."
     },
     {
-     "kind": "added",
-     "text": "Don't let a quote run the full width of a wide card: it stops at two thirds of the screen (`copy-max`)."
+     "kind": "changed",
+     "text": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”). Up to about 600 characters works at the medium quote size; beyond that, cut the quote.",
+     "was": "Do keep quotes under about 200 characters, in the customer's words, inside curly quotation marks (“ ”)."
     }
    ],
    "propsAdded": [
@@ -369,7 +361,7 @@
     "props",
     "docs"
    ],
-   "weight": 41,
+   "weight": 40,
    "notes": [
     {
      "kind": "changed",
@@ -378,7 +370,7 @@
     },
     {
      "kind": "changed",
-     "text": "Progress bar and buttons as in Carousel, 36px under the cards: the bar centered, the buttons centered 24px beneath it (`controls=\"right\"` puts them on one row at the right).",
+     "text": "Progress bar and buttons as in Carousel, 36px under the cards: side by side on one row, centered (`controls=\"right\"` puts the row at the right edge of the column).",
      "was": "Progress bar and buttons as in Carousel, right-aligned, 36px under the cards."
     },
     {
@@ -406,7 +398,7 @@
     },
     {
      "name": "controls",
-     "doc": "'center' (default): the progress bar in the middle with the buttons centered beneath it; 'right': both on one row at the right"
+     "doc": "the progress bar and buttons share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge"
     }
    ]
   },
@@ -418,7 +410,7 @@
     "look",
     "docs"
    ],
-   "weight": 12,
+   "weight": 10,
    "notes": [
     {
      "kind": "changed",
@@ -560,7 +552,7 @@
     },
     {
      "kind": "added",
-     "text": "It applies to the copy of Hero, TypographicHeader and GeneralContent (`layout=\"full\"`), a TabModule tab with no media, drawers, drawer cards and testimonial quotes. Copy that already sits in a narrower space (beside media, in a column, in a card) keeps that space; carousel headings stay at 740px. Tables are the exception: their columns are sized by their content (see StandardTable). Under 960px of screen, two thirds would be too narrow to read, so copy uses the width it has, up to 640px; on a phone that is the full width between the page margins."
+     "text": "It applies to the copy of Hero, TypographicHeader and GeneralContent (`layout=\"full\"`), a TabModule tab with no media, accordion drawers, and the quote of a single testimonial card that fills the column. Content inside cards (drawer cards, testimonial cards in a carousel or a row of two) is left alone and uses the card's width. Copy that already sits in a narrower space (beside media, in a column) keeps that space; carousel headings stay at 740px. Tables are the exception: their columns are sized by their content (see StandardTable). Under 960px of screen, two thirds would be too narrow to read, so copy uses the width it has, up to 640px; on a phone that is the full width between the page margins."
     }
    ]
   },
@@ -611,7 +603,7 @@
    "notes": [
     {
      "kind": "changed",
-     "text": "**Eyebrows** `eyebrow-xl` 22 (above display text; Title Case, no letter spacing), `eyebrow-lg` 18 / `eyebrow-md` 16 (above headings, card headings), `eyebrow-sm` 14 / `eyebrow-xs` 12 (nav menu, card headings). SemiBold. Every eyebrow at 18px or smaller is uppercase with +5% letter spacing; only the 22px `eyebrow-xl` is Title Case with no letter spacing, and on mobile, where it drops to 16px, it is uppercase like the rest. Eyebrows are `text-eyebrow` (Dark Navy) on light grounds and take the text color of a dark or blue ground.",
+     "text": "**Eyebrows** `eyebrow-xl` 22 (above display text; Title Case, no letter spacing), `eyebrow-lg` 18 / `eyebrow-md` 16 (above headings, card headings), `eyebrow-sm` 14 / `eyebrow-xs` 12 (nav menu, card headings). SemiBold. Every eyebrow from `eyebrow-lg` down is uppercase with +5% letter spacing. `eyebrow-xl`, the largest, is the hero's eyebrow and is always Title Case with no letter spacing, on mobile too, where it drops to 16px. Eyebrows are `text-eyebrow` (Dark Navy) on light grounds and take the text color of a dark or blue ground.",
      "was": "**Eyebrows** `eyebrow-xl` 22 (above display text; Title Case, no letter spacing), `eyebrow-lg` 18 / `eyebrow-md` 16 (above headings, card headings), `eyebrow-sm` 14 / `eyebrow-xs` 12 (nav menu, card headings). SemiBold; all but xl are uppercase with +5% letter spacing; `text-accent-primary` on light grounds."
     },
     {
@@ -694,6 +686,25 @@
    "moreParts": 3
   },
   {
+   "name": "StandardTable",
+   "label": "Standard",
+   "before": "changes/draft/StandardTable-0-before.webp",
+   "after": "changes/draft/StandardTable-0-after.webp"
+  },
+  {
+   "name": "StandardTable",
+   "label": "Standard · striped",
+   "before": "changes/draft/StandardTable-1-before.webp",
+   "after": "changes/draft/StandardTable-1-after.webp"
+  },
+  {
+   "name": "StandardTable",
+   "label": "Column sizing · short and long columns: each column’s width follows the length of its cont",
+   "new": true,
+   "after": "changes/draft/StandardTable-2-after.webp",
+   "moreParts": 5
+  },
+  {
    "name": "TestimonialCarousel",
    "label": "Large",
    "before": "changes/draft/TestimonialCarousel-0-before.webp",
@@ -719,25 +730,6 @@
    "removed": true
   },
   {
-   "name": "StandardTable",
-   "label": "Standard",
-   "before": "changes/draft/StandardTable-0-before.webp",
-   "after": "changes/draft/StandardTable-0-after.webp"
-  },
-  {
-   "name": "StandardTable",
-   "label": "Standard · striped",
-   "before": "changes/draft/StandardTable-1-before.webp",
-   "after": "changes/draft/StandardTable-1-after.webp"
-  },
-  {
-   "name": "StandardTable",
-   "label": "Column sizing · short and long columns: each column’s width follows the length of its cont",
-   "new": true,
-   "after": "changes/draft/StandardTable-2-after.webp",
-   "moreParts": 5
-  },
-  {
    "name": "Hero",
    "label": "Left-aligned text · Impact",
    "before": "changes/draft/Hero-0-before.webp",
@@ -753,12 +745,11 @@
    "name": "Hero",
    "label": "Center-aligned on a photo",
    "before": "changes/draft/Hero-2-before.webp",
-   "after": "changes/draft/Hero-2-after.webp",
-   "moreParts": 1
+   "after": "changes/draft/Hero-2-after.webp"
   },
   {
    "name": "Carousel",
-   "label": "Multi card: the progress bar centered, the buttons centered beneath it (default)",
+   "label": "Multi card: the progress bar beside the buttons, centered (default)",
    "new": true,
    "after": "changes/draft/Carousel-0-after.webp"
   },
@@ -801,6 +792,12 @@
    "moreParts": 4
   },
   {
+   "name": "TestimonialCard",
+   "label": "Large · a single card: the full width of the content column",
+   "before": "changes/draft/TestimonialCard-0-before.webp",
+   "after": "changes/draft/TestimonialCard-0-after.webp"
+  },
+  {
    "name": "TypographicHeader",
    "label": "Left-aligned",
    "before": "changes/draft/TypographicHeader-0-before.webp",
@@ -835,12 +832,6 @@
    "label": "Mobile",
    "before": "changes/draft/CardModule-2-before.webp",
    "after": "changes/draft/CardModule-2-after.webp"
-  },
-  {
-   "name": "TestimonialCard",
-   "label": "Large · a single card: the full width of the content column",
-   "before": "changes/draft/TestimonialCard-0-before.webp",
-   "after": "changes/draft/TestimonialCard-0-after.webp"
   },
   {
    "name": "Footer",
@@ -892,10 +883,6 @@
   {
    "about": "TypographicHeader",
    "text": "Copy should never run the full width of the screen; it stops at two thirds. Eyebrows are all caps in Dark Navy."
-  },
-  {
-   "about": "DrawerCard",
-   "text": "Copy should never run the full width of the screen; it stops at two thirds."
   },
   {
    "about": "AccordionModule",
@@ -958,11 +945,11 @@
    "text": "Pages needed a rhythm so sections don't blend together or follow a rote pattern."
   }
  ],
- "headline": "New tokens (4) · Updated 18 components · Updated 3 guides",
+ "headline": "New tokens (4) · Updated 17 components · Updated 3 guides",
  "highlights": [
   "Colors added: navy (#1d2737), surface-blue-600 (navy, #1d2737) and text-eyebrow (navy, #1d2737)",
   "Layout token added: copy-max (clamp(640px, 66.667cqw, 960px))",
-  "Updated components: 18, including TabModule, TestimonialCarousel and StandardTable",
+  "Updated components: 17, including TabModule, StandardTable and TestimonialCarousel",
   "Updated guides: Layout, Spacing and Radius, Color and Typography"
  ],
  "minor": false

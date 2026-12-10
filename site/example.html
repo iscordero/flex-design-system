@@ -1339,8 +1339,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-copy { min-width: 0; }
 /* Copy width: a block of copy is never wider than copy-max, two thirds of the screen (960px at most), so text never runs the full
    width of a desktop page. Split layouts hold copy in a narrower column; this caps the modules where copy has the whole column.
-   A drawer that holds a layout (comparison rows, a grid, a table) rather than text keeps its full width. */
-:where(.q-section__inner > .q-copy), .q-theader__copy, .q-hero__copy, .q-tabmod__copy:only-child, .q-drawer__text:not(:has(> div, > section, > table, > figure)), .q-dcard__title, .q-dcard__body:not(:has(> div, > section, > table, > figure)), .q-tcard__quote { max-width: var(--copy-max); }
+   A drawer that holds a layout (comparison rows, a grid, a table) rather than text keeps its full width. Content inside cards
+   (drawer cards, testimonial cards in a carousel or a row) is left alone; only the quote of a single testimonial card that fills
+   the column is capped. */
+:where(.q-section__inner > .q-copy), .q-theader__copy, .q-hero__copy, .q-tabmod__copy:only-child, .q-drawer__text:not(:has(> div, > section, > table, > figure)), .q-tcard__quote { max-width: var(--copy-max); }
+.q-carousel .q-tcard__quote, .q-tcarousel__row > .q-tcard:not(:only-child) .q-tcard__quote { max-width: none; } /* in a carousel or a row of two, the quote uses the card's width */
 .q-copy__eyebrow { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-copy__title { margin: var(--spacing-xs) 0 0; font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; letter-spacing: -2%; color: var(--text-primary); }
 .q-copy__title:first-child { margin-top: 0; }
@@ -1372,7 +1375,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 
 /* ── Hero (Figma: Hero) ── */
 .q-hero { position: relative; }
-/* eyebrow-xl is the one Title Case eyebrow, at 22px; at its 16px mobile size it is all caps like the smaller ones */
+/* eyebrow-xl, the hero's eyebrow, is the one Title Case eyebrow: 22px, and 16px on mobile, never all caps */
 .q-hero .q-copy__eyebrow { font-size: 22px; letter-spacing: 0; text-transform: none; }
 .q-hero .q-copy__title { font-weight: 700; font-size: clamp(36px, 6.25cqw, 64px); line-height: 1; letter-spacing: -0.03em; letter-spacing: -3%; }
 .q-hero--rg .q-copy__title, .q-hero--form .q-copy__title { font-size: clamp(36px, 5.47cqw, 56px); }
@@ -1475,7 +1478,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-copy__actions .q-btn { width: 100%; }
   .q-copy__actions .q-textlink { align-self: center; margin: var(--spacing-5xs) 0 0; }
   .q-copy__actions .q-textlink:only-child { align-self: flex-start; margin: 0; }
-  .q-hero .q-copy__eyebrow { font-size: 16px; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; }
+  .q-hero .q-copy__eyebrow { font-size: 16px; }
   .q-hero .q-copy__title, .q-hero--rg .q-copy__title, .q-hero--form .q-copy__title { font-size: 36px; }
   .q-hero .q-copy__body { margin-top: var(--spacing-rg); font-size: 18px; }
   .q-hero--split .q-copy__body, .q-hero--form .q-copy__body, .q-hero--center.q-hero--rg .q-copy__body, .q-hero--split.q-hero--rg .q-copy__body { font-size: 16px; }
@@ -1666,8 +1669,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-carousel--roomy .q-carousel__controls { padding-bottom: var(--spacing-6xl); }
 /* Controls are centered: the progress bar in the middle of the column, the buttons centered beneath it.
    controls="right" keeps the earlier layout, bar and buttons on one row at the right. */
-.q-carousel--controls-center .q-carousel__controls { flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--spacing-xl); }
-.q-carousel--controls-center .q-carousel__progress { flex: none; width: min(377px, 100%); }
+.q-carousel--controls-center .q-carousel__controls { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .q-carousel__progress > span, .q-carousel__btn { transition: none; } }
 
 /* ── Testimonials (Figma: Testimonials) ── */
@@ -2491,11 +2493,8 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .eyebrow-lg-600 { font-size: 16px; }
   .eyebrow-lg-700 { font-size: 16px; }
 }
-/* Eyebrows are all caps at 18px and under. eyebrow-xl is Title Case at 22px, and all caps with 5% tracking at its 16px mobile size. */
+/* Eyebrows are all caps, except eyebrow-xl (the hero's eyebrow), which is Title Case at every width. */
 .eyebrow-lg, .eyebrow-md, .eyebrow-sm, .eyebrow-xs, .eyebrow-lg-600, .eyebrow-lg-700 { text-transform: uppercase; }
-@media (max-width: 767px) {
-  .eyebrow-xl, .eyebrow-xl-600, .eyebrow-xl-700 { letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; }
-}
 /* tokens.css gives letter spacing in percent; browsers that do not read percent yet get the same value in em. */
 @supports not (letter-spacing: 1%) {
   .display-xl, .display-lg, .quote-lg { letter-spacing: -0.03em; }
@@ -4811,7 +4810,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   /* Carousel — a row of cards you scroll sideways, with the progress bar and the previous / next buttons.
      variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column).
-     controls 'center' (default: the progress bar in the middle, the buttons centered beneath it) or 'right' (bar and buttons on one row at the right). */
+     controls: the progress bar and the buttons sit side by side on one row, 'center' (default) or 'right' of the column. */
   function Carousel(p) {
     var slides = React.Children.toArray(p.children);
     var vp = React.useRef(null);
