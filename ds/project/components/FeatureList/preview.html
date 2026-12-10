@@ -12,7 +12,7 @@
 <script>
 var Q = window.Qualys, h = React.createElement;
 function cap(t) { return h('div', {className: 'cap'}, t); }
-var ITEMS = ['Asset Inventory and Vulnerability Management', 'TruRisk™ with Real-Time Threat Indicators and Continuous Monitoring', 'Unlimited Virtual Scanners, Cloud Agents, Passive Sensors and Container Sensors', 'Runtime Software Composition Analysis', 'Certificate Inventory, Assessment, and Renewal', 'Cloud, Container, and Mobile Inventory', 'QFlow (Rule-Based Automation)', 'Patch Detection and CVE Correlation'];
+var ITEMS = ['Asset Inventory and Vulnerability Management', h(React.Fragment, null, 'TruRisk', h('sup', {className: 'q-tm'}, 'TM'), ' with Real-Time Threat Indicators and Continuous Monitoring'), 'Unlimited Virtual Scanners, Cloud Agents, Passive Sensors and Container Sensors', 'Runtime Software Composition Analysis', 'Certificate Inventory, Assessment, and Renewal', 'Cloud, Container, and Mobile Inventory', 'QFlow (Rule-Based Automation)', 'Patch Detection and CVE Correlation'];
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('On a card (default), as many 250px columns as fit'), h('div', {className: 'pad'}, h('div', {className: 'w'}, h(Q.FeatureList, {items: ITEMS, label: 'Included in VMDR'}))),
   cap('No card, three columns, with links'), h('div', {className: 'pad'}, h(Q.FeatureList, {items: ITEMS.slice(0, 6).map(function (t, i) { return i < 2 ? {label: t, href: '#'} : t; }), card: false, columns: 3, label: 'Included'})),
