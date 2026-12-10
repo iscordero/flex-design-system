@@ -1,11 +1,11 @@
 # Footer
 
 
-The site footer from the Figma Footer file: Charcoal, with the Qualys shield in a raised notch, a lead block with a URL form and social links, three link columns and a centered legal line.
+The site footer from the Figma Footer file: Dark Navy, with the Qualys shield in a raised notch, a lead block with a URL form and social links, three link columns and a centered legal line.
 
 **Provide:** `logoSrc` (the shield from Logos), `heading`, `body`, `form` (`{ placeholder, buttonLabel, action or onSubmit }`), `social` (`{ network, href, label }`), `columns` (`{ title, links }`), `copyright` and `legal` links.
 
-- **Ground:** `surface-neutral-600`. A 402 × 40px notch rises from the top edge, centered, on a strip of the page ground (`surface-neutral-200`) built into the footer; the shield (75px wide) sits 15px below it. Content runs up to 1440px wide (`content-max`).
+- **Ground:** `surface-blue-600` (Dark Navy, #1D2737), the same on every page and at every width; the footer is the only place this surface is used. A 402 × 40px notch rises from the top edge, centered, on a strip of the page ground (`surface-neutral-200`) built into the footer; the shield (75px wide) sits 15px below it. Content runs up to 1440px wide (`content-max`).
 - **Rules:** a 1px `stroke-neutral-500` rule under the shield (48px below it, `spacing-4xl`) and another above the legal line.
 - **Lead block (left, up to 512px):** the heading in `h3` (SemiBold 24px, `text-inverted`); 24px; the body in `paragraph-md` (18px) Rhino; 36px; the form; 36px; the social links.
 - **Form:** 472 × 54px, `radius-rg`, white at 20%, placeholder in white 16px. The submit button is 56 × 42px, `button-bg-primary-default`, `radius-media` (8px) corners, a chevron and a soft shadow; give it a `buttonLabel` for screen readers.

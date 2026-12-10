@@ -1771,14 +1771,15 @@
       h('div', { className: 'q-section__inner' }, inner));
   }
 
-  /* TabModule — a white card with the Tabs across the top; each tab has its own heading, copy, actions and media. */
+  /* TabModule — a white card with the Tabs across the top (centered; align: 'left' for the left edge); each tab has its own
+     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab. */
   function TabModule(p) {
     var items = (p.items || []).map(function (it, i) {
       return { id: it.id != null ? it.id : i, label: it.label, content: h('div', { className: 'q-tabmod__row' },
         h('div', { className: 'q-copy q-tabmod__copy' }, copyParts(it, p.titleLevel || 2)),
         it.media !== undefined || p.media !== undefined ? h('div', { className: 'q-tabmod__media' }, mediaOf(it.media !== undefined ? it.media : p.media)) : null) };
     });
-    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'center' && 'q-tabmod--center', p.className), id: p.id },
+    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
         h('div', { className: 'q-tabmod__card' },
           h(Tabs, { items: items, value: p.value, defaultValue: p.defaultValue, onChange: p.onChange, label: p.label, autoplay: p.autoplay }))));
@@ -1885,7 +1886,8 @@
   }
 
   /* Carousel — a row of cards you scroll sideways, with the progress bar and the previous / next buttons.
-     variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column). */
+     variant 'multi' (cards of slideWidth, default 350px) or 'single' (one card as wide as the column).
+     controls: the progress bar and the buttons sit side by side on one row, 'center' (default) or 'right' of the column. */
   function Carousel(p) {
     var slides = React.Children.toArray(p.children);
     var vp = React.useRef(null);
@@ -1912,7 +1914,7 @@
     var head = p.title || link ? h('div', { className: cx('q-section__inner q-carousel__head', !p.title && 'q-carousel__head--link') },
       p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null,
       link ? h(TextLink, { tone: 'blue', arrow: true, href: link.href || '#', onClick: link.onClick, className: 'q-carousel__link' }, link.label) : null) : null;
-    return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
+    return h('section', { className: cx('q-section', 'q-carousel', 'q-carousel--' + (p.variant === 'single' ? 'single' : 'multi'), p.spacing === 'lg' && 'q-carousel--roomy', p.controls !== 'right' && 'q-carousel--controls-center', head && 'q-carousel--head', p.className), id: p.id, 'aria-roledescription': 'carousel', 'aria-label': p.label, 'aria-labelledby': !p.label && p.title ? headId : undefined, style: style },
       head,
       h('div', { className: 'q-carousel__viewport', ref: vp, onScroll: measure, tabIndex: 0, role: 'group', 'aria-label': p.label ? p.label + ', scrollable' : 'Scrollable' },
         h('ul', { className: 'q-carousel__track' }, slides.map(function (c, i) { return h('li', { key: i, className: 'q-carousel__slide' }, c); }))),
@@ -1932,7 +1934,8 @@
     return m ? [h('span', { key: 'hang', className: 'q-hang' }, m[1]), q.slice(m[0].length)] : q;
   }
   /* TestimonialCard — a customer quote: their logo, the quote, who said it and a link to the story.
-     size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it. */
+     size 'lg' | 'sm'; image puts the quote on a white panel over a photo; video adds a portrait clip beside it.
+     quoteSize 'lg' (default) | 'md': the quote one type step smaller, for long quotes. */
   function TestimonialCard(p) {
     var size = p.size === 'sm' || p.video ? 'sm' : 'lg', link = p.link, video = p.video;
     if (typeof link === 'string') link = { href: link };
@@ -1946,14 +1949,21 @@
         link ? h(TextLink, { tone: 'blue', arrow: true, href: link.href, onClick: link.onClick }, link.label || 'Read the Story') : null)
     ];
     var content = h('div', { className: 'q-tcard__content' }, body);
-    return h('figure', { className: cx('q-tcard', 'q-tcard--' + size, p.image && 'q-tcard--image', video && 'q-tcard--video', p.className), style: p.image ? { backgroundImage: 'url("' + p.image + '")' } : undefined },
+    return h('figure', { className: cx('q-tcard', 'q-tcard--' + size, p.quoteSize === 'md' && 'q-tcard--quote-md', p.image && 'q-tcard--image', video && 'q-tcard--video', p.className), style: p.image ? { backgroundImage: 'url("' + p.image + '")' } : undefined },
       content,
       video ? h('div', { className: 'q-tcard__video' }, mediaOf(video === true ? { video: true } : video)) : null);
   }
   /* TestimonialCarousel — TestimonialCards in the Carousel, with the roomier 100px section padding. */
   /* title and link ("Read More Success Stories"): the link sits top right, at the heading's right, as in Carousel. */
+  /* quoteSize: every card in the module uses one quote size, set against the longest quote so the cards and the controls fit one
+     screen. 'auto' (default) uses large while the longest quote is within TESTIMONIAL_LARGE_MAX characters (half that on a photo,
+     where the panel is narrower) and medium beyond; 'lg' or 'md' sets it by hand. */
+  var TESTIMONIAL_LARGE_MAX = 200;
+  function textLength(n) { return nodeText(n).length; }
   function TestimonialCarousel(p) {
     var items = p.items || [], size = p.size || 'lg';
+    var quoteSize = p.quoteSize === 'lg' || p.quoteSize === 'md' ? p.quoteSize
+      : items.some(function (it) { return textLength(it.quote) > (it.image ? TESTIMONIAL_LARGE_MAX / 2 : TESTIMONIAL_LARGE_MAX); }) ? 'md' : 'lg';
     var label = p.label || (p.title ? undefined : 'Customer stories');
     var headId = useId(p.id && p.id + '-title');
     /* Fewer than three quotes: no carousel (Flex rule). The cards share one row and fill the content column. */
@@ -1964,10 +1974,10 @@
         h('div', { className: 'q-section__inner' },
           p.title || linkNode ? h('div', { className: cx('q-carousel__head q-tcarousel__head', !p.title && 'q-carousel__head--link') }, p.title ? heading(p.titleLevel || 2, { className: 'q-copy__title q-carousel__title', id: headId }, p.title) : null, linkNode) : null,
           h('div', { className: 'q-tcarousel__row' },
-            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }))));
+            items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg', quoteSize: quoteSize }, it)); }))));
     }
-    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel },
-      items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg' }, it)); }));
+    return h(Carousel, { className: cx('q-tcarousel', 'q-tcarousel--' + size, p.className), spacing: 'lg', label: label, title: p.title, titleLevel: p.titleLevel, link: p.link, id: p.id, prevLabel: p.prevLabel, nextLabel: p.nextLabel, controls: p.controls },
+      items.map(function (it, i) { return h(TestimonialCard, Object.assign({ key: i, size: size === 'sm' || size === 'video' ? 'sm' : 'lg', quoteSize: quoteSize }, it)); }));
   }
 
   /* LogoImg — a logo sized for optical balance: every logo gets about the same area in its cell, so a square mark is not
@@ -2250,22 +2260,61 @@
   /* StandardTable — a plain table of copy: a header row, then rows of text, in a white card. The same parts as MarketingTable
      (a role="table" grid, header and body row groups, each cell labeled with its column on phones) without the photo header or row icons.
      size 'standard' (default) | 'compact' (tighter, smaller, for data); striped tints every other row.
-     columns [{ title, width, align }] or strings: 2 to 6 columns (compact: up to 8); width is a share of the row (default 1).
+     columns [{ title, width, align }] or strings: 2 to 6 columns (compact: up to 8). Columns are sized by their content (see TABLE_FIT below).
      rows [[...cells]] or [{ cells }]. rowHeaders makes the first cell of each row its header (SemiBold).
      Phones: standard stacks each row as a block, every cell under its column name; compact keeps the grid and scrolls sideways,
      with the first column held in place. */
   var TABLE_MIN = 2, TABLE_MAX = { standard: 6, compact: 8 };
+  /* Column sizing by content (columnSizing 'content', the default): a column's share of the row follows the length of what is in it,
+     so a column of short values doesn't get the room of a column of sentences.
+       1. A column's length is the character count of its longest cell. Its title counts in full up to TABLE_FIT.keep characters;
+          a longer title counts for half its length (it wraps onto two lines), and no less than TABLE_FIT.keep.
+       2. The length is held between TABLE_FIT.min and TABLE_FIT.max characters, and is never less than the column's longest word
+          (up to TABLE_FIT.word characters). The cap is what handles large differences: however long a cell is, the widest column
+          is at most max / min = 6 times the narrowest, and the long text wraps instead of squeezing the other columns.
+       3. Each column gets length / (sum of lengths) of the row's width, a CSS fr share, so the columns grow and shrink together.
+       4. Short content stays on one line: a column of up to TABLE_FIT.keep characters never gets less than its content needs (its
+          length in ch) or an equal share of the row, whichever is smaller. Longer columns are held to TABLE_FIT.min characters the
+          same way. When room runs short, the long columns wrap first.
+       5. The table is no wider than its content can use: at most TABLE_FIT.spread times the room its lengths need (see
+          .q-table--fit in bundle.css). A table of short values sits narrower than the content column instead of stretching into gaps.
+     A string width ("200px") fixes that column and the rest share what is left. A number width on any column, or
+     columnSizing 'equal', turns this off for the table: the columns share the row as given (1 each by default). */
+  var TABLE_FIT = { min: 8, max: 48, word: 20, keep: 16, spread: 2 };
+  function nodeText(n) {
+    if (n == null || typeof n === 'boolean') return '';
+    if (typeof n === 'string' || typeof n === 'number') return String(n);
+    if (Array.isArray(n)) return n.map(nodeText).join('');
+    return n.props ? nodeText(n.props.children) : '';
+  }
+  function longestWord(t) { return t.split(/\s+/).reduce(function (a, w) { return Math.max(a, w.length); }, 0); }
+  function tableFit(cols, rows) {
+    return cols.map(function (c, k) {
+      var title = nodeText(c.title).trim(), word = longestWord(title);
+      var len = title.length <= TABLE_FIT.keep ? title.length : Math.max(TABLE_FIT.keep, Math.ceil(title.length / 2));
+      rows.forEach(function (r) {
+        var cells = Array.isArray(r) ? r : (r.cells || []), t = nodeText(cells[k]).trim();
+        len = Math.max(len, t.length); word = Math.max(word, longestWord(t));
+      });
+      return Math.min(TABLE_FIT.max, Math.max(TABLE_FIT.min, Math.min(TABLE_FIT.word, word), len));
+    });
+  }
   function StandardTable(p) {
     var size = p.size === 'compact' ? 'compact' : 'standard', max = TABLE_MAX[size];
     var all = (p.columns || []).map(function (c) { return typeof c === 'string' || React.isValidElement(c) ? { title: c } : c; });
     var cols = all.slice(0, max);
     if (all.length > max && window.console) console.warn('StandardTable: at most ' + max + ' columns (' + size + '); the rest are left out.');
     if (cols.length < TABLE_MIN && window.console) console.warn('StandardTable: give it at least ' + TABLE_MIN + ' columns; for one, use a list.');
-    var tpl = cols.map(function (c) { var w = c.width; return typeof w === 'string' ? w : 'minmax(0, ' + (w || 1) + 'fr)'; }).join(' ');
-    var ref = React.useRef(null), mobile = useNarrow(ref, 768, p.layout);
+    var byContent = p.columnSizing !== 'equal' && !cols.some(function (c) { return typeof c.width === 'number'; });
+    var fit = byContent ? tableFit(cols, p.rows || []) : null;
+    var hug = byContent && !cols.some(function (c) { return typeof c.width === 'string'; });
+    var tpl = cols.map(function (c, i) { var w = c.width; return typeof w === 'string' ? w : fit ? 'minmax(max(var(--q-table-colmin, 0px), min(' + (fit[i] <= TABLE_FIT.keep ? fit[i] : TABLE_FIT.min) + 'ch, var(--q-table-share))), ' + fit[i] + 'fr)' : 'minmax(var(--q-table-colmin, 0px), ' + (w || 1) + 'fr)'; }).join(' ');
+    /* A standard table stacks under 768px, or sooner when its columns would average under 128px (five columns under 856px, six under
+       1008px), so a wide table doesn't squeeze its columns on a tablet. A compact table keeps its grid and scrolls. */
     var scroll = size === 'compact';
+    var ref = React.useRef(null), mobile = useNarrow(ref, scroll ? 768 : Math.max(768, cols.length * 128 + (cols.length - 1) * 24 + 120), p.layout);
     function align(c) { return c.align === 'right' || c.align === 'center' ? 'is-' + c.align : null; }
-    var table = h('div', { className: 'q-table__table', role: 'table', 'aria-label': p.label, style: { '--q-table-cols': tpl, '--q-table-n': cols.length } },
+    var table = h('div', { className: 'q-table__table', role: 'table', 'aria-label': p.label, style: { '--q-table-cols': tpl } },
       h('div', { className: 'q-table__head', role: 'rowgroup' },
         h('div', { className: 'q-table__row q-table__row--head', role: 'row' }, cols.map(function (c, i) {
           return h('div', { key: i, className: cx('q-table__th', align(c)), role: 'columnheader' }, c.title);
@@ -2279,9 +2328,9 @@
             h('span', { className: 'q-table__value' }, cells[k]));
         }));
       })));
-    return h('section', { ref: ref, className: cx('q-section', 'q-table', 'q-table--' + size, p.striped && 'q-table--striped', mobile && 'q-table--mobile', mobile && !scroll && 'q-table--stacked', p.className), id: p.id },
+    return h('section', { ref: ref, className: cx('q-section', 'q-table', 'q-table--' + size, hug && 'q-table--fit', p.striped && 'q-table--striped', mobile && 'q-table--mobile', mobile && !scroll && 'q-table--stacked', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
-        h('div', { className: 'q-table__card' },
+        h('div', { className: 'q-table__card', style: { '--q-table-n': cols.length, '--q-table-ch': hug ? fit.reduce(function (a, b) { return a + b; }, 0) : undefined } },
           scroll ? h('div', { className: 'q-table__scroll', tabIndex: 0, role: 'region', 'aria-label': (p.label ? p.label + ', ' : '') + 'scrolls sideways' }, table) : table)));
   }
 
@@ -3049,7 +3098,7 @@
   }
 
   /* Footer */
-  /* Footer — Charcoal footer with the shield in a raised notch: a lead block with a URL form and social links,
+  /* Footer — Dark Navy footer with the shield in a raised notch: a lead block with a URL form and social links,
      link columns, and a centered legal line. */
   var FOOTER_NOTCH = 'M0 40C6.4 40 12.3 37 16.1 32L31.4 12C37 4.5 45.9 0 55.4 0H346.6C356.1 0 365 4.5 370.6 12L385.9 32C389.7 37 395.6 40 402 40Z';
   function Footer(p) {

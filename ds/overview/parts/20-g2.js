@@ -8,7 +8,8 @@ viz('g2-surfaces', null, h('div', {style: {borderRadius: 'var(--radius-md)', ove
   band('var(--surface-neutral-100)', 'n100', 'White', 'Alternate sections, cards, nav'),
   band('var(--surface-blue-100)', 'b100', 'Polar Blue', 'Light blue sections, form containers'),
   band('var(--surface-blue-300)', 'b300', 'Qualys Blue', 'Blue sections', true),
-  band('var(--surface-neutral-600)', 'n600', 'Charcoal', 'Dark sections, footer, dark cards', true)));
+  band('var(--surface-neutral-600)', 'n600', 'Charcoal', 'Dark sections, dark heroes, dark cards', true),
+  band('var(--surface-blue-600)', 'b600', 'Dark Navy', 'Footer', true)));
 
 function trow(sample, style, token, ground) { return [h('span', {key: token, style: Object.assign({fontSize: 15, lineHeight: 1.3, letterSpacing: '-.01em', padding: ground ? '4px 8px' : 0, borderRadius: 6, background: ground, justifySelf: 'start'}, style)}, sample), sp('s', token, {key: token + 't', whiteSpace: 'nowrap'})]; }
 viz('g2-text', null, h('div', {className: 'grid2', style: {gridTemplateColumns: '1fr auto', rowGap: 10}},
@@ -16,7 +17,8 @@ viz('g2-text', null, h('div', {className: 'grid2', style: {gridTemplateColumns: 
   trow('Disclaimers, placeholders, metadata', {color: 'var(--text-secondary)'}, 'text-secondary'),
   trow('Text on charcoal and blue', {color: 'var(--text-inverted)'}, 'text-inverted', 'var(--surface-neutral-600)'),
   trow('Emphasis in cards and drawers', {fontWeight: 500, color: 'var(--text-accent-primary)'}, 'text-accent-primary'),
-  trow('Button text links', {fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--text-accent-secondary)'}, 'text-accent-secondary')));
+  trow('Button text links', {fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--text-accent-secondary)'}, 'text-accent-secondary'),
+  trow('EYEBROWS ABOVE HEADINGS', {fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 13, letterSpacing: '.05em', color: 'var(--text-eyebrow)'}, 'text-eyebrow')));
 
 function st(node, name, sub) { return col({gap: 6, alignItems: 'flex-start'}, node, h('div', null, t('cap', name), sub ? t('s', sub, {marginTop: 2}) : null)); }
 viz('g2-actions', {display: 'flex', flexDirection: 'column', gap: 16},

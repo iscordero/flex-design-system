@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Carousels and logos" height=5864 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video, with or without a heading and a More Success Stories link. Placeholders." -->
+<!-- @dsCard group="Page modules · Carousels and logos" height=10449 width=1440 subtitle="Block module · Testimonial cards in a carousel: large, on a photo, small and with video, with or without a heading and a More Success Stories link. Placeholders." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -21,6 +21,12 @@ function logo(n) {
 }
 var OFFICE = '/_blob/0d022f9bddd95029144a197b97432323';
 var QUOTE = '\u201cLorem ipsum dolor sit adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut et enim ad minim veniam, quis nostrud exercitation ullamco lorem.”';
+var SHORT = '\u201cQualys cut our patch time in half.\u201d';
+var TYPICAL = '\u201cWith Qualys we see every asset in one place, know which risks matter, and fix them before they reach the business. Our patch time dropped by half.\u201d';
+var LONG = '\u201cBefore Qualys, our teams worked from four different lists and argued about which one was right. Now security, IT and the business look at one risk score, agree on the top priorities in minutes, and track the fixes through to the end. Our patch time dropped by half in the first quarter.\u201d';
+var XLONG = '\u201cBefore Qualys, our security, IT and cloud teams each worked from their own list of vulnerabilities and spent most of every meeting arguing about which one was right. Now everyone looks at a single risk score for every asset, on premises and in the cloud, agrees on the top priorities in minutes instead of days, and tracks each fix through to the end. In the first quarter our time to patch critical issues dropped by half, our audit preparation went from three weeks to three days, and for the first time we could show the board, in financial terms, how much risk we had removed and what it cost to do it.\u201d';
+/* quotes(list, mod): a large-card module whose cards carry the given quotes in turn */
+function quotes(list, mod) { return h(Q.TestimonialCarousel, Object.assign({items: [0, 1, 2, 3].map(function (n) { return item(n, {quote: list[n % list.length]}); })}, mod)); }
 function item(n, extra) { return Object.assign({logo: logo(n), logoAlt: 'Customer ' + (n + 1), quote: QUOTE, name: 'Jonathan Doe', company: 'Qualys', link: {label: 'Read the Story', href: '#'}}, extra); }
 function tc(size, extra, mod) { return h(Q.TestimonialCarousel, Object.assign({size: size, items: [0, 1, 2, 3].map(function (n) { return item(n, extra); })}, mod)); }
 /* The module's link to all the customer stories: at the right of the heading, or without a heading, at the left of the controls. */
@@ -28,7 +34,12 @@ var MORE = {label: 'Read More Success Stories', href: '#'};
 var HEAD = {title: 'Trusted by Security Teams Worldwide', link: MORE};
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Large'), tc('lg'),
-  cap('Large, on a photo'), tc('lg', {image: OFFICE}),
+  cap('Quote size, large (quoteSize="lg"): short quotes, up to 200 characters. The default at this length'), quotes([SHORT, TYPICAL, SHORT, TYPICAL]),
+  cap('Quote size, medium (quoteSize="md"): the same short quotes'), quotes([SHORT, TYPICAL, SHORT, TYPICAL], {quoteSize: 'md'}),
+  cap('Quote size, medium: very long quotes, 600 characters. Picked automatically once any quote passes 200 characters, so cards and controls still fit one screen'), quotes([XLONG, LONG, TYPICAL, XLONG]),
+  cap('Quote size, large, with the same very long quotes: the cards outgrow one screen. Don\u2019t'), quotes([XLONG, LONG, TYPICAL, XLONG], {quoteSize: 'lg'}),
+  cap('Controls at the right (controls="right")'), quotes([TYPICAL, SHORT, TYPICAL, SHORT], {controls: 'right'}),
+  cap('Large, on a photo: the panel is narrower, so the quote turns medium past 100 characters'), tc('lg', {image: OFFICE}),
   cap('Small'), tc('sm'),
   cap('Video'), tc('video', {video: true}),
   cap('More success stories, with a heading: the link sits top right, at the right of the heading'), tc('sm', null, HEAD),
@@ -37,7 +48,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Mobile — with a heading, without a heading, video'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, tc('sm', null, HEAD)),
     h('div', {className: 'phone'}, tc('lg', {image: OFFICE}, {link: MORE})),
-    h('div', {className: 'phone'}, tc('video', {video: true})))));
+    h('div', {className: 'phone'}, tc('video', {video: true}))),
+  cap('Mobile — very long and short quotes: every quote is 16px, and the cards match the tallest'), h('div', {className: 'phones'},
+    h('div', {className: 'phone'}, quotes([XLONG, SHORT, LONG, TYPICAL])),
+    h('div', {className: 'phone'}, quotes([SHORT, TYPICAL, SHORT, TYPICAL])))));
 </script>
 </body>
 </html>

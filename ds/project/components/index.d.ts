@@ -888,7 +888,7 @@ export interface TabModuleItem extends ModuleCopy {
 }
 export interface TabModuleProps {
   items: TabModuleItem[];
-  /** where the tabs sit, default 'left' */
+  /** where the tabs sit, default 'center' */
   align?: 'left' | 'center';
   value?: string | number | null;
   defaultValue?: string | number;
@@ -1052,6 +1052,8 @@ export interface CarouselProps {
   slideWidth?: number | string;
   /** 'lg' gives 100px above and below instead of 48px */
   spacing?: 'rg' | 'lg';
+  /** where the progress bar and buttons sit. They share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge */
+  controls?: 'center' | 'right';
   /** a heading above the cards, on the content column (it also names the carousel when there is no label) */
   title?: React.ReactNode;
   /** heading level, default 2 */
@@ -1078,6 +1080,8 @@ export interface TestimonialCardProps {
   link?: string | { label?: string; href?: string; onClick?: React.MouseEventHandler };
   /** 'lg' = quote 32px (default); 'sm' = quote 24px */
   size?: 'lg' | 'sm';
+  /** the quote's type size: 'lg' (default: 32px on the large card, 24px on the small card) or 'md', one step down (24px and 20px), for long quotes */
+  quoteSize?: 'lg' | 'md';
   /** a photo behind the card; the quote moves onto a white panel */
   image?: string;
   /** a clip beside the quote: Media props, or true for the placeholder */
@@ -1091,6 +1095,10 @@ export interface TestimonialCarouselProps {
   items: TestimonialCardProps[];
   /** card width and quote size: 'lg' 939px, 'sm' 500px, 'video' 836px */
   size?: 'lg' | 'sm' | 'video';
+  /** one quote size for every card. 'auto' (default): large while the longest quote is up to 200 characters (100 on a photo), medium beyond that; 'lg' or 'md' sets it by hand */
+  quoteSize?: 'auto' | 'lg' | 'md';
+  /** the progress bar and buttons share one row, the bar beside the buttons: 'center' (default) in the middle of the column, 'right' at its right edge */
+  controls?: 'center' | 'right';
   /** a heading above the cards (it also names the module when there is no label) */
   title?: React.ReactNode;
   /** heading level, default 2 */
@@ -1762,7 +1770,7 @@ export interface MarketingTableProps {
 export declare function MarketingTable(props: MarketingTableProps): React.ReactElement;
 export interface StandardTableColumn {
   title: React.ReactNode;
-  /** share of the row's width (default 1), or a CSS track size such as "200px" */
+  /** leave out to size the column by its content. A CSS track size such as "200px" fixes this column. A number is a share of the row's width and turns content sizing off for the whole table (the other columns default to 1) */
   width?: number | string;
   /** right-align numbers; default left */
   align?: 'left' | 'right' | 'center';
@@ -1774,6 +1782,8 @@ export interface StandardTableProps {
   rows: Array<React.ReactNode[] | { cells: React.ReactNode[] }>;
   /** 'standard' (default): copy, 16px; 'compact': data, 14px, tighter rows, scrolls sideways when the columns can't fit */
   size?: 'standard' | 'compact';
+  /** how columns share the row. 'content' (default): in proportion to the length of each column's longest cell, held between 8 and 48 characters, and the table is no wider than twice what its content needs. 'equal': equal shares, full width */
+  columnSizing?: 'content' | 'equal';
   /** every other row on Ecru (surface-neutral-300), with no rules between rows */
   striped?: boolean;
   /** the first cell of each row is its header (SemiBold, role rowheader) */

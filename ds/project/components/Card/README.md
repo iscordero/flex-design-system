@@ -7,7 +7,7 @@ The Standard card from the Figma Cards page: a heading and short copy, with an o
 
 - **Shell:** White, `radius-lg`, `shadow-card`, 16px padding. With `href` the whole card is the link: on hover a 6px `qualys-blue` bar slides in along the bottom edge and the arrow nudges forward; the shadow does not change. Below the padding sits the 6px bar track, so the card ends 22px under its last line.
 - **Icon:** a feature icon at 56px, 16px above the text.
-- **Eyebrow:** Wix Madefor Text SemiBold 14px, uppercase, +5%, `text-secondary`. **Tag name:** Medium 16px, `text-accent-primary`. Either sits 10px above the heading.
+- **Eyebrow:** Wix Madefor Text SemiBold 14px, uppercase, +5%, `text-eyebrow` (Dark Navy). **Tag name:** Medium 16px, `text-accent-primary`. Either sits 10px above the heading.
 - **Heading:** SemiBold 24px (`h3`), line height 1.2, −2%; Title Case, at most 60 characters.
 - **Copy:** IBM Plex Sans Regular 16px, `text-secondary`, 16px under the heading; at most 120 characters, so the icon stays the focal point.
 - **Tags:** light blue small badges, 8px apart, 16px under the copy. **Badge:** one fill badge, 24px under the copy; with no icon it moves to the top of the card.

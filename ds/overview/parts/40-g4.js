@@ -67,3 +67,54 @@ viz('g4-modals', null, row({gap: 20, alignItems: 'flex-start'},
   col({gap: 6, alignItems: 'center'}, h('div', {className: 'row', style: {justifyContent: 'center', width: 74, height: 104, borderRadius: 8, background: 'rgba(0,0,0,.25)'}},
     h('div', {style: {width: 66, padding: 6, borderRadius: 6, background: '#fff'}}, col({gap: 4}, ph(34, 6, {background: 'var(--charcoal)'}), ph(50, 4), ph(42, 4), h('span', {style: {height: 9, marginTop: 2, borderRadius: 3, background: 'var(--qualys-red)'}}), h('span', {style: {height: 9, borderRadius: 3, border: '1px solid var(--qualys-red)'}})))),
     h('div', {style: {textAlign: 'center'}}, t('k', '12px from the edges'), t('s', 'Buttons stack full width')))));
+
+/* ── Copy width, alignment and page cadence: small wireframes of modules ── */
+function ln(w, style) { return h('span', {style: Object.assign({display: 'block', flex: 'none', width: w, height: 5, borderRadius: 3, background: 'var(--stroke-neutral-500)'}, style)}); }
+function hd(w, style) { return h('span', {style: Object.assign({display: 'block', flex: 'none', width: w, height: 9, borderRadius: 3, background: 'var(--text-primary)'}, style)}); }
+function btn(style) { return h('span', {style: Object.assign({display: 'block', flex: 'none', width: 34, height: 11, borderRadius: 4, background: 'var(--qualys-red)'}, style)}); }
+function wmod(style) { return h.apply(null, ['div', {style: Object.assign({display: 'flex', padding: 10, gap: 8, background: 'var(--surface-neutral-100)', border: '1px solid var(--stroke-neutral-400)', borderRadius: 6}, style)}].concat(kids(arguments, 1))); }
+function stack(style) { return h.apply(null, ['div', {style: Object.assign({display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0}, style)}].concat(kids(arguments, 1))); }
+function pic(w, hh, style, play) { return h('span', {className: 'ph', style: Object.assign({display: 'flex', flex: 'none', alignItems: 'center', justifyContent: 'center', width: w, height: hh, borderRadius: 5, color: 'var(--surface-neutral-100)'}, style)}, play ? h(Q.Icon, {name: 'play', size: 16}) : null); }
+function cardph(style) { return h('span', {style: Object.assign({display: 'block', flex: 1, height: 30, borderRadius: 4, background: 'var(--misty-blue)', border: '1px solid var(--stroke-neutral-400)'}, style)}); }
+
+function screenCopy(wide) { return h('div', {style: {position: 'relative', display: 'flex', alignItems: 'stretch', height: 92, background: 'var(--surface-neutral-300)', border: '1px solid var(--stroke-neutral-400)', borderRadius: 6, overflow: 'hidden'}},
+  h('span', {style: {flex: 'none', width: 17, background: 'var(--red-tint)'}}),
+  h('div', {style: {position: 'relative', flex: 1, minWidth: 0, padding: '12px 0'}},
+    wide ? null : h('span', {className: 'blueb', style: {position: 'absolute', top: 6, bottom: 6, left: 0, width: '66.667%'}}),
+    stack({position: 'relative', gap: 6, paddingLeft: wide ? 0 : 8, width: wide ? '100%' : '66.667%', paddingRight: wide ? 0 : 8},
+      hd(wide ? '46%' : '70%'), ln('100%', {marginTop: 3}), ln('100%'), ln(wide ? '100%' : '96%'), ln(wide ? '38%' : '55%'))),
+  h('span', {style: {flex: 'none', width: 17, background: 'var(--red-tint)'}})); }
+viz('g4-copy', null, col({gap: 16},
+  col({gap: 8}, dd(true, 'Copy stops at two thirds of the screen'), screenCopy(false),
+    row({justifyContent: 'space-between'}, sp('s', [sp('mono', 'copy-max'), '  two thirds, 960px at most']), sp('s', 'One third stays open'))),
+  col({gap: 8}, dd(false, 'Copy runs the full width'), screenCopy(true))));
+
+function exmod(label, node) { return col({gap: 6}, node, t('s', label)); }
+viz('g4-alignment', null, h('div', {style: {display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 16, rowGap: 14}},
+  col({gap: 10}, t('k', 'Left-aligned: text to read'),
+    exmod('Long text: more than three lines', wmod({flexDirection: 'column', gap: 5, height: 92}, hd('62%'), ln('100%', {marginTop: 3}), ln('100%'), ln('96%'), ln('100%'), ln('58%'), btn({marginTop: 3}))),
+    exmod('Copy beside media, a form or a list', wmod({height: 92, alignItems: 'flex-start'}, stack({flex: 1}, hd('84%'), ln('100%', {marginTop: 3}), ln('92%'), ln('64%'), btn({marginTop: 3})), pic(86, 70))),
+    exmod('Tables, accordions, tabbed content', wmod({flexDirection: 'column', gap: 0, height: 92, padding: '6px 10px'}, [0, 1, 2, 3].map(function (i) { return row({key: i, gap: 10, flex: 1, borderTop: i ? '1px solid var(--stroke-neutral-400)' : 0}, ln(40, {background: 'var(--text-primary)'}), ln(i % 2 ? 96 : 120)); })))),
+  col({gap: 10}, t('k', 'Centered: something to look at'),
+    exmod('A short heading over a card grid', wmod({flexDirection: 'column', alignItems: 'center', gap: 5, height: 92}, hd('46%'), ln('60%', {marginTop: 2}), row({gap: 6, alignSelf: 'stretch', marginTop: 5}, cardph(), cardph(), cardph()))),
+    exmod('A short heading over a video or picture', wmod({flexDirection: 'column', alignItems: 'center', gap: 5, height: 92}, hd('46%'), pic('100%', 54, {flex: 1, marginTop: 3}, true))),
+    exmod('Stats, logos, quotes, the closing call to action', wmod({flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, height: 92, background: 'var(--surface-neutral-600)', border: 0}, hd('52%', {background: 'var(--surface-neutral-100)'}), ln('40%', {background: 'var(--stroke-neutral-500)'}), btn({marginTop: 3}))))));
+
+/* A page as a strip of modules */
+function pm(hh, style) { return h.apply(null, ['div', {style: Object.assign({display: 'flex', alignItems: 'center', gap: 6, height: hh, padding: '0 8px', background: 'var(--surface-neutral-100)', border: '1px solid var(--stroke-neutral-400)', borderRadius: 4}, style)}].concat(kids(arguments, 2))); }
+function split(flip) { var copy = stack({flex: 1, gap: 4}, hd('70%', {height: 6}), ln('100%', {height: 4}), ln('80%', {height: 4})), media = pic(46, 26, {borderRadius: 3}); return pm(38, null, flip ? media : copy, flip ? copy : media); }
+function cadrow(node, label) { return [h('div', {key: 'n' + label}, node), sp('s', label, {key: 'l' + label, whiteSpace: 'nowrap'})]; }
+function heroStrip() { return pm(44, {background: 'var(--surface-neutral-600)', border: 0}, stack({flex: 1, gap: 4}, hd('80%', {height: 7, background: '#fff'}), ln('60%', {height: 4}), btn({width: 26, height: 8})), pic(46, 30, {borderRadius: 3})); }
+viz('g4-cadence', null, h('div', {style: {display: 'grid', gridTemplateColumns: '140px 1fr', columnGap: 20}},
+  col({gap: 8}, dd(false, 'The same module on repeat'),
+    col({gap: 4}, heroStrip(),
+      split(), split(), split(), split(), split())),
+  col({gap: 8}, dd(true, 'A cadence: each section looks different from its neighbors'),
+    h('div', {style: {display: 'grid', gridTemplateColumns: '140px 1fr', columnGap: 10, rowGap: 4, alignItems: 'center'}},
+      cadrow(heroStrip(), 'Hero'),
+      cadrow(pm(46, {flexDirection: 'column', justifyContent: 'center', gap: 4}, hd('44%', {height: 6}), row({gap: 4, alignSelf: 'stretch'}, cardph({height: 18}), cardph({height: 18}), cardph({height: 18}))), 'Centered: cards'),
+      cadrow(split(), 'Left: media right'),
+      cadrow(pm(30, {background: 'var(--qualys-blue)', border: 0, justifyContent: 'space-around'}, hd(22, {background: '#fff'}), hd(22, {background: '#fff'}), hd(22, {background: '#fff'})), 'Band: stats'),
+      cadrow(split(true), 'Left: media left'),
+      cadrow(pm(36, {flexDirection: 'column', justifyContent: 'center', gap: 4}, hd('40%', {height: 6}), pic('70%', 12, {borderRadius: 3})), 'Centered: video'),
+      cadrow(pm(34, {flexDirection: 'column', justifyContent: 'center', gap: 4, background: 'var(--surface-blue-100)', border: 0}, hd('46%', {height: 6}), btn({width: 26, height: 8})), 'Band: closing CTA')))));

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=5322 width=1440 subtitle="Block module · Copy beside an image or video, full-width media, and banners; then mobile. Videos play." -->
+<!-- @dsCard group="Page modules · Content sections" height=5393 width=1440 subtitle="Block module · Copy beside an image or video, full-width media, and banners; then mobile. Videos play." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,7 +15,7 @@ function cap(t) { return h('div', {className: 'cap'}, t); }
 function phone(t, node) { return h('div', null, cap(t).props.children ? h('div', {className: 'cap', style: {paddingLeft: 0}}, t) : null, h('div', {className: 'phone'}, node)); }
 var BUILDING = '/_blob/030f664385156a91a5802ce5e6424bd4';
 var P = {eyebrow: 'Lorem Ipsum Dolor', title: 'Lorem Ipsum Dolor Sit Amet Consectetur Ut Gravida Senectus Diam Quam Ipsum Odio Vestibulum', body: 'Lorem ipsum dolor sit amet consectetur. Interdum natoque ullamcorper elit ipsum duis aenean neque sed volutpat facilisis.'};
-var B = {title: 'Lorem Ipsum Dolor', body: 'Lorem ipsum dolor sit amet consectetur ut gravida senectus diam quam ipsum odio vestibulum'};
+var B = {eyebrow: 'Lorem Ipsum', title: 'Lorem Ipsum Dolor', body: 'Lorem ipsum dolor sit amet consectetur ut gravida senectus diam quam ipsum odio vestibulum'};
 function primary() { return h(Q.Button, {key: 'p'}, 'Primary Button'); }
 function secondary() { return h(Q.Button, {key: 's', variant: 'secondary'}, 'Secondary Button'); }
 function tertiary() { return h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Tertiary Button'); }

@@ -22,9 +22,9 @@ viz('g3-tags', null, h('div', {className: 'grid2', style: {gridTemplateColumns: 
   h('span', null, h(Q.Flag, {tone: 'tier-1'}, 'Upcoming')), h('span', {className: 's'}, sp('mono', 'tag-rg'), '  16 Medium, flags'),
   h('span', null, h(Q.Tag, {tone: 'blue'}, 'New')), h('span', {className: 's'}, sp('mono', 'tag-sm'), '  14 Bold, badges'),
   h('span', null, h(Q.Tag, {tone: 'blue', size: 'sm'}, 'New')), h('span', {className: 's'}, sp('mono', 'tag-xs'), '  12 Bold, small badges')));
-function eb(name, upper) { return ty(name, upper ? 'Cloud Platform' : 'Cloud Platform', {textTransform: upper ? 'uppercase' : 'none', color: 'var(--text-accent-primary)'}); }
+function eb(name, upper) { return ty(name, upper ? 'Cloud Platform' : 'Cloud Platform', {textTransform: upper ? 'uppercase' : 'none', color: 'var(--text-eyebrow)'}); }
 viz('g3-eyebrows', null, ladder([
-  [eb('eyebrow-xl', false), 'eyebrow-xl', '22, Title Case'], [eb('eyebrow-lg', true), 'eyebrow-lg', '18'], [eb('eyebrow-md', true), 'eyebrow-md', '16'], [eb('eyebrow-sm', true), 'eyebrow-sm', '14'], [eb('eyebrow-xs', true), 'eyebrow-xs', '12']], 10));
+  [eb('eyebrow-xl', false), 'eyebrow-xl', '22, Title Case, for heroes; 16 on mobile'], [eb('eyebrow-lg', true), 'eyebrow-lg', '18'], [eb('eyebrow-md', true), 'eyebrow-md', '16'], [eb('eyebrow-sm', true), 'eyebrow-sm', '14'], [eb('eyebrow-xs', true), 'eyebrow-xs', '12']], 10));
 function wrow(font, w, name, uses) { return [h('span', {key: w, style: {fontFamily: font, fontWeight: w, fontSize: 22, lineHeight: 1.1, letterSpacing: '-.01em', whiteSpace: 'nowrap'}}, name + ' ' + w), sp('s', uses, {key: w + 'u'})]; }
 viz('g3-weights', null, h('div', {className: 'grid2', style: {gridTemplateColumns: '150px 1fr', rowGap: 10}},
   wrow('var(--font-body)', 400, 'Regular', 'Paragraphs, supporting text, field text'),

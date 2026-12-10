@@ -5,7 +5,7 @@ A lead-capture Form inside a modal: an eyebrow, title and subtitle above, the fo
 
 **Provide:** `open`, `onClose`, `title`, and `form` with the props of Form (`variant`, `title`, `fields`, `submitLabel`, `onSubmit`…). Optionally `eyebrow` and `subtitle`.
 
-- 600px wide. The header is the Modal header with the eyebrow (SemiBold 12px uppercase, blue) and a 14px subtitle; the line under it runs edge to edge.
+- 600px wide. The header is the Modal header with the eyebrow (SemiBold 12px uppercase, `text-eyebrow` Dark Navy) and a 14px subtitle; the line under it runs edge to edge.
 - The form fills the body on `surface-neutral-200` with 24px padding, and scrolls when it is taller than the screen.
 - **Variants drawn in Figma:** full lead capture (logo, heading, four fields, opt-in), minimal (one field) and content gate (a resource download). All three are the Form variants; pick with `form.variant`.
 - The form's own heading is one level below the modal title.

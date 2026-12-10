@@ -17,7 +17,7 @@ The general content module from the Figma General Content Modules page (Ready fo
 **Split**
 
 - Two equal columns, 48px apart, aligned to the top. Images are 8:5 and videos 16:9, `radius-lg`.
-- **Copy:** eyebrow in `eyebrow-lg` (`text-secondary`), 12px, the heading in `h2` (SemiBold 38px), 12px, the body in `paragraph-rg`, 32px, the actions.
+- **Copy:** eyebrow in `eyebrow-lg` (18px, all caps, `text-eyebrow` Dark Navy), 12px, the heading in `h2` (SemiBold 38px), 12px, the body in `paragraph-rg`, 32px, the actions.
 - **Actions**, 8px apart, in any of the four Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone="blue"`, with the arrow); or the TextLink alone.
 
 **Full width**
@@ -26,13 +26,13 @@ The general content module from the Figma General Content Modules page (Ready fo
 
 **Banner**
 
-- A `radius-lg` panel, 230px tall at least, 24px padding. The copy is 600px wide at most: an optional eyebrow, the heading in `h2`, 12px, the body, 24px, one primary Button, all in `text-inverted` (the eyebrow too, not the gray it has elsewhere).
+- A `radius-lg` panel, 230px tall at least, 24px padding. The copy is 600px wide at most: an optional eyebrow, the heading in `h2`, 12px, the body, 24px, one primary Button, all in `text-inverted` (the eyebrow too, not the Dark Navy it has elsewhere).
 - A photo gets black at 50% over it. With no picture the panel is Asphalt.
 - A video banner adds the play button in the space right of the copy. If `media.video` is a file address, pressing play swaps the banner for the video player; otherwise handle `media.onPlay`.
 
 **Tablet (under 1024px):** the split stacks, media first, 20px apart.
 
-**Mobile (under 768px):** 24px × 20px padding; images 67:50, videos 16:9; eyebrow 16px, heading 24px (`h2` on mobile); buttons stack full width with the TextLink centered under them. Banners get 16px padding and the play button moves to the bottom right corner.
+**Mobile (under 768px):** 24px × 20px padding; images 67:50, videos 16:9; eyebrow 16px (all caps), heading 24px (`h2` on mobile); buttons stack full width with the TextLink centered under them. Banners get 16px padding and the play button moves to the bottom right corner.
 
 Notes:
 

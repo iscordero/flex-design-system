@@ -26,7 +26,7 @@ Both menu kinds use the same sizes, so moving between Platform, Solutions and th
 
 | Role | Style | Spacing |
 | --- | --- | --- |
-| Eyebrow ("PLATFORM APPS", "PARTNERS") | `eyebrow-xs` 12px, `text-secondary` | 12px down to its `stroke-neutral-500` rule, 20px from the rule to the content |
+| Eyebrow ("PLATFORM APPS", "PARTNERS") | `eyebrow-xs` 12px, `text-eyebrow` (Dark Navy) | 12px down to its `stroke-neutral-500` rule, 20px from the rule to the content |
 | Overview title, group headings, capability filter rows, column-dropdown links | Wix Madefor Text SemiBold 16px | 12px from a heading to its links |
 | Group links | IBM Plex Sans Medium 16px, `text-secondary` | 16px (`spacing-rg`) between links; 32px between groups |
 | Description | IBM Plex Sans Regular 16px | 4px under the overview title |
