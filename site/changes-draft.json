@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 2,
+ "commits": 3,
  "base": "33a1757965445014c3ac4bdbbbed82db8c4b44a1",
  "pr": null,
  "items": [
@@ -873,12 +873,20 @@
    "text": "Copy should never run the full width of the screen; it stops at two thirds."
   },
   {
+   "about": "Copy width",
+   "text": "The rule covers full-width copy only, not content inside drawer cards or testimonial cards."
+  },
+  {
    "about": "Line length",
    "text": "Copy should never run the full width of the screen; it stops at two thirds."
   },
   {
    "about": "Hero",
    "text": "Copy should never run the full width of the screen; it stops at two thirds. Eyebrows use Dark Navy."
+  },
+  {
+   "about": "Hero",
+   "text": "The largest eyebrow, used in heroes, is always the Title Case version."
   },
   {
    "about": "TypographicHeader",
@@ -901,6 +909,10 @@
    "text": "Eyebrows are all caps at smaller sizes and use the new Dark Navy."
   },
   {
+   "about": "Eyebrows",
+   "text": "The largest eyebrow, used in heroes, is always the Title Case version."
+  },
+  {
    "about": "text-eyebrow",
    "text": "Eyebrows use the new Dark Navy."
   },
@@ -913,12 +925,24 @@
    "text": "Quotes are sized against the longest testimonial so the cards and controls fit one screen, with a large or medium option."
   },
   {
+   "about": "TestimonialCarousel",
+   "text": "The slide bar sits side by side with the buttons, instead of stacked."
+  },
+  {
    "about": "TestimonialCard",
    "text": "Quotes are sized against the longest testimonial so the cards and controls fit one screen, with a large or medium option."
   },
   {
+   "about": "TestimonialCard",
+   "text": "The two-thirds copy rule applies only to the quote of a single full-width card, not to cards in a carousel."
+  },
+  {
    "about": "Carousel",
    "text": "The slide indicator controls stay centered, with the buttons beneath the progress bar."
+  },
+  {
+   "about": "Carousel",
+   "text": "The slide bar sits side by side with the buttons on one centered row, instead of stacked."
   },
   {
    "about": "Footer",
