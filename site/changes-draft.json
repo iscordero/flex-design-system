@@ -7,7 +7,7 @@
  "with": [],
  "approvedBy": [],
  "commits": 1,
- "base": "47ac441e5a43e09f30c5d07b650798e53dfd16f1",
+ "base": "c3ae45a4f979596dced7521eeeaac25b91df2351",
  "pr": null,
  "items": [
   {
@@ -22,8 +22,8 @@
    "notes": [
     {
      "kind": "changed",
-     "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM keeps the qualys.com proportions in every style (12px beside 56px text, 9px beside 27px text, 8px at least), with its top on the text's cap height. See the Typography guide.",
-     "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 22% of the text size in every style (8px at least; 12px beside 56px display text), with its top on the text's cap height. See the Typography guide."
+     "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 10px beside 56px display text and shrinks slowly with the text (8px at least, which is its size beside any text of 38px or less), with its top on the text's cap height. See the Typography guide.",
+     "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM keeps the qualys.com proportions in every style (12px beside 56px text, 9px beside 27px text, 8px at least), with its top on the text's cap height. See the Typography guide."
     }
    ]
   },
@@ -34,26 +34,27 @@
    "gid": "guide-3",
    "section": "Trademark (TM)",
    "action": "changed",
+   "wording": true,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Smaller:** the TM keeps the proportions used on qualys.com: 12px beside 56px text and 9px beside 27px text. Every other size follows the same line, so the TM shrinks more slowly than the text and stays readable beside small type. It is never under 8px. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
-     "was": "**Smaller:** TM is 22% of the text size in every style, and never under 8px so it stays readable. That is 12px beside 56px display text, the size on the qualys.com home page hero. Sizes round to whole pixels. The TM keeps the weight of the text around it."
+     "text": "**Smaller:** the TM is 10px beside 56px display text. It shrinks more slowly than the text, about 1px for every 12px of text size, so it stays readable beside small type, and it is never under 8px: 8px beside any text of 38px or less. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
+     "was": "**Smaller:** the TM keeps the proportions used on qualys.com: 12px beside 56px text and 9px beside 27px text. Every other size follows the same line, so the TM shrinks more slowly than the text and stays readable beside small type. It is never under 8px. Sizes round to whole pixels. The TM keeps the weight of the text around it."
     },
     {
      "kind": "changed",
-     "text": "Style: `display-xl` · TM desktop: 13px · TM mobile: 10px",
-     "was": "TM desktop: 14px · TM mobile: 8px"
+     "text": "Style: `display-xl` · TM desktop: 11px · TM mobile: 8px",
+     "was": "TM desktop: 13px · TM mobile: 10px"
     },
     {
      "kind": "changed",
-     "text": "Style: `display-lg` · TM mobile: 10px",
-     "was": "TM mobile: 8px"
+     "text": "Style: `display-lg` · TM desktop: 10px · TM mobile: 8px",
+     "was": "TM desktop: 12px · TM mobile: 10px"
     },
     {
      "kind": "changed",
-     "text": "Style: `h1` · TM desktop: 11px · TM mobile: 10px",
-     "was": "TM desktop: 10px · TM mobile: 8px"
+     "text": "Style: `h1` · TM desktop: 9px · TM mobile: 8px",
+     "was": "TM desktop: 11px · TM mobile: 10px"
     }
    ],
    "moreNotes": 4,
@@ -66,23 +67,20 @@
    "minor": true
   }
  ],
- "shots": [
-  {
-   "name": "Typography",
-   "label": "Preview (2)",
-   "before": "changes/draft/Typography-0-before.webp",
-   "after": "changes/draft/Typography-0-after.webp"
-  }
- ],
+ "shots": [],
  "v": 2,
  "why": [
   {
    "about": "Trademark (TM)",
-   "text": "The TM should keep the proportions of the current qualys.com site: 12px beside 56px text and 9px beside 27px text."
+   "text": "The TM looked too large; it is scaled down so 56px text carries a 10px TM."
   },
   {
    "about": "Typography",
-   "text": "The TM should keep the proportions of the current qualys.com site: 12px beside 56px text and 9px beside 27px text."
+   "text": "The TM looked too large; it is scaled down so 56px text carries a 10px TM."
+  },
+  {
+   "about": "FeatureList",
+   "text": "The example typed the trademark symbol; a TM is always the superscript."
   }
  ],
  "headline": "Updated Typography",

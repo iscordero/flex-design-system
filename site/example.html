@@ -2504,14 +2504,14 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
   .button-label, .stat-lg, .stat-md { letter-spacing: -0.005em; }
 }
 /* Trademark: the letters TM in <sup class="q-tm">TM</sup>, much smaller than the text and with their top on the text's cap height.
-   One rule for every style, drawn through the two sizes on qualys.com: a 12px TM beside 56px text and a 9px TM beside 27px text.
-   Every other size sits on the same line, TM = 9px + (text size - 27px) x 3/29, so the TM shrinks more slowly than the text and
-   stays readable beside small type; never under 8px, rounded to whole pixels. The text's own size reaches the TM as --q-tm-em
-   (a registered length, set on the TM's parent), so the raise is exact at every size: (text size - TM size) x cap height, where
-   cap height is 0.719 in Wix Madefor Text and 0.703 in IBM Plex Sans. line-height: 0 keeps the TM from opening up the line spacing. */
+   One rule for every style: a 10px TM beside 56px text, and from there the TM follows the qualys.com proportions scaled down
+   by a sixth, TM = 10px + (text size - 56px) x 5/58, so it shrinks more slowly than the text and stays readable beside small
+   type; never under 8px, rounded to whole pixels. The text's own size reaches the TM as --q-tm-em (a registered length, set on
+   the TM's parent), so the raise is exact at every size: (text size - TM size) x cap height, where cap height is 0.719 in
+   Wix Madefor Text and 0.703 in IBM Plex Sans. line-height: 0 keeps the TM from opening up the line spacing. */
 @property --q-tm-em { syntax: "<length>"; inherits: true; initial-value: 16px; }
 :has(> .q-tm) { --q-tm-em: 1em; }
-.q-tm { --q-tm-cap: 0.703; font-size: max(8px, calc(9px + (1em - 27px) * 3 / 29)); font-size: max(8px, round(nearest, calc(9px + (var(--q-tm-em) - 27px) * 3 / 29), 1px));
+.q-tm { --q-tm-cap: 0.703; font-size: max(8px, calc(10px + (1em - 56px) * 5 / 58)); font-size: max(8px, round(nearest, calc(10px + (var(--q-tm-em) - 56px) * 5 / 58), 1px));
   font-style: inherit; font-weight: inherit; line-height: 0; letter-spacing: 0; text-transform: none;
   vertical-align: calc((var(--q-tm-em) - 1em) * var(--q-tm-cap)); }
 :is(h1, h2, h3, h4, h5, h6, .display-xl, .display-lg, .h1, .h2, .h3, .h4, .h5, .stat-lg, .stat-md, [class*="__title"], [class*="__heading"]) .q-tm { --q-tm-cap: 0.719; }
