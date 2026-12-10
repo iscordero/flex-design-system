@@ -11893,6 +11893,115 @@
    ],
    "minor": false,
    "order": 179692459800
+  },
+  {
+   "id": "5761653",
+   "sha": "5761653e869e00c6f393efe5fb08590b8f9d31e8",
+   "date": "2026-12-10",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 18,
+    "url": "https://github.com/iscordero/flex-design-system/pull/18"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "FeatureList",
+     "what": [
+      "look"
+     ],
+     "weight": 2
+    },
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Typography",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 2,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 8px beside 56px display text and shrinks slowly with the text (6px at least, which is its size beside any text of 34px or less), with its top on the text's cap height. See the Typography guide.",
+       "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM keeps the qualys.com proportions in every style (12px beside 56px text, 9px beside 27px text, 8px at least), with its top on the text's cap height. See the Typography guide."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Trademark (TM)",
+     "guide": "Typography",
+     "gid": "guide-3",
+     "section": "Trademark (TM)",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Smaller:** the TM is 8px beside 56px display text. It shrinks more slowly than the text, about 1px for every 14px of text size, and it is never under 6px: 6px beside any text of 34px or less. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
+       "was": "**Smaller:** the TM keeps the proportions used on qualys.com: 12px beside 56px text and 9px beside 27px text. Every other size follows the same line, so the TM shrinks more slowly than the text and stays readable beside small type. It is never under 8px. Sizes round to whole pixels. The TM keeps the weight of the text around it."
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `display-xl` · TM desktop: 9px · TM mobile: 7px",
+       "was": "TM desktop: 13px · TM mobile: 10px"
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `display-lg` · TM desktop: 8px · TM mobile: 7px",
+       "was": "TM desktop: 12px · TM mobile: 10px"
+      },
+      {
+       "kind": "changed",
+       "text": "Style: `h1` · TM desktop: 7px · TM mobile: 6px",
+       "was": "TM desktop: 11px · TM mobile: 10px"
+      }
+     ],
+     "moreNotes": 10,
+     "minor": true
+    }
+   ],
+   "shots": [
+    {
+     "name": "Typography",
+     "label": "Preview (2)",
+     "before": "changes/5761653/Typography-0-before.webp",
+     "after": "changes/5761653/Typography-0-after.webp"
+    },
+    {
+     "name": "FeatureList",
+     "label": "Mobile",
+     "before": "changes/5761653/FeatureList-0-before.webp",
+     "after": "changes/5761653/FeatureList-0-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Trademark (TM)",
+     "text": "The TM felt too big; it is 8px beside 56px text, with the other sizes resized in proportion."
+    },
+    {
+     "about": "Typography",
+     "text": "The TM felt too big; it is 8px beside 56px text, with the other sizes resized in proportion."
+    },
+    {
+     "about": "FeatureList",
+     "text": "The example typed the trademark symbol; a TM is always the superscript."
+    }
+   ],
+   "headline": "Updated FeatureList and Typography",
+   "highlights": [
+    "Updated FeatureList and Typography"
+   ],
+   "minor": false,
+   "order": 179692565200
   }
  ]
 }
