@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 4,
+ "commits": 5,
  "base": "33a1757965445014c3ac4bdbbbed82db8c4b44a1",
  "pr": null,
  "items": [
@@ -875,6 +875,10 @@
   {
    "about": "Copy width",
    "text": "The rule covers full-width copy only, not content inside drawer cards or testimonial cards."
+  },
+  {
+   "about": "Copy width",
+   "text": "The rule covers stand-alone copy only, not accordion rows or content inside drawer cards and testimonial cards."
   },
   {
    "about": "Line length",
