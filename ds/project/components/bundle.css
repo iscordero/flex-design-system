@@ -1135,10 +1135,9 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-copy { min-width: 0; }
 /* Copy width: a block of copy is never wider than copy-max, two thirds of the screen (960px at most), so text never runs the full
    width of a desktop page. Split layouts hold copy in a narrower column; this caps the modules where copy has the whole column.
-   A drawer that holds a layout (comparison rows, a grid, a table) rather than text keeps its full width. Content inside cards
-   (drawer cards, testimonial cards in a carousel or a row) is left alone; only the quote of a single testimonial card that fills
-   the column is capped. */
-:where(.q-section__inner > .q-copy), .q-theader__copy, .q-hero__copy, .q-tabmod__copy:only-child, .q-drawer__text:not(:has(> div, > section, > table, > figure)), .q-tcard__quote { max-width: var(--copy-max); }
+   Accordion rows and content inside cards (drawer cards, testimonial cards in a carousel or a row) are left alone; only the
+   quote of a single testimonial card that fills the column is capped. */
+:where(.q-section__inner > .q-copy), .q-theader__copy, .q-hero__copy, .q-tabmod__copy:only-child, .q-tcard__quote { max-width: var(--copy-max); }
 .q-carousel .q-tcard__quote, .q-tcarousel__row > .q-tcard:not(:only-child) .q-tcard__quote { max-width: none; } /* in a carousel or a row of two, the quote uses the card's width */
 .q-copy__eyebrow { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: 0.05em; letter-spacing: 5%; text-transform: uppercase; color: var(--text-eyebrow); }
 .q-copy__title { margin: var(--spacing-xs) 0 0; font-family: var(--font-heading); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.02em; letter-spacing: -2%; color: var(--text-primary); }
