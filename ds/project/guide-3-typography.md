@@ -78,26 +78,26 @@ Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation
 Mark a trademark with the letters TM as a superscript, right after the word, with no space: `TruRisk<sup class="q-tm">TM</sup>`. Type the two capital letters; don't use the ™ character, which each font draws at its own size and height. The `q-tm` class sets the size and position, so the same markup works in any style:
 
 - **Top-aligned:** the top of the TM sits on the cap height of the text beside it (the top of a capital letter), not above it. It doesn't add space between lines.
-- **Smaller:** the TM is 10px beside 56px display text. It shrinks more slowly than the text, about 1px for every 12px of text size, so it stays readable beside small type, and it is never under 8px: 8px beside any text of 38px or less. Sizes round to whole pixels. The TM keeps the weight of the text around it.
+- **Smaller:** the TM is 8px beside 56px display text. It shrinks more slowly than the text, about 1px for every 14px of text size, and it is never under 6px: 6px beside any text of 34px or less. Sizes round to whole pixels. The TM keeps the weight of the text around it.
 - **Mobile:** the TM follows each style's mobile size by itself.
 - **Where:** on first use of a trademarked name on a page, in headings and body copy. Not in buttons, navigation, tags or eyebrows.
 
 | Style | Text desktop | TM desktop | Text mobile | TM mobile |
 | --- | --- | --- | --- | --- |
-| `display-xl` | 64px | 11px | 36px | 8px |
-| `display-lg` | 56px | 10px | 36px | 8px |
-| `h1` | 44px | 9px | 32px | 8px |
-| `h2` | 38px | 8px | 24px | 8px |
-| `h3` | 24px | 8px | 20px | 8px |
-| `h4` | 20px | 8px | 18px | 8px |
-| `h5` | 18px | 8px | 16px | 8px |
-| `paragraph-lg` | 24px | 8px | 18px | 8px |
-| `paragraph-md` | 18px | 8px | 16px | 8px |
-| `paragraph-rg` | 16px | 8px | 16px | 8px |
-| `paragraph-sm` | 14px | 8px | 14px | 8px |
-| `paragraph-xs` | 12px | 8px | 12px | 8px |
+| `display-xl` | 64px | 9px | 36px | 7px |
+| `display-lg` | 56px | 8px | 36px | 7px |
+| `h1` | 44px | 7px | 32px | 6px |
+| `h2` | 38px | 7px | 24px | 6px |
+| `h3` | 24px | 6px | 20px | 6px |
+| `h4` | 20px | 6px | 18px | 6px |
+| `h5` | 18px | 6px | 16px | 6px |
+| `paragraph-lg` | 24px | 6px | 18px | 6px |
+| `paragraph-md` | 18px | 6px | 16px | 6px |
+| `paragraph-rg` | 16px | 6px | 16px | 6px |
+| `paragraph-sm` | 14px | 6px | 14px | 6px |
+| `paragraph-xs` | 12px | 6px | 12px | 6px |
 
-How it's built: `font-size` is 10px + (text size − 56px) × 5/58, rounded to a whole pixel, with an 8px floor; `vertical-align` raises it by (text size − TM size) × cap height (cap height is 0.719 em in Wix Madefor Text and 0.703 em in IBM Plex Sans), so its top stays on the cap height at every size; `line-height: 0` keeps the line spacing as it was. The Typography page shows every size.
+How it's built: `font-size` is 8px + (text size − 56px) × 2/29, rounded to a whole pixel, with a 6px floor; `vertical-align` raises it by (text size − TM size) × cap height (cap height is 0.719 em in Wix Madefor Text and 0.703 em in IBM Plex Sans), so its top stays on the cap height at every size; `line-height: 0` keeps the line spacing as it was. The Typography page shows every size.
 
 ### Large numbers
 
