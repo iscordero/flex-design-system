@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
+ "commits": 2,
  "base": "fec12267e66df1e4b0c1ccb86bf00ff9b97a0c64",
  "pr": null,
  "items": [
@@ -19,7 +19,7 @@
     "props",
     "docs"
    ],
-   "weight": 12,
+   "weight": 13,
    "notes": [
     {
      "kind": "changed",
