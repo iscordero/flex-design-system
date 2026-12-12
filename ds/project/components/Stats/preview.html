@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=6049 width=1440 subtitle="Block module · Stats block (one panel) and stat cards three or four in a row, filled and outlined; centered; then mobile." -->
+<!-- @dsCard group="Page modules · Content sections" height=4584 width=1440 subtitle="Block module · Stats block (one panel) and stat cards three or four in a row, filled and outlined; plain figures, centered; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -24,14 +24,12 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Stats block · outlined'), st({tone: 'outline'}),
   cap('Stats cards · three in a row'), st({layout: 'cards'}), st({layout: 'cards', tone: 'outline'}),
   cap('Stats cards · four in a row'), st({layout: 'cards', items: FOUR}), st({layout: 'cards', items: FOUR, tone: 'outline'}),
-  cap('Centered · block, cards and plain figures'), st({align: 'center'}), st({layout: 'cards', tone: 'outline', align: 'center'}), st({layout: 'cards', tone: 'plain', size: 'md', align: 'center', items: TWO}),
+  cap('Plain figures (no card) · centered'), st({layout: 'cards', tone: 'plain', size: 'md', align: 'center', items: TWO}),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, st()),
     h('div', {className: 'phone'}, st({layout: 'cards'})),
     h('div', {className: 'phone'}, st({layout: 'cards', items: FOUR, tone: 'outline'}))),
-  cap('Mobile · centered'), h('div', {className: 'phones'},
-    h('div', {className: 'phone'}, st({align: 'center'})),
-    h('div', {className: 'phone'}, st({layout: 'cards', tone: 'outline', align: 'center'})),
+  cap('Mobile · plain figures, centered'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, st({layout: 'cards', tone: 'plain', size: 'md', align: 'center', items: TWO})))));
 </script>
 </body>

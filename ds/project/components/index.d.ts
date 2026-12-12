@@ -543,7 +543,7 @@ export interface StatCardProps extends StatItem {
   tone?: 'solid' | 'outline' | 'plain';
   /** lg = stat-lg 86px (three in a row), md = stat-md 64px (four in a row) */
   size?: 'lg' | 'md';
-  /** 'left' (default) or 'center': the icon, number, label and description */
+  /** 'center' centers a plain figure (tone 'plain'): its number, label and description. Default 'left'; filled and outlined cards are always left-aligned */
   align?: 'left' | 'center';
   className?: string;
 }
@@ -557,7 +557,7 @@ export interface StatsProps {
   tone?: 'solid' | 'outline' | 'plain';
   /** default: lg for up to three items, md for four */
   size?: 'lg' | 'md';
-  /** 'left' (default) or 'center': every figure's icon, number, label and description, in either layout and any tone */
+  /** 'center' centers plain figures (layout 'cards' with tone 'plain'). Default 'left'; the block and the cards are always left-aligned */
   align?: 'left' | 'center';
   /** false stops every figure counting up from 0; default true */
   countUp?: boolean;

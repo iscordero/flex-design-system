@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "fec12267e66df1e4b0c1ccb86bf00ff9b97a0c64",
  "pr": null,
  "items": [
@@ -19,7 +19,7 @@
     "props",
     "docs"
    ],
-   "weight": 9,
+   "weight": 12,
    "notes": [
     {
      "kind": "changed",
@@ -28,13 +28,13 @@
     },
     {
      "kind": "added",
-     "text": "**Centered:** `align=\"center\"` puts the icon, the number with its unit, the label and the description on the figure's center line; the default is left-aligned. It works with every tone and size, and stays centered on phones. Give every figure in a row the same alignment."
+     "text": "**Plain, centered:** `align=\"center\"` centers a plain figure: the number with its unit, the label and the description. The default is left-aligned. It stays centered on phones. Give every figure in a row the same alignment. Filled and outlined cards are always left-aligned."
     }
    ],
    "propsAdded": [
     {
      "name": "align",
-     "doc": "'left' (default) or 'center': the icon, number, label and description"
+     "doc": "'center' centers a plain figure (tone 'plain'): its number, label and description. Default 'left'; filled and outlined cards are always left-aligned"
     }
    ]
   },
@@ -47,7 +47,7 @@
     "props",
     "docs"
    ],
-   "weight": 14,
+   "weight": 10,
    "notes": [
     {
      "kind": "changed",
@@ -56,32 +56,15 @@
     },
     {
      "kind": "added",
-     "text": "**Centered:** `align=\"center\"` centers every figure: its icon, number, label and description. It works in the block and in cards, with any tone, and stays centered on tablet and mobile. The default is left-aligned. Center the figures when the module stands alone or sits under a centered heading; keep them left-aligned under left-aligned copy. See Centered or left-aligned in the Layout guide."
+     "text": "**Plain, centered:** plain figures (`layout=\"cards\"` with `tone=\"plain\"`: no card, see StatCard) take `align=\"center\"`, which centers each figure's number, label and description. They stay centered on tablet and mobile. The default is left-aligned. The block and the cards are always left-aligned."
     }
    ],
    "propsAdded": [
     {
      "name": "align",
-     "doc": "'left' (default) or 'center': every figure's icon, number, label and description, in either layout and any tone"
+     "doc": "'center' centers plain figures (layout 'cards' with tone 'plain'). Default 'left'; the block and the cards are always left-aligned"
     }
    ]
-  },
-  {
-   "type": "guide",
-   "name": "Centered or left-aligned",
-   "guide": "Layout, Spacing and Radius",
-   "gid": "guide-4",
-   "section": "Centered or left-aligned",
-   "action": "changed",
-   "wording": true,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "In code: `Hero layout=\"center\"` or `\"left\"`, `TypographicHeader align`, `CardModule align` (the copy block over the cards), `TabModule align` (where the tabs sit), `AppGrid align` and `Stats align` (each figure). GeneralContent, AccordionModule and tab content are always left-aligned.",
-     "was": "In code: `Hero layout=\"center\"` or `\"left\"`, `TypographicHeader align`, `CardModule align` (the copy block over the cards), `TabModule align` (where the tabs sit) and `AppGrid align`. GeneralContent, AccordionModule and tab content are always left-aligned."
-    }
-   ],
-   "minor": true
   },
   {
    "type": "site",
@@ -92,18 +75,6 @@
  ],
  "shots": [
   {
-   "name": "Stats",
-   "label": "Centered · block, cards and plain figures",
-   "new": true,
-   "after": "changes/draft/Stats-0-after.webp"
-  },
-  {
-   "name": "Stats",
-   "label": "Mobile · centered",
-   "new": true,
-   "after": "changes/draft/Stats-1-after.webp"
-  },
-  {
    "name": "StatCard",
    "label": "Plain (no card): figures beside each other under copy",
    "before": "changes/draft/StatCard-0-before.webp",
@@ -111,15 +82,27 @@
   },
   {
    "name": "StatCard",
-   "label": "Centered: plain, filled and outlined",
+   "label": "Plain, centered",
    "new": true,
    "after": "changes/draft/StatCard-1-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Plain figures (no card) · centered",
+   "new": true,
+   "after": "changes/draft/Stats-0-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Mobile · plain figures, centered",
+   "new": true,
+   "after": "changes/draft/Stats-1-after.webp"
   }
  ],
  "v": 2,
  "headline": "Updated StatCard and Stats",
  "highlights": [
-  "Updated Stats and StatCard"
+  "Updated StatCard and Stats"
  ],
  "minor": false
 }
