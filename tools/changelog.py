@@ -131,11 +131,23 @@ def components(v):
     return out
 
 
+# A comment in the component source: on its own lines (it may run over several), or after the code on a line.
+COMMENT = re.compile(r'^(?P<indent>[ \t]*)(?:/\*.*?\*/[ \t]*)+|(?:[ \t]+/\*.*?\*/)+|^[ \t]*//[^\n]*', re.S | re.M)
+
+
+def no_comments(src):
+    """The component source without its comments. A comment is a note, not code: the note above a function isn't part
+    of the function before it, a component named in a note isn't one that's used, and rewording a note changes nothing."""
+    return COMMENT.sub(lambda m: m.group('indent') or '', src or '')
+
+
 def js_blocks(v):
-    """Top-level functions and variables of the component source, by name."""
-    src = v.read('ds/bundle.src.js') or ''
+    """Top-level functions and variables of the component source, by name: their code, without comments or blank lines."""
+    src = no_comments(v.read('ds/bundle.src.js'))
     blocks, cur, name = {}, [], None
     for line in src.split('\n'):
+        if not line.strip():
+            continue
         m = re.match(r'^  (?:function (\w+)\(|var (\w+)\b)', line)
         if m:
             if name:
@@ -402,7 +414,14 @@ def compare(a, b):
             owner_of_class.setdefault(pre, set()).add(n)
 
     def users(helper):
-        found = {n for n in names if n != helper and re.search(r'\b%s\b' % re.escape(helper), jb.get(n, '') or ja.get(n, ''))}
+        """The components that use a helper. One that no component uses itself belongs to the components that use the
+        helpers it's part of (the count-up to StatCard and Stats, through the figure they both draw)."""
+        found, seen, todo = set(), {helper}, [helper]
+        while todo and not found:
+            using = {n for n in set(ja) | set(jb) if n not in seen and
+                     any(re.search(r'\b%s\b' % re.escape(x), jb.get(n, '') or ja.get(n, '')) for x in todo)}
+            seen |= using
+            found, todo = using & names, sorted(using - names)
         return found if len(found) <= 3 else set()   # shared helpers used everywhere aren't pinned on anyone
 
     look = set()
