@@ -2,62 +2,69 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-10",
+ "date": "2026-12-12",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 3,
- "base": "c3ae45a4f979596dced7521eeeaac25b91df2351",
+ "commits": 2,
+ "base": "fec12267e66df1e4b0c1ccb86bf00ff9b97a0c64",
  "pr": null,
  "items": [
   {
    "type": "component",
    "action": "changed",
-   "name": "Typography",
+   "name": "StatCard",
    "what": [
     "look",
+    "props",
     "docs"
    ],
-   "weight": 2,
+   "weight": 13,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM is 8px beside 56px display text and shrinks slowly with the text (6px at least, which is its size beside any text of 34px or less), with its top on the text's cap height. See the Typography guide.",
-     "was": "**Trademark (TM):** a last section shows `<sup class=\"q-tm\">TM</sup>` after a sample in each display, heading and paragraph style, with the text size, the TM size and the ratio read back from the page. TM keeps the qualys.com proportions in every style (12px beside 56px text, 9px beside 27px text, 8px at least), with its top on the text's cap height. See the Typography guide."
+     "text": "**Provide:** `value` and `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `tone`, `size` and `align`.",
+     "was": "**Provide:** `value` and `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `tone` and `size`."
+    },
+    {
+     "kind": "added",
+     "text": "**Plain, centered:** `align=\"center\"` centers a plain figure: the number with its unit, the label and the description. The default is left-aligned. It stays centered on phones. Give every figure in a row the same alignment. Filled and outlined cards are always left-aligned."
+    }
+   ],
+   "propsAdded": [
+    {
+     "name": "align",
+     "doc": "'center' centers a plain figure (tone 'plain'): its number, label and description. Default 'left'; filled and outlined cards are always left-aligned"
     }
    ]
   },
   {
-   "type": "guide",
-   "name": "Trademark (TM)",
-   "guide": "Typography",
-   "gid": "guide-3",
-   "section": "Trademark (TM)",
+   "type": "component",
    "action": "changed",
+   "name": "Stats",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 10,
    "notes": [
     {
      "kind": "changed",
-     "text": "**Smaller:** the TM is 8px beside 56px display text. It shrinks more slowly than the text, about 1px for every 14px of text size, and it is never under 6px: 6px beside any text of 34px or less. Sizes round to whole pixels. The TM keeps the weight of the text around it.",
-     "was": "**Smaller:** the TM keeps the proportions used on qualys.com: 12px beside 56px text and 9px beside 27px text. Every other size follows the same line, so the TM shrinks more slowly than the text and stays readable beside small type. It is never under 8px. Sizes round to whole pixels. The TM keeps the weight of the text around it."
+     "text": "**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout`, `tone` and `align`.",
+     "was": "**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`."
     },
     {
-     "kind": "changed",
-     "text": "Style: `display-xl` · TM desktop: 9px · TM mobile: 7px",
-     "was": "TM desktop: 13px · TM mobile: 10px"
-    },
-    {
-     "kind": "changed",
-     "text": "Style: `display-lg` · TM desktop: 8px · TM mobile: 7px",
-     "was": "TM desktop: 12px · TM mobile: 10px"
-    },
-    {
-     "kind": "changed",
-     "text": "Style: `h1` · TM desktop: 7px · TM mobile: 6px",
-     "was": "TM desktop: 11px · TM mobile: 10px"
+     "kind": "added",
+     "text": "**Plain, centered:** plain figures (`layout=\"cards\"` with `tone=\"plain\"`: no card, see StatCard) take `align=\"center\"`, which centers each figure's number, label and description. They stay centered on tablet and mobile. The default is left-aligned. The block and the cards are always left-aligned."
     }
    ],
-   "moreNotes": 10,
-   "minor": true
+   "propsAdded": [
+    {
+     "name": "align",
+     "doc": "'center' centers plain figures (layout 'cards' with tone 'plain'). Default 'left'; the block and the cards are always left-aligned"
+    }
+   ]
   },
   {
    "type": "site",
@@ -68,38 +75,34 @@
  ],
  "shots": [
   {
-   "name": "Typography",
-   "label": "Preview (2)",
-   "before": "changes/draft/Typography-0-before.webp",
-   "after": "changes/draft/Typography-0-after.webp"
+   "name": "StatCard",
+   "label": "Plain (no card): figures beside each other under copy",
+   "before": "changes/draft/StatCard-0-before.webp",
+   "after": "changes/draft/StatCard-0-after.webp"
+  },
+  {
+   "name": "StatCard",
+   "label": "Plain, centered",
+   "new": true,
+   "after": "changes/draft/StatCard-1-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Plain figures (no card) · centered",
+   "new": true,
+   "after": "changes/draft/Stats-0-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Mobile · plain figures, centered",
+   "new": true,
+   "after": "changes/draft/Stats-1-after.webp"
   }
  ],
  "v": 2,
- "why": [
-  {
-   "about": "Trademark (TM)",
-   "text": "The TM looked too large; it is scaled down so 56px text carries a 10px TM."
-  },
-  {
-   "about": "Trademark (TM)",
-   "text": "The TM still felt too big; it is 8px beside 56px text, with the other sizes resized in proportion."
-  },
-  {
-   "about": "Typography",
-   "text": "The TM looked too large; it is scaled down so 56px text carries a 10px TM."
-  },
-  {
-   "about": "Typography",
-   "text": "The TM still felt too big; it is 8px beside 56px text, with the other sizes resized in proportion."
-  },
-  {
-   "about": "FeatureList",
-   "text": "The example typed the trademark symbol; a TM is always the superscript."
-  }
- ],
- "headline": "Updated Typography",
+ "headline": "Updated StatCard and Stats",
  "highlights": [
-  "Updated Typography"
+  "Updated StatCard and Stats"
  ],
  "minor": false
 }

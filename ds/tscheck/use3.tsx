@@ -13,6 +13,7 @@ export const h2 = [<SpeakerList speakers={[{ name: 'A', role: 'B', image: 'a.jpg
   <AppGrid title="T" body="B" link={{ label: 'Explore', href: '#' }} groups={[{ title: 'G', icon: 'i.svg', links: ['a', { label: 'b', href: '#' }] }]} />,
   <EventBanner series="Cyber Risk Series" tag="Live Virtual Event" title="T" action={{ label: 'Watch Now', href: '#' }} video="v.mp4" image="p.jpg" tone="dark" />,
   <StatCard tone="plain" value="99" suffix="%" label="L" />, <Stats layout="cards" tone="plain" items={[{ value: 1, label: 'a' }]} />,
+  <StatCard tone="plain" align="center" value="99" suffix="%" label="L" />, <Stats layout="cards" tone="plain" align="center" items={[{ value: 1, label: 'a' }]} />,
   <Carousel title="Latest" link={{ label: 'View All', href: '#' }}><div /></Carousel>,
   <Form submitted success={{ title: 'Done', message: 'm', actionLabel: 'Download', href: '#' }} fields={[]} />];
 import { Media, Button, Icon, GeneralContent } from './qualys';

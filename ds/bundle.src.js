@@ -1192,8 +1192,9 @@
 
   /* StatCard */
   function StatCard(p) {
+    /* align 'center' centers a plain figure (tone 'plain'); filled and outlined cards are always left-aligned. */
     var tone = p.tone === 'outline' || p.tone === 'plain' ? p.tone : 'solid';
-    return h('div', { className: cx('q-statcard', 'q-statcard--' + tone, 'q-statcard--' + (p.size === 'md' ? 'md' : 'lg'), p.className) }, statBody(p));
+    return h('div', { className: cx('q-statcard', 'q-statcard--' + tone, 'q-statcard--' + (p.size === 'md' ? 'md' : 'lg'), tone === 'plain' && p.align === 'center' && 'q-statcard--center', p.className) }, statBody(p));
   }
   /* withCommas — a plain number of 1,000 or more gets a comma between each group of three digits ("370000" shows as 370,000), as the Typography guide asks; CountUp keeps the commas while it counts. */
   function withCommas(v) {
@@ -1211,13 +1212,14 @@
       s.label ? h('div', { className: 'q-stat__label' }, s.label) : null,
       s.description ? h('p', { className: 'q-stat__desc' }, s.description) : null);
   }
-  /* Stats — the Figma Stats page as a module: layout 'block' (one panel of three figures) or 'cards' (three or four cards in a row). */
+  /* Stats — the Figma Stats page as a module: layout 'block' (one panel of three figures) or 'cards' (three or four cards in a row).
+     align 'center' centers plain figures (layout 'cards', tone 'plain'); the block and the cards are always left-aligned. */
   function Stats(p) {
     var items = p.items || [], outline = p.tone === 'outline', cardTone = p.tone === 'plain' ? 'plain' : outline ? 'outline' : 'solid';
     var size = p.size || (items.length >= 4 ? 'md' : 'lg');
     var inner = p.layout === 'cards'
       ? h('div', { className: cx('q-stats__cards', 'q-stats__cards--' + size), style: { '--q-n': items.length } }, items.map(function (it, i) {
-          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp }, it));
+          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp }, it, { align: p.align }));
         }))
       : h('div', { className: cx('q-stats__panel', outline && 'q-stats__panel--outline') }, items.map(function (it, i) { return statBody(Object.assign({ countUp: p.countUp }, it), i); }));
     return h('section', { className: cx('q-section', 'q-stats', 'q-stats--' + size, p.className), id: p.id, 'aria-label': p.label },

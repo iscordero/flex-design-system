@@ -2321,6 +2321,10 @@ button.q-hcard__close:focus-visible { outline: none; box-shadow: var(--focus-rin
 /* ── StatCard: plain (no card): the figure and label in Qualys blue, the description in text-primary ── */
 .q-statcard--plain { padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--qualys-blue); }
 .q-statcard--plain .q-stat__desc { margin-top: var(--spacing-xs); color: var(--text-primary); }
+/* Plain, centered (align="center"): the number with its unit, the label and the description (and an icon, if there is one) sit on the figure's center line */
+.q-statcard--center { text-align: center; }
+.q-statcard--center .q-stat__icon { margin-inline: auto; }
+.q-statcard--center .q-stat__value { justify-content: center; }
 
 /* ── Carousel: heading row with a "View All" link above the cards ── */
 .q-carousel__head { display: flex; flex-wrap: wrap; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: var(--spacing-rg); padding-bottom: 0; }
