@@ -58,7 +58,7 @@ Alignment follows what the module holds, not taste.
 
 On phones the same alignment holds; centered copy longer than three lines on a phone is a sign it should be left-aligned at every width.
 
-In code: `Hero layout="center"` or `"left"`, `TypographicHeader align`, `CardModule align` (the copy block over the cards), `TabModule align` (where the tabs sit) and `AppGrid align`. GeneralContent, AccordionModule and tab content are always left-aligned.
+In code: `Hero layout="center"` or `"left"`, `TypographicHeader align`, `CardModule align` (the copy block over the cards), `TabModule align` (where the tabs sit), `AppGrid align` and `Stats align` (each figure). GeneralContent, AccordionModule and tab content are always left-aligned.
 
 ### Page cadence
 

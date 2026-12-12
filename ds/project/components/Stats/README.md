@@ -3,7 +3,7 @@
 
 The stats module from the Figma Stats page: three figures in one panel, or three or four StatCards in a row.
 
-**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`.
+**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout`, `tone` and `align`.
 
 | Layout | Figma name | Use it for |
 |---|---|---|
@@ -15,6 +15,7 @@ The stats module from the Figma Stats page: three figures in one panel, or three
 - **Block:** one `radius-lg` panel with 56px padding (`spacing-5xl`) and the figures 48px apart. `tone="solid"` (default) is the blue gradient (`blue-gradient-start` to `blue-gradient-end`) with white figures; `tone="outline"` is a 1px `qualys-blue` outline with blue figures.
 - **Cards:** StatCards 24px apart, large for three and medium for four. Solid cards are flat `qualys-blue`.
 - Each figure: a Feature Icon (56px), the number with its unit, the label and one line of description. See StatCard for the sizes.
+- **Centered:** `align="center"` centers every figure: its icon, number, label and description. It works in the block and in cards, with any tone, and stays centered on tablet and mobile. The default is left-aligned. Center the figures when the module stands alone or sits under a centered heading; keep them left-aligned under left-aligned copy. See Centered or left-aligned in the Layout guide.
 - **Count up:** every figure runs from 0 to its value once, when it first scrolls into view (1.2 seconds, easing out; not for people who prefer reduced motion). `countUp={false}` turns it off for the module. See StatCard.
 - **Commas:** numbers of 1,000 and up get commas by themselves ("370000" shows as 370,000). See StatCard.
 - **Tablet:** the panel tightens to 36px padding; cards wrap to two across. A card left alone on the last row is centered, at the same width as the cards above it. Four smaller cards go from four across straight to two by two, never three and one.

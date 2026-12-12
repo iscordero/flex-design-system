@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components · Cards" height=658 width=1440 subtitle="Component · One figure with its label: large and medium, filled and outlined." -->
+<!-- @dsCard group="Components · Cards" height=1011 width=1440 subtitle="Component · One figure with its label: large and medium, filled and outlined, plain and centered." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -26,7 +26,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Plain (no card): figures beside each other under copy'),
   h('div', {className: 'row'},
     box('w4', h(Q.StatCard, {size: 'md', tone: 'plain', value: '25000', suffix: '+', label: 'Apps Scanned', description: D})),
-    box('w4', h(Q.StatCard, {size: 'md', tone: 'plain', value: '43', suffix: ' days', label: 'To Remediate', description: D})))));
+    box('w4', h(Q.StatCard, {size: 'md', tone: 'plain', value: '43', suffix: ' days', label: 'To Remediate', description: D}))),
+  cap('Centered: plain, filled and outlined'),
+  h('div', {className: 'row'},
+    box('w4', h(Q.StatCard, {size: 'md', tone: 'plain', align: 'center', value: '25000', suffix: '+', label: 'Apps Scanned', description: D})),
+    box('w4', h(Q.StatCard, {size: 'md', tone: 'plain', align: 'center', value: '43', suffix: ' days', label: 'To Remediate', description: D})),
+    box('w4', h(Q.StatCard, {size: 'md', align: 'center', icon: ICON.threat, value: '10', suffix: 'x', label: 'Less Zero-day Threats', description: D})),
+    box('w4', h(Q.StatCard, {size: 'md', tone: 'outline', align: 'center', icon: ICON.risk, prefix: '#', value: '1', label: 'Risk-Management Tool', description: D})))));
 </script>
 </body>
 </html>

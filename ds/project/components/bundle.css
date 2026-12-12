@@ -827,6 +827,10 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
 .q-stat__affix { font-size: 48px; }
 .q-stat__label { font-family: var(--font-heading); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: -0.005em; letter-spacing: -0.5%; }
 .q-stat__desc { margin: var(--spacing-rg) 0 0; font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--misty-blue); }
+/* Centered (align="center"): the icon, the number with its unit, the label and the description all sit on the figure's center line */
+.q-stat--center { text-align: center; }
+.q-stat--center .q-stat__icon { margin-inline: auto; }
+.q-stat--center .q-stat__value { justify-content: center; }
 /* Card: qualys-blue with white figures, or a 1px qualys-blue outline with blue figures */
 .q-statcard { box-sizing: border-box; padding: var(--spacing-3xl); border-radius: var(--radius-lg); background: var(--qualys-blue); color: var(--text-inverted); }
 .q-statcard--outline, .q-stats__panel.q-stats__panel--outline { background: none; box-shadow: inset 0 0 0 1px var(--qualys-blue); color: var(--qualys-blue); }

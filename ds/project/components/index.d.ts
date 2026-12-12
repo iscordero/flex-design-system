@@ -543,6 +543,8 @@ export interface StatCardProps extends StatItem {
   tone?: 'solid' | 'outline' | 'plain';
   /** lg = stat-lg 86px (three in a row), md = stat-md 64px (four in a row) */
   size?: 'lg' | 'md';
+  /** 'left' (default) or 'center': the icon, number, label and description */
+  align?: 'left' | 'center';
   className?: string;
 }
 export declare function StatCard(props: StatCardProps): React.ReactElement;
@@ -555,6 +557,8 @@ export interface StatsProps {
   tone?: 'solid' | 'outline' | 'plain';
   /** default: lg for up to three items, md for four */
   size?: 'lg' | 'md';
+  /** 'left' (default) or 'center': every figure's icon, number, label and description, in either layout and any tone */
+  align?: 'left' | 'center';
   /** false stops every figure counting up from 0; default true */
   countUp?: boolean;
   /** accessible name of the section */
