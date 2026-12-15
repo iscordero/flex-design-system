@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "fec12267e66df1e4b0c1ccb86bf00ff9b97a0c64",
  "pr": null,
  "items": [
@@ -19,7 +19,7 @@
     "props",
     "docs"
    ],
-   "weight": 19,
+   "weight": 50,
    "notes": [
     {
      "kind": "changed",
@@ -71,7 +71,7 @@
  "shots": [
   {
    "name": "TabModule",
-   "label": "Fit height and full width: height=\"fit\" contentWidth=\"full\" — the card takes the open tab’",
+   "label": "Regional offices: height=\"fit\" contentWidth=\"full\" — the card takes the open tab’s height,",
    "new": true,
    "after": "changes/draft/TabModule-0-after.webp"
   },
@@ -83,6 +83,12 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "TabModule",
+   "text": "On the Contacts page the office tabs have very different lengths, so the card was far too tall in the short Americas tab."
+  }
+ ],
  "headline": "Updated TabModule",
  "highlights": [
   "Updated TabModule"

@@ -1,11 +1,11 @@
-<!-- @dsCard group="Page modules · Content sections" height=4769 width=1440 subtitle="Block module · A card with tabs across the top; each tab has its own copy and media. Click a tab." -->
+<!-- @dsCard group="Page modules · Content sections" height=4891 width=1440 subtitle="Block module · A card with tabs across the top; each tab has its own copy and media. Click a tab." -->
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>TabModule — preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>html,body{margin:0}body{font-family:var(--font-body);color:var(--text-primary);background:var(--surface-neutral-100)}.cap{padding:var(--spacing-xl) var(--spacing-xl) var(--spacing-xs);font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}.phones{display:flex;align-items:flex-start;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.phone{flex:none;width:375px;box-shadow:var(--shadow-card)}.phone .cap{padding:0 0 var(--spacing-xs);background:var(--surface-neutral-100)}.tablet{width:834px;margin:0 var(--spacing-xl) var(--spacing-xl);box-shadow:var(--shadow-card)}</style>
+<style>html,body{margin:0}body{font-family:var(--font-body);color:var(--text-primary);background:var(--surface-neutral-100)}.cap{padding:var(--spacing-xl) var(--spacing-xl) var(--spacing-xs);font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}.phones{display:flex;align-items:flex-start;gap:var(--spacing-xl);padding:0 var(--spacing-xl) var(--spacing-xl)}.phone{flex:none;width:375px;box-shadow:var(--shadow-card)}.phone .cap{padding:0 0 var(--spacing-xs);background:var(--surface-neutral-100)}.tablet{width:834px;margin:0 var(--spacing-xl) var(--spacing-xl);box-shadow:var(--shadow-card)}.offices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-2xl) var(--spacing-xl);margin:0;padding:0;list-style:none}@container (max-width:1023px){.offices{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (max-width:767px){.offices{grid-template-columns:minmax(0,1fr)}}.office{display:flex;flex-direction:column;gap:var(--spacing-xs);padding-top:var(--spacing-xl);border-top:1px solid var(--surface-neutral-400)}.office h3,.office p,.office address{margin:0;font-style:normal}.office .note{color:var(--text-secondary)}.office .lines span{color:var(--text-secondary)}.office .more{margin-top:var(--spacing-3xs)}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -24,24 +24,53 @@ var VARIED = [
   {label: 'Short', title: 'Measure Cyber Risk', body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', actions: b1(), media: {}},
   {label: 'Typical', title: 'Communicate Cyber Risk in Business Terms', body: BODY, actions: b2(), media: {}},
   {label: 'Long', title: 'Measure, Communicate and Eliminate Cyber Risk Across Every Attack Surface in Your Business', body: LONG, actions: b3(), media: {}}];
-var FEAT = function (n, list) { return h(Q.FeatureList, {card: false, columns: 3, items: list.slice(0, n)}); };
-var CAPS = ['Asset inventory', 'Misconfiguration detection', 'Vulnerability scanning', 'Compliance reporting', 'Risk scoring', 'Patch prioritization', 'Container security', 'Identity risk', 'Remediation workflows'];
-var FIT = [
-  {label: 'Cloud', title: 'What Cloud Security Includes', body: FEAT(3, CAPS)},
-  {label: 'Endpoint', title: 'What Endpoint Security Includes', body: FEAT(9, CAPS)},
-  {label: 'Compliance', title: 'What Compliance Includes', body: FEAT(6, CAPS)}];
+/* Regional offices: tabs of very different lengths (3, 8 and 6 offices), so the card fits the open tab and the offices use the whole card */
+function tel(n) { return h(Q.Hyperlink, {href: 'tel:' + n.replace(/[^+\d]/g, '')}, n); }
+function mail(a) { return h(Q.Hyperlink, {href: 'mailto:' + a}, a); }
+function office(o) {
+  var rows = (o.phones || []).map(function (p) { return [p[0], tel(p[1])]; });
+  if (o.email) rows.push(['Email', mail(o.email)]);
+  return h('li', {key: o.name, className: 'office'},
+    h('h3', {className: 'h4'}, o.name),
+    o.note ? h('p', {className: 'note paragraph-sm'}, o.note) : null,
+    o.address ? h('address', null, o.address.map(function (l, i) { return h(React.Fragment, {key: i}, i ? h('br') : null, l); })) : null,
+    rows.length ? h('div', {className: 'lines'}, rows.map(function (r, i) { return h('p', {key: i}, h('span', null, r[0] + ': '), r[1]); })) : null,
+    o.directions ? h('div', {className: 'more'}, h(Q.TextLink, {tone: 'blue', arrow: true, href: '#'}, 'Get Directions')) : null);
+}
+function region(label, list) { return {label: label, body: h('ul', {className: 'offices', 'aria-label': label + ' offices'}, list.map(office))}; }
+var OFFICES = [
+  region('Americas', [
+    {name: 'United States', address: ['Qualys Inc.', 'Convene Hamilton Square', '600 14th St NW, Washington, DC 20005 USA', '', 'WestChase I', '4020 Westchase Blvd, Raleigh, NC 27607 USA']},
+    {name: 'Latin America', note: 'Supports Central and South America (except Brazil), Mexico, and the Caribbean.', phones: [['Phone', '+52 55 8421 2940']], email: 'sales-latam@qualys.com'},
+    {name: 'Brazil', email: 'vendas-brasil@qualys.com'}]),
+  region('EMEA', [
+    {name: 'France', note: 'Also supports Africa (except South Africa) and Israel.', address: ['Qualys Technologies S.A.', 'c/o Work and Share, 7th Floor', '100-101 Terrasse Boieldieu', '92800 Puteaux, France'], phones: [['Phone', '+33 (0) 1 41 97 35 70'], ['Support', '+33 1 41 97 35 81']], email: 'info-fr@qualys.com', directions: true},
+    {name: 'Germany', note: 'Also supports Austria and Switzerland.', address: ['Qualys GmbH', 'Terminalstrasse Mitte 18', '85356 Munich, Germany'], phones: [['Phone', '+49 89 97007 146']], email: 'info-de@qualys.com'},
+    {name: 'Italy', note: 'Also supports Greece, Cyprus, and Malta.', address: ['Qualys-Italia', 'via Libero Temolo 4', '20126 Milan, Italy'], phones: [['Phone', '+39 (0) 2 3046 26 21']], directions: true},
+    {name: 'The Netherlands', note: 'Also supports Belgium, Luxembourg, Sweden, Denmark, Norway, Finland, Iceland, and Greenland.', address: ['De Lairessestraat 145C', '1075 HJ Amsterdam', 'The Netherlands'], phones: [['Phone', '+31 20 262 0293']], email: 'sales-benelux@qualys.com', directions: true},
+    {name: 'South Eastern Europe and Turkey', note: 'Supports Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Kosovo, North Macedonia, Montenegro, Romania, Serbia, Slovenia, and Turkey.', phones: [['Phone', '+1 202 751 8722'], ['Phone', '+387 62 654 080']], email: 'sales-seetr@qualys.com'},
+    {name: 'Spain and Portugal', email: 'iberia@qualys.com'},
+    {name: 'United Arab Emirates', note: 'Also supports the Gulf Cooperation Council (GCC), the Middle East, Afghanistan, and Pakistan.', address: ['Qualys Middle East FZE', 'Dubai Silicon Oasis HQ, Block B, Office B2-206', 'P.O. Box 341439, Dubai', 'United Arab Emirates'], phones: [['Phone', '+971 4 3712561']], email: 'sales-me@qualys.com'},
+    {name: 'United Kingdom', note: 'Also supports South Africa.', address: ['Qualys Ltd', '100 Brook Drive, Green Park', 'Reading, Berkshire RG2 6UJ', 'United Kingdom'], phones: [['Phone', '+44 (0) 118 913 1500'], ['Sales', '+44 (0) 118 913 1501'], ['Support', '+44 (0) 118 913 1502']], email: 'info-uk@qualys.com', directions: true}]),
+  region('Asia Pacific', [
+    {name: 'Australia and New Zealand', address: ['Qualys Inc. (APAC)', '39/2 Park Street', 'Sydney NSW 2000, Australia'], phones: [['Sydney', '+61 2 8417 2152'], ['Australia toll free', '1-800-233-647'], ['Auckland', '+64 9 801 0037'], ['New Zealand toll free', '0800-451036']], email: 'sales_anz@qualys.com', directions: true},
+    {name: 'Hong Kong', note: 'Supports China, Hong Kong, and Taiwan.', address: ['Qualys Hong Kong', 'Suite 08, 20/F One International Finance Centre', '1 Harbour View Street, Central', 'Hong Kong'], phones: [['Local', '+852 300 85642'], ['Toll free', '800-906-112']], email: 'sales_nth_asia@qualys.com', directions: true},
+    {name: 'India', note: 'Also supports Bangladesh, Sri Lanka, and other SAARC countries.', address: ['Qualys Security TechServices Pvt. Ltd.', '10th to 16th Floor, Tower B, Panchshil Business Park', 'Survey No. 20, Balewadi', 'Pune 411045, India'], phones: [['Phone', '+91 020 61300600']], email: 'sales-in@qualys.com', directions: true},
+    {name: 'Japan', address: ['Qualys Japan K.K.', 'Pacific Century Place 8F', '1-11-1 Marunouchi, Chiyoda-ku', '100-6208 Tokyo, Japan'], phones: [['Phone', '+81 3 6860 8296']], email: 'sales-jp@qualys.com', directions: true},
+    {name: 'Republic of Korea', address: ['Qualys Korea', '#101, 180, Bangbae-ro', 'Seocho-gu, Seoul 06586', 'Republic of Korea'], phones: [['Phone', '+82 10 3134 0340']], directions: true},
+    {name: 'Singapore', note: 'Supports Southeast Asia and the Pacific.', address: ['Qualys Singapore Pte Ltd', 'Level 8, 3 Church Street', 'Singapore 049483'], phones: [['Toll free', '+1 800 130 1946']], email: 'sales_sth_asia@qualys.com', directions: true}])];
 var EIGHT = ['CSPM', 'KCS', 'CWP', 'IaC', 'CIEM', 'CDR', 'CWA', 'SSPM'].map(function (l, i) { return item(l, i ? l + ': Lorem Ipsum Dolor Sit Amet' : 'Measure Cyber Risk Across Every Attack Surface', i % 2 ? b3() : b2()); });
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Centered tabs (the default)'), h(Q.TabModule, {items: THREE, label: 'TruRisk steps'}),
   cap('Eight tabs'), h(Q.TabModule, {items: EIGHT, label: 'Cloud security capabilities'}),
   cap('Different copy lengths: every tab starts level with the top of the media, and the card keeps the height of the tallest tab'), h(Q.TabModule, {items: VARIED, defaultValue: 1, label: 'Copy lengths'}),
   cap('Left-aligned tabs: align="left"'), h(Q.TabModule, {align: 'left', items: THREE, label: 'TruRisk steps'}),
-  cap('Fit height and full width: height="fit" contentWidth="full" — the card takes the open tab\u2019s height, and tabs without media use the whole card. Pick Endpoint to see it grow'), h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: FIT, label: 'Capabilities by area'}),
+  cap('Regional offices: height="fit" contentWidth="full" — the card takes the open tab\u2019s height, and the offices use the whole card. Pick EMEA to see it grow'), h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: OFFICES, label: 'Regions'}),
   cap('Autoplay: the next tab opens every six seconds; picking a tab stops it'), h(Q.TabModule, {items: THREE, autoplay: true, label: 'TruRisk steps'}),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, h(Q.TabModule, {items: THREE, label: 'TruRisk steps'})),
     h('div', {className: 'phone'}, h(Q.TabModule, {items: VARIED, defaultValue: 2, label: 'Copy lengths'})),
-    h('div', {className: 'phone'}, h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: FIT, label: 'Capabilities by area'})))));
+    h('div', {className: 'phone'}, h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: OFFICES, label: 'Regions'})))));
 </script>
 </body>
 </html>
