@@ -6,7 +6,7 @@ export const d = <FeatureMatrix columns={[{ id: 'q', name: 'Qualys' }, 'Other']}
 export const e = <DetailComparison columns={[{ id: 'q', name: 'Qualys' }, { id: 'o', name: 'Other' }]} sections={[{ title: 'S', heading: 'H', copy: { q: 'x', o: { heading: 'h', body: 'y' } } }]} />;
 export const f = <MarketingTable label="L" columns={[{ title: "A" }, { logo: "l.svg", logoAlt: "Qualys", subtitle: "Adv", featured: true }]} rows={[{ title: "R", cells: ["x"] }]} tone="dark" image={{ src: "a.jpg", focus: "54%" }} />;
 export const g = [<TextLink iconLeft="download" href="#">x</TextLink>, <Hyperlink arrow="always" disabled href="#">x</Hyperlink>, <Tag variant="eyebrow">x</Tag>, <Flag size="sm">x</Flag>, <Marker side="right" tone="blue" />,
-  <Tabs items={[{ label: 'a' }]} autoplay={5000} />, <TabModule items={[]} autoplay />, <DrawerCard title="t" ctaVisibility="open-only" speakerVisibility="open-only" profileCards />,
+  <Tabs items={[{ label: 'a' }]} autoplay={5000} />, <TabModule items={[]} autoplay />, <TabModule items={[]} height="fit" contentWidth="full" />, <DrawerCard title="t" ctaVisibility="open-only" speakerVisibility="open-only" profileCards />,
   <LogoHierarchy tiers={[{ logos: [{ src: 'a.svg', alt: 'A', card: { title: 'A', body: 'b', link: { href: '#' } } }] }]} />];
 export const h2 = [<SpeakerList speakers={[{ name: 'A', role: 'B', image: 'a.jpg' }, { name: 'C' }]} layout="vertical" size="md" />,
   <FeatureList items={['One', { label: 'Two', href: '#' }]} columns={2} card={false} label="Included" />,

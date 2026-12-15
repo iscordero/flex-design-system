@@ -1772,14 +1772,16 @@
   }
 
   /* TabModule — a white card with the Tabs across the top (centered; align: 'left' for the left edge); each tab has its own
-     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab. */
+     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab
+     (height: 'fit' lets it take the open tab's height instead). contentWidth: 'full' lets a tab without media use the card's whole width. */
   function TabModule(p) {
     var items = (p.items || []).map(function (it, i) {
       return { id: it.id != null ? it.id : i, label: it.label, content: h('div', { className: 'q-tabmod__row' },
         h('div', { className: 'q-copy q-tabmod__copy' }, copyParts(it, p.titleLevel || 2)),
         it.media !== undefined || p.media !== undefined ? h('div', { className: 'q-tabmod__media' }, mediaOf(it.media !== undefined ? it.media : p.media)) : null) };
     });
-    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center', p.className), id: p.id },
+    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center',
+        p.height === 'fit' && 'q-tabmod--fit', p.contentWidth === 'full' && 'q-tabmod--full', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
         h('div', { className: 'q-tabmod__card' },
           h(Tabs, { items: items, value: p.value, defaultValue: p.defaultValue, onChange: p.onChange, label: p.label, autoplay: p.autoplay }))));
