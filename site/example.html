@@ -1520,6 +1520,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-tabmod--left .q-tabs__list { justify-self: start; }
 .q-tabmod .q-tabs__panel { grid-area: 2 / 1; display: block; }
 .q-tabmod .q-tabs__panel[hidden] { visibility: hidden; }
+/* height="fit": the card takes the open tab's height, so hidden tabs take no room and the page under the card moves when the tab
+   changes. Not with autoplay, which keeps the tallest tab's height so the page never moves by itself. */
+.q-tabmod--fit .q-tabs:not(.q-tabs--auto) .q-tabs__panel[hidden] { display: none; }
+/* contentWidth="full": a tab without media may use the card's whole width instead of copy-max, for grids and lists of short items */
+.q-tabmod--full .q-tabmod__copy:only-child { max-width: none; }
 .q-tabmod__row { display: flex; align-items: flex-start; gap: var(--spacing-4xl); }
 .q-tabmod__row > * { flex: 1 1 0; min-width: 0; }
 .q-tabmod__media .q-media { aspect-ratio: 16 / 9; }
@@ -4695,14 +4700,16 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   }
 
   /* TabModule — a white card with the Tabs across the top (centered; align: 'left' for the left edge); each tab has its own
-     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab. */
+     heading, copy, actions and media. The copy starts level with the top of the media, and the card keeps the height of its tallest tab
+     (height: 'fit' lets it take the open tab's height instead). contentWidth: 'full' lets a tab without media use the card's whole width. */
   function TabModule(p) {
     var items = (p.items || []).map(function (it, i) {
       return { id: it.id != null ? it.id : i, label: it.label, content: h('div', { className: 'q-tabmod__row' },
         h('div', { className: 'q-copy q-tabmod__copy' }, copyParts(it, p.titleLevel || 2)),
         it.media !== undefined || p.media !== undefined ? h('div', { className: 'q-tabmod__media' }, mediaOf(it.media !== undefined ? it.media : p.media)) : null) };
     });
-    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center', p.className), id: p.id },
+    return h('section', { className: cx('q-section', 'q-tabmod', p.align === 'left' ? 'q-tabmod--left' : 'q-tabmod--center',
+        p.height === 'fit' && 'q-tabmod--fit', p.contentWidth === 'full' && 'q-tabmod--full', p.className), id: p.id },
       h('div', { className: 'q-section__inner' },
         h('div', { className: 'q-tabmod__card' },
           h(Tabs, { items: items, value: p.value, defaultValue: p.defaultValue, onChange: p.onChange, label: p.label, autoplay: p.autoplay }))));

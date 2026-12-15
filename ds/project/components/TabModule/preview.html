@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=4366 width=1440 subtitle="Block module · A card with tabs across the top; each tab has its own copy and media. Click a tab." -->
+<!-- @dsCard group="Page modules · Content sections" height=4769 width=1440 subtitle="Block module · A card with tabs across the top; each tab has its own copy and media. Click a tab." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -24,16 +24,24 @@ var VARIED = [
   {label: 'Short', title: 'Measure Cyber Risk', body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', actions: b1(), media: {}},
   {label: 'Typical', title: 'Communicate Cyber Risk in Business Terms', body: BODY, actions: b2(), media: {}},
   {label: 'Long', title: 'Measure, Communicate and Eliminate Cyber Risk Across Every Attack Surface in Your Business', body: LONG, actions: b3(), media: {}}];
+var FEAT = function (n, list) { return h(Q.FeatureList, {card: false, columns: 3, items: list.slice(0, n)}); };
+var CAPS = ['Asset inventory', 'Misconfiguration detection', 'Vulnerability scanning', 'Compliance reporting', 'Risk scoring', 'Patch prioritization', 'Container security', 'Identity risk', 'Remediation workflows'];
+var FIT = [
+  {label: 'Cloud', title: 'What Cloud Security Includes', body: FEAT(3, CAPS)},
+  {label: 'Endpoint', title: 'What Endpoint Security Includes', body: FEAT(9, CAPS)},
+  {label: 'Compliance', title: 'What Compliance Includes', body: FEAT(6, CAPS)}];
 var EIGHT = ['CSPM', 'KCS', 'CWP', 'IaC', 'CIEM', 'CDR', 'CWA', 'SSPM'].map(function (l, i) { return item(l, i ? l + ': Lorem Ipsum Dolor Sit Amet' : 'Measure Cyber Risk Across Every Attack Surface', i % 2 ? b3() : b2()); });
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Centered tabs (the default)'), h(Q.TabModule, {items: THREE, label: 'TruRisk steps'}),
   cap('Eight tabs'), h(Q.TabModule, {items: EIGHT, label: 'Cloud security capabilities'}),
   cap('Different copy lengths: every tab starts level with the top of the media, and the card keeps the height of the tallest tab'), h(Q.TabModule, {items: VARIED, defaultValue: 1, label: 'Copy lengths'}),
   cap('Left-aligned tabs: align="left"'), h(Q.TabModule, {align: 'left', items: THREE, label: 'TruRisk steps'}),
+  cap('Fit height and full width: height="fit" contentWidth="full" — the card takes the open tab\u2019s height, and tabs without media use the whole card. Pick Endpoint to see it grow'), h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: FIT, label: 'Capabilities by area'}),
   cap('Autoplay: the next tab opens every six seconds; picking a tab stops it'), h(Q.TabModule, {items: THREE, autoplay: true, label: 'TruRisk steps'}),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, h(Q.TabModule, {items: THREE, label: 'TruRisk steps'})),
-    h('div', {className: 'phone'}, h(Q.TabModule, {items: VARIED, defaultValue: 2, label: 'Copy lengths'})))));
+    h('div', {className: 'phone'}, h(Q.TabModule, {items: VARIED, defaultValue: 2, label: 'Copy lengths'})),
+    h('div', {className: 'phone'}, h(Q.TabModule, {align: 'left', height: 'fit', contentWidth: 'full', items: FIT, label: 'Capabilities by area'})))));
 </script>
 </body>
 </html>

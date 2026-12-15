@@ -1316,6 +1316,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-tabmod--left .q-tabs__list { justify-self: start; }
 .q-tabmod .q-tabs__panel { grid-area: 2 / 1; display: block; }
 .q-tabmod .q-tabs__panel[hidden] { visibility: hidden; }
+/* height="fit": the card takes the open tab's height, so hidden tabs take no room and the page under the card moves when the tab
+   changes. Not with autoplay, which keeps the tallest tab's height so the page never moves by itself. */
+.q-tabmod--fit .q-tabs:not(.q-tabs--auto) .q-tabs__panel[hidden] { display: none; }
+/* contentWidth="full": a tab without media may use the card's whole width instead of copy-max, for grids and lists of short items */
+.q-tabmod--full .q-tabmod__copy:only-child { max-width: none; }
 .q-tabmod__row { display: flex; align-items: flex-start; gap: var(--spacing-4xl); }
 .q-tabmod__row > * { flex: 1 1 0; min-width: 0; }
 .q-tabmod__media .q-media { aspect-ratio: 16 / 9; }

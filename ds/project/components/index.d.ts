@@ -901,6 +901,10 @@ export interface TabModuleProps {
   media?: MediaProps | string | React.ReactElement;
   /** passed to Tabs: true = every 6 seconds, or a time in ms */
   autoplay?: boolean | number;
+  /** 'tallest' (default): the card keeps the height of its tallest tab, so the page never moves when the tab changes. 'fit': the card takes the open tab's height, for tabs of very different lengths; the page under it moves. Ignored with autoplay */
+  height?: 'tallest' | 'fit';
+  /** tabs without media: 'copy' (default) keeps the copy to copy-max; 'full' lets it use the card's whole width, for grids and lists of short items */
+  contentWidth?: 'copy' | 'full';
   id?: string;
   className?: string;
 }
