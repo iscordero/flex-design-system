@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "dbdacf27851b58d8cd6823c47266bd1565426f50",
  "pr": null,
  "items": [
@@ -19,7 +19,7 @@
     "props",
     "docs"
    ],
-   "weight": 89,
+   "weight": 101,
    "notes": [
     {
      "kind": "changed",
@@ -36,18 +36,18 @@
     },
     {
      "kind": "added",
+     "text": "Figma name: Threat Research Unit hero, lockup · Props: the same with `logoPlacement=\"lockup\"` · Use it for: The same, with a smaller mark and the unit's name as a lockup above a large statement"
+    },
+    {
+     "kind": "added",
      "text": "The hero for the Qualys Threat Research Unit (TRU) pages: white copy on the TRU artwork (`hero-bg-tru.webp` in Images, a blue sphere with a network of nodes on the right), with the TRU mark (`qualys-tru-mark.png` in Logos) beside the copy. It is the left-aligned hero on a background, with these options:"
     },
     {
      "kind": "added",
      "text": "**`background.overlay: false`:** no dark overlay; the artwork is already made for white copy. On phones a soft fade of Blue Gradient end (`blue-gradient-end` at 60%) still sits behind the copy, gone by 58% of the card's height, because the phone crop puts the artwork's lighter part there."
-    },
-    {
-     "kind": "added",
-     "text": "**`background.ratio`:** the artwork's width ÷ height (2000 / 736). Above mobile the card is at least that shape, so the artwork shows whole, and the copy sits a little above the middle (56px above, 100px below). If the copy needs more room the card grows, and the artwork's left side stays in view."
     }
    ],
-   "moreNotes": 13,
+   "moreNotes": 16,
    "propsAdded": [
     {
      "name": "logo",
@@ -55,7 +55,7 @@
     },
     {
      "name": "logoPlacement",
-     "doc": "'heading' (default): the mark (120px) beside the heading, the body and actions lined up under the heading. 'copy': a larger mark (200px) beside the whole copy. Phones always put a 72px mark beside the heading"
+     "doc": "'heading' (default): the mark (120px) beside the heading, the body and actions lined up under the heading. 'copy': a larger mark (200px) beside the whole copy. 'lockup': a smaller mark (88px) beside a heading the size of the body (32px), the body under both as the statement. Phones always put a 72px mark beside the heading"
     }
    ]
   },
@@ -118,19 +118,33 @@
   },
   {
    "name": "Hero",
-   "label": "Threat Research Unit · large logo beside the copy",
+   "label": "Threat Research Unit · logo and name above the statement",
    "new": true,
    "after": "changes/draft/Hero-1-after.webp"
   },
   {
    "name": "Hero",
-   "label": "Threat Research Unit · no logo, with a link",
+   "label": "Threat Research Unit · large logo beside the copy",
    "new": true,
    "after": "changes/draft/Hero-2-after.webp",
-   "moreParts": 2
+   "moreParts": 3
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Hero",
+   "text": "Threat Research Unit hero variants were asked for, with the TRU logo on the TRU artwork (logo beside the heading, large logo beside the copy, and a version with no logo and a link)."
+  },
+  {
+   "about": "hero-bg-tru.webp",
+   "text": "The background artwork for the Threat Research Unit hero."
+  },
+  {
+   "about": "qualys-tru-mark.png",
+   "text": "The Threat Research Unit mark, shown beside the heading in its hero."
+  }
+ ],
  "headline": "Updated images and logos · Updated Hero",
  "highlights": [
   "Images: 1 added",

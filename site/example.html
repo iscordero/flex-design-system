@@ -1458,6 +1458,16 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero__copy--logo-copy .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
 .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
 .q-hero__copy--logo-copy .q-hero__body { font-size: 18px; }
+/* Lockup: a smaller mark (88px) with the heading beside it, 20px apart, both above the body, which starts under the mark (24px below it).
+   The heading and body are the same size, 32px (the quote-lg size); the body is the statement, up to 600px wide.
+   On smaller desktops the type (down to 24px) and the body (42% of the screen) scale with the screen, clear of the artwork's graphic. */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo-lockup { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-lg); }
+.q-hero__copy--logo-lockup .q-hero__logo { width: 88px; }
+.q-hero__copy--logo-lockup .q-hero__words { display: contents; }
+.q-hero__copy--logo-lockup .q-hero__head { grid-column: 2; }
+.q-hero__copy--logo-lockup .q-hero__body, .q-hero__copy--logo-lockup .q-hero__actions { grid-column: 1 / -1; }
+.q-hero .q-hero__copy--logo-lockup .q-hero__title { font-weight: 600; font-size: clamp(24px, 2.25cqw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
+.q-hero .q-hero__copy--logo-lockup .q-hero__body { margin-top: var(--spacing-xl); max-width: min(600px, 42cqw); font-size: clamp(24px, 2.25cqw, 32px); }
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1497,6 +1507,8 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo-heading .q-hero__body { max-width: 440px; }
   .q-hero__copy--logo-copy .q-hero__logo { width: 144px; }
   .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 5.6cqw, 56px); }
+  .q-hero__copy--logo-lockup .q-hero__logo { width: 72px; }
+  .q-hero .q-hero__copy--logo-lockup .q-hero__body { max-width: 440px; }
   .q-gc__row { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .q-gc__row > * { flex: none; }
   .q-gc__row .q-gc__media { order: -1; }
@@ -1546,6 +1558,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo .q-hero__head { grid-column: 2; }
   .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
   .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
+  .q-hero .q-hero__copy--logo-lockup .q-hero__body { margin-top: var(--spacing-rg); max-width: none; font-size: 18px; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }
@@ -4679,7 +4692,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   /* Hero — the top-of-page module. layout: 'split' (copy + media) | 'left' | 'center' | 'form'; size 'lg' (Impact) | 'rg' (Standard).
      background { src, tone, video, contained, overlay, ratio, inset, position } puts the copy on a photo, video or artwork instead.
-     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default) or beside the whole copy ('copy'). */
+     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default), beside the whole copy ('copy'),
+     or with a heading the size of the body, as a lockup above it ('lockup'). */
   function Hero(p) {
     var form = p.form, media = p.media, bg = p.background;
     if (typeof bg === 'string') bg = { src: bg };
@@ -4691,12 +4705,13 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var copy;
     if (logo) {
       /* The mark and the copy: eyebrow and heading together beside the mark, then the body and actions lined up under the heading.
-         With logoPlacement 'copy' the mark stands beside all of it; phones always put it beside the heading. The title, body and
+         With logoPlacement 'copy' the mark stands beside all of it; with 'lockup' the body and actions start under the mark.
+         Phones always put the mark beside the heading, with the body under both. The title, body and
          actions also get Hero classes, so this layout is styled without touching the shared copy classes. */
       var parts = copyParts(p, 1).map(function (el, i) {
         return el && i ? React.cloneElement(el, { className: el.props.className + ' q-hero__' + ['', 'title', 'body', 'actions'][i] }) : el;
       }), lo = typeof logo === 'string' ? { src: logo } : logo;
-      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' ? 'copy' : 'heading')) },
+      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' || p.logoPlacement === 'lockup' ? p.logoPlacement : 'heading')) },
         h('div', { className: 'q-hero__logo' }, React.isValidElement(lo) ? lo : h('img', { src: lo.src, alt: lo.alt || '' })),
         h('div', { className: 'q-hero__words' },
           parts[0] || parts[1] ? h('div', { className: 'q-hero__head' }, parts[0], parts[1]) : null,

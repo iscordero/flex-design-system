@@ -19,4 +19,4 @@ import { Media, Button, Icon, GeneralContent } from './qualys';
 export const media = [<Media src="a.png" alt="A dashboard" fit="width" />, <Media video="v.mp4" poster="p.jpg" playLabel="Play the product tour" />,
   <Button iconLeft="play">Watch Video</Button>, <Icon name="play" />, <GeneralContent title="T" media={{ src: 'a.png', alt: '', fit: 'width' }} />];
 export const tru = [<Hero size="rg" title="T" body="B" logo="m.png" background={{ src: 'a.webp', overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%' }} />,
-  <Hero title="T" logo={{ src: 'm.png', alt: '' }} logoPlacement="copy" background="a.jpg" />];
+  <Hero title="T" logo={{ src: 'm.png', alt: '' }} logoPlacement="copy" background="a.jpg" />, <Hero title="T" body="B" logo="m.png" logoPlacement="lockup" background={{ src: 'a.webp', overlay: false, ratio: 2000 / 736 }} />];

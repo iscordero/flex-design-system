@@ -1704,7 +1704,8 @@
 
   /* Hero — the top-of-page module. layout: 'split' (copy + media) | 'left' | 'center' | 'form'; size 'lg' (Impact) | 'rg' (Standard).
      background { src, tone, video, contained, overlay, ratio, inset, position } puts the copy on a photo, video or artwork instead.
-     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default) or beside the whole copy ('copy'). */
+     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default), beside the whole copy ('copy'),
+     or with a heading the size of the body, as a lockup above it ('lockup'). */
   function Hero(p) {
     var form = p.form, media = p.media, bg = p.background;
     if (typeof bg === 'string') bg = { src: bg };
@@ -1716,12 +1717,13 @@
     var copy;
     if (logo) {
       /* The mark and the copy: eyebrow and heading together beside the mark, then the body and actions lined up under the heading.
-         With logoPlacement 'copy' the mark stands beside all of it; phones always put it beside the heading. The title, body and
+         With logoPlacement 'copy' the mark stands beside all of it; with 'lockup' the body and actions start under the mark.
+         Phones always put the mark beside the heading, with the body under both. The title, body and
          actions also get Hero classes, so this layout is styled without touching the shared copy classes. */
       var parts = copyParts(p, 1).map(function (el, i) {
         return el && i ? React.cloneElement(el, { className: el.props.className + ' q-hero__' + ['', 'title', 'body', 'actions'][i] }) : el;
       }), lo = typeof logo === 'string' ? { src: logo } : logo;
-      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' ? 'copy' : 'heading')) },
+      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' || p.logoPlacement === 'lockup' ? p.logoPlacement : 'heading')) },
         h('div', { className: 'q-hero__logo' }, React.isValidElement(lo) ? lo : h('img', { src: lo.src, alt: lo.alt || '' })),
         h('div', { className: 'q-hero__words' },
           parts[0] || parts[1] ? h('div', { className: 'q-hero__head' }, parts[0], parts[1]) : null,

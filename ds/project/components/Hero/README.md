@@ -15,6 +15,7 @@ The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a d
 | … Animation / Video | `background={{ video, src }}` (src is the poster) | A looping, silent background video |
 | Threat Research Unit hero | `layout="left"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` | The Qualys Threat Research Unit pages: the TRU mark beside the heading, on the TRU artwork |
 | Threat Research Unit hero, large logo | the same with `logoPlacement="copy"` | The same, with a larger mark beside the whole copy |
+| Threat Research Unit hero, lockup | the same with `logoPlacement="lockup"` | The same, with a smaller mark and the unit's name as a lockup above a large statement |
 | Lead Form Hero | `layout="form"`, `form={{ … }}`, `visual` | Competitive and campaign pages that open with a sign-up |
 | Hero with background visual | `layout="split"` or `"left"`, `visual` | Campaign and product launch pages that want the Lead Form hero's look without a form |
 
@@ -70,10 +71,11 @@ h(Hero, { size: 'rg', logo: TRU_MARK, title: 'Qualys Threat Research Unit', body
 - **`background.position`:** the part of the artwork kept in view on phones (80% 50% for TRU, so the network shows under the copy).
 - **`logo`:** an image address, `{ src, alt }`, or your own node. Its `alt` is empty by default: the heading already names the unit. It works on left-aligned heroes on a background and is ignored elsewhere.
 - **Logo beside the heading** (`logoPlacement: 'heading'`, default): the mark is 120px wide, 36px (`spacing-3xl`) from the heading, which is centered on it. The body (paragraph-lg, 24px) and actions line up under the heading. The body is up to 480px, a third of the screen on smaller desktops, so it stops short of the network.
+- **Lockup** (`logoPlacement: 'lockup'`): the mark is 88px wide, 20px (`spacing-lg`) from the heading, which is centered on it; the heading (600) and the body are the same size, 32px (the `quote-lg` size), so the body reads as the statement. The body and actions start under the mark, 24px (`spacing-xl`) below it, and the body is up to 600px. On smaller desktops the type (down to 24px) and the body (42% of the screen) scale with the screen.
 - **Large logo beside the copy** (`logoPlacement: 'copy'`): the mark is 200px wide, 56px (`spacing-5xl`) from a copy column of up to 440px that is centered on it; the body is paragraph-md (18px). On smaller desktops the mark (down to 144px), the column (30% of the screen) and the heading (down to 36px) scale with the screen.
-- **Tablet (768–1023px):** the mark is 96px (beside the heading) or 144px (beside the copy, with a 320px column, 36px from the mark). The artwork's left side stays in view, so the network sits at the right edge, clear of the copy.
-- **Mobile (under 768px):** the card is 3:4 (taller if the copy needs it), with the copy at the top and the artwork below it. Both placements put a 72px mark beside the heading (24px, two lines), 16px apart; the body (18px) and actions run the full width under them.
-- **Contrast:** checked against the artwork at 375, 834, 1024, 1280 and 1440px: body text and links are at least 4.5:1, and headings (large text) at least 3.6:1.
+- **Tablet (768–1023px):** the mark is 96px (beside the heading), 72px (lockup, with 24px type and a body up to 440px) or 144px (beside the copy, with a 320px column, 36px from the mark). The artwork's left side stays in view, so the network sits at the right edge, clear of the copy.
+- **Mobile (under 768px):** the card is 3:4 (taller if the copy needs it), with the copy at the top and the artwork below it. Every placement puts a 72px mark beside the heading (24px, two lines), 16px apart; the body (18px) and actions run the full width under them.
+- **Contrast:** checked against the artwork at 375, 834, 1024, 1280 and 1440px: body text and links are at least 4.5:1, and headings (large text) at least 3.6:1. The lockup's body is large text too (24px and up) and is at least 3.7:1.
 - **Without a logo,** the same background suits a report or campaign promo: a heading and an inverted TextLink with an arrow. On artwork with a `ratio`, copy without a logo stays in the left part of the card (up to 800px, and no more than 55% of the screen), clear of the artwork's lighter right side.
 
 **Character counts (from Figma)**
@@ -102,7 +104,8 @@ Where the Figma frames disagree, one value is used:
 - The tablet frames squeeze the media to a sliver; here copy and media share the row 60/40.
 - The Threat Research Unit frames are drawn edge to edge; here they sit in the same rounded card as the other photo heroes, as wide as the content column.
 - The TRU mobile frames show the body both indented under the heading and full width; here it runs full width, for longer lines and so it stays clear of the network.
+- The TRU lockup frame (Frame 2) sets the heading and body in one typeface; here the heading uses the heading font and the body the body font, as in every hero.
 - The TRU report frame sets its heading in all caps; here it is Title Case, as the Content guide asks for headings.
-- The large-logo TRU frame (Desktop-2) is drawn on a version of the artwork with vertical lines; that file wasn't supplied, so both placements use the horizontal-line artwork.
+- The large-logo TRU frame (Desktop-2) is drawn on a version of the artwork with vertical lines; that file wasn't supplied, so every placement uses the horizontal-line artwork.
 
 - **Banner:** the form can open with a banner (`form.banner`): a photo, a headline on a color, a headline with an image, or a headline over a photo. See Form for the variants.

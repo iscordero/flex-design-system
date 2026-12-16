@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Heroes and headers" height=10894 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), with a lead form; then mobile." -->
+<!-- @dsCard group="Page modules · Heroes and headers" height=11529 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), with a lead form; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -37,6 +37,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Center-aligned on a photo'), hero({layout: 'center', size: 'rg', background: {src: BUILDING}, actions: onPhoto()}),
   cap('Left-aligned on a video (placeholder)'), hero({size: 'rg', background: {video: true}, actions: onPhoto()}),
   cap('Threat Research Unit · logo beside the heading'), tru(),
+  cap('Threat Research Unit · logo and name above the statement'), tru({logoPlacement: 'lockup'}),
   cap('Threat Research Unit · large logo beside the copy'), tru({logoPlacement: 'copy'}),
   cap('Threat Research Unit · no logo, with a link'), truReport(),
   cap('Split media with the background visual'), hero({media: {}, visual: STAR}),

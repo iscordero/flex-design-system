@@ -1254,6 +1254,16 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero__copy--logo-copy .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
 .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
 .q-hero__copy--logo-copy .q-hero__body { font-size: 18px; }
+/* Lockup: a smaller mark (88px) with the heading beside it, 20px apart, both above the body, which starts under the mark (24px below it).
+   The heading and body are the same size, 32px (the quote-lg size); the body is the statement, up to 600px wide.
+   On smaller desktops the type (down to 24px) and the body (42% of the screen) scale with the screen, clear of the artwork's graphic. */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo-lockup { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-lg); }
+.q-hero__copy--logo-lockup .q-hero__logo { width: 88px; }
+.q-hero__copy--logo-lockup .q-hero__words { display: contents; }
+.q-hero__copy--logo-lockup .q-hero__head { grid-column: 2; }
+.q-hero__copy--logo-lockup .q-hero__body, .q-hero__copy--logo-lockup .q-hero__actions { grid-column: 1 / -1; }
+.q-hero .q-hero__copy--logo-lockup .q-hero__title { font-weight: 600; font-size: clamp(24px, 2.25cqw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
+.q-hero .q-hero__copy--logo-lockup .q-hero__body { margin-top: var(--spacing-xl); max-width: min(600px, 42cqw); font-size: clamp(24px, 2.25cqw, 32px); }
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1293,6 +1303,8 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo-heading .q-hero__body { max-width: 440px; }
   .q-hero__copy--logo-copy .q-hero__logo { width: 144px; }
   .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 5.6cqw, 56px); }
+  .q-hero__copy--logo-lockup .q-hero__logo { width: 72px; }
+  .q-hero .q-hero__copy--logo-lockup .q-hero__body { max-width: 440px; }
   .q-gc__row { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .q-gc__row > * { flex: none; }
   .q-gc__row .q-gc__media { order: -1; }
@@ -1342,6 +1354,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo .q-hero__head { grid-column: 2; }
   .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
   .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
+  .q-hero .q-hero__copy--logo-lockup .q-hero__body { margin-top: var(--spacing-rg); max-width: none; font-size: 18px; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }
