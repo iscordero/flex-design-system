@@ -1703,14 +1703,30 @@
   function prefersStill() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   /* Hero — the top-of-page module. layout: 'split' (copy + media) | 'left' | 'center' | 'form'; size 'lg' (Impact) | 'rg' (Standard).
-     background { src, tone, video, contained } puts the copy on a photo or video instead. */
+     background { src, tone, video, contained, overlay, ratio, inset, position } puts the copy on a photo, video or artwork instead.
+     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default) or beside the whole copy ('copy'). */
   function Hero(p) {
     var form = p.form, media = p.media, bg = p.background;
     if (typeof bg === 'string') bg = { src: bg };
     if (!bg && p.image) bg = { src: p.image, tone: p.tone === 'light' ? 'light' : 'dark' };
     var layout = p.layout || (form ? 'form' : media ? 'split' : (p.align === 'center' ? 'center' : 'left'));
+    if (bg && layout !== 'center') layout = 'left';
     var size = p.size === 'rg' ? 'rg' : 'lg';
-    var copy = h('div', { className: 'q-copy q-hero__copy' }, copyParts(p, 1));
+    var logo = bg && layout === 'left' && p.logo ? p.logo : null;
+    var copy;
+    if (logo) {
+      /* The mark and the copy: eyebrow and heading together beside the mark, then the body and actions lined up under the heading.
+         With logoPlacement 'copy' the mark stands beside all of it; phones always put it beside the heading. The title, body and
+         actions also get Hero classes, so this layout is styled without touching the shared copy classes. */
+      var parts = copyParts(p, 1).map(function (el, i) {
+        return el && i ? React.cloneElement(el, { className: el.props.className + ' q-hero__' + ['', 'title', 'body', 'actions'][i] }) : el;
+      }), lo = typeof logo === 'string' ? { src: logo } : logo;
+      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' ? 'copy' : 'heading')) },
+        h('div', { className: 'q-hero__logo' }, React.isValidElement(lo) ? lo : h('img', { src: lo.src, alt: lo.alt || '' })),
+        h('div', { className: 'q-hero__words' },
+          parts[0] || parts[1] ? h('div', { className: 'q-hero__head' }, parts[0], parts[1]) : null,
+          parts[2], parts[3]));
+    } else copy = h('div', { className: 'q-copy q-hero__copy' }, copyParts(p, 1));
     var inner = copy, mod = null;
     function visualNode() { return h('div', { className: 'q-hero__visual', 'aria-hidden': 'true' }, typeof p.visual === 'string' ? h('img', { src: p.visual, alt: '' }) : p.visual); }
     /* visual: the decorative graphic from the Lead Form hero, here behind the media (split) or filling the right side (text only, left). */
@@ -1720,11 +1736,20 @@
       /* Photo and video heroes sit in a card as wide as the content column (up to 1440px), lined up with the Nav. contained: false gives the older card inset 16px from the window. */
       var contained = bg.contained != null ? !!bg.contained : true;
       mod = cx('q-hero--bg', contained ? 'q-hero--contained' : 'q-hero--bleed');
-      if (layout !== 'center') layout = 'left';
-      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty') },
-        typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
-          : (bg.src ? h('img', { className: 'q-hero__bgmedia', src: bg.src, alt: bg.alt || '' }) : null),
-        h('div', { className: 'q-hero__shade', 'aria-hidden': 'true' }),
+      /* overlay: false leaves artwork made for white copy as it is (on phones a soft blue fade still sits behind white copy).
+         ratio keeps the card at least the artwork's shape above mobile, the copy a little above the middle (on phones the card
+         is 3:4, the copy at the top and the artwork below it); inset moves the copy
+         in from the card's left edge above mobile, to clear a shape in the artwork; position picks the part of the picture that stays
+         in view when the card crops it (with ratio: on phones; tablets keep the artwork's left side, beside the copy). */
+      var ratio = bg.ratio > 0 ? bg.ratio : null, pos = bg.position ? { '--q-hero-pos': String(bg.position) } : undefined;
+      var pstyle = ratio || bg.inset ? {} : undefined;
+      if (ratio) pstyle['--q-hero-ratio'] = String(ratio);
+      if (bg.inset) pstyle['--q-hero-inset'] = String(bg.inset);
+      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty', ratio && 'q-hero__panel--ratio', bg.inset && 'q-hero__panel--inset'),
+          style: pstyle },
+        typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, style: pos, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
+          : (bg.src ? h('img', { className: 'q-hero__bgmedia', src: bg.src, alt: bg.alt || '', style: pos }) : null),
+        h('div', { className: cx('q-hero__shade', bg.overlay === false && 'q-hero__shade--none'), 'aria-hidden': 'true' }),
         h('div', { className: 'q-hero__panelin' }, copy));
     } else if (layout === 'split') {
       inner = h('div', { className: 'q-hero__row' }, copy, h('div', { className: 'q-hero__media' }, deco ? visualNode() : null, mediaOf(media)));

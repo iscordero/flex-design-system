@@ -3,7 +3,7 @@
 
 The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a display heading, a short paragraph and up to two actions, on its own, beside media, over a photo or video, or beside a lead form.
 
-**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo or video behind the copy), or `form` (a Form) with an optional `visual`.
+**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy) with an optional `logo`, or `form` (a Form) with an optional `visual`.
 
 | Figma name | Props | Use it for |
 |---|---|---|
@@ -13,6 +13,8 @@ The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a d
 | Left-Aligned Image Background Hero | `layout="left"`, `background={{ src }}` | The same, over a photo on a rounded card as wide as the content column |
 | Center-Aligned Image Background Hero | `layout="center"`, `background={{ src }}` | The same, on a contained photo card |
 | … Animation / Video | `background={{ video, src }}` (src is the poster) | A looping, silent background video |
+| Threat Research Unit hero | `layout="left"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` | The Qualys Threat Research Unit pages: the TRU mark beside the heading, on the TRU artwork |
+| Threat Research Unit hero, large logo | the same with `logoPlacement="copy"` | The same, with a larger mark beside the whole copy |
 | Lead Form Hero | `layout="form"`, `form={{ … }}`, `visual` | Competitive and campaign pages that open with a sign-up |
 | Hero with background visual | `layout="split"` or `"left"`, `visual` | Campaign and product launch pages that want the Lead Form hero's look without a form |
 
@@ -53,6 +55,27 @@ A decorative graphic behind the hero's content: the wireframe star from the Lead
 - **Accessibility:** decoration only. It is `aria-hidden`, its image has empty `alt`, and it takes no pointer events, so it can't be clicked or focused.
 - **Use it once per page,** in the hero. Don't add it to other sections, and don't place text, buttons or badges over it.
 
+**Threat Research Unit (logo and artwork)**
+
+The hero for the Qualys Threat Research Unit (TRU) pages: white copy on the TRU artwork (`hero-bg-tru.webp` in Images, a blue sphere with a network of nodes on the right), with the TRU mark (`qualys-tru-mark.png` in Logos) beside the copy. It is the left-aligned hero on a background, with these options:
+
+```js
+h(Hero, { size: 'rg', logo: TRU_MARK, title: 'Qualys Threat Research Unit', body: …,
+  background: { src: TRU_ART, overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%' } })
+```
+
+- **`background.overlay: false`:** no dark overlay; the artwork is already made for white copy. On phones a soft fade of Blue Gradient end (`blue-gradient-end` at 60%) still sits behind the copy, gone by 58% of the card's height, because the phone crop puts the artwork's lighter part there.
+- **`background.ratio`:** the artwork's width ÷ height (2000 / 736). Above mobile the card is at least that shape, so the artwork shows whole, and the copy sits a little above the middle (56px above, 100px below). If the copy needs more room the card grows, and the artwork's left side stays in view.
+- **`background.inset`:** the copy starts this far in from the card's left edge above mobile (12% for the TRU artwork, inside the sphere; never less than 36px).
+- **`background.position`:** the part of the artwork kept in view on phones (80% 50% for TRU, so the network shows under the copy).
+- **`logo`:** an image address, `{ src, alt }`, or your own node. Its `alt` is empty by default: the heading already names the unit. It works on left-aligned heroes on a background and is ignored elsewhere.
+- **Logo beside the heading** (`logoPlacement: 'heading'`, default): the mark is 120px wide, 36px (`spacing-3xl`) from the heading, which is centered on it. The body (paragraph-lg, 24px) and actions line up under the heading. The body is up to 480px, a third of the screen on smaller desktops, so it stops short of the network.
+- **Large logo beside the copy** (`logoPlacement: 'copy'`): the mark is 200px wide, 56px (`spacing-5xl`) from a copy column of up to 440px that is centered on it; the body is paragraph-md (18px). On smaller desktops the mark (down to 144px), the column (30% of the screen) and the heading (down to 36px) scale with the screen.
+- **Tablet (768–1023px):** the mark is 96px (beside the heading) or 144px (beside the copy, with a 320px column, 36px from the mark). The artwork's left side stays in view, so the network sits at the right edge, clear of the copy.
+- **Mobile (under 768px):** the card is 3:4 (taller if the copy needs it), with the copy at the top and the artwork below it. Both placements put a 72px mark beside the heading (24px, two lines), 16px apart; the body (18px) and actions run the full width under them.
+- **Contrast:** checked against the artwork at 375, 834, 1024, 1280 and 1440px: body text and links are at least 4.5:1, and headings (large text) at least 3.6:1.
+- **Without a logo,** the same background suits a report or campaign promo: a heading and an inverted TextLink with an arrow. On artwork with a `ratio`, copy without a logo stays in the left part of the card (up to 800px, and no more than 55% of the screen), clear of the artwork's lighter right side.
+
 **Character counts (from Figma)**
 
 | Layout | Headline | Body |
@@ -77,5 +100,9 @@ Where the Figma frames disagree, one value is used:
 - In the Lead Form hero the star visual is drawn on top of the form; here it sits behind, so the form stays usable.
 - The mobile Standard split hero is drawn with a 32px heading; every mobile hero uses 36px.
 - The tablet frames squeeze the media to a sliver; here copy and media share the row 60/40.
+- The Threat Research Unit frames are drawn edge to edge; here they sit in the same rounded card as the other photo heroes, as wide as the content column.
+- The TRU mobile frames show the body both indented under the heading and full width; here it runs full width, for longer lines and so it stays clear of the network.
+- The TRU report frame sets its heading in all caps; here it is Title Case, as the Content guide asks for headings.
+- The large-logo TRU frame (Desktop-2) is drawn on a version of the artwork with vertical lines; that file wasn't supplied, so both placements use the horizontal-line artwork.
 
 - **Banner:** the form can open with a banner (`form.banner`): a photo, a headline on a color, a headline with an image, or a headline over a photo. See Form for the variants.

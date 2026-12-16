@@ -844,6 +844,14 @@ export interface HeroBackground {
   tone?: 'dark' | 'light';
   /** true (default): a card as wide as the content column (up to 1440px), lined up with the Nav. false: a card inset 16px from the window */
   contained?: boolean;
+  /** false: no overlay, for artwork already made for white copy (the Threat Research Unit background). Phones still get a soft blue fade behind the copy */
+  overlay?: boolean;
+  /** the artwork's width ÷ height (e.g. 2000 / 736): above mobile the card is at least that shape, so the artwork shows whole, with the copy a little above the middle. Phones get a 3:4 card with the copy at the top and the artwork below it */
+  ratio?: number;
+  /** left-aligned copy only: how far in from the card's left edge the copy starts above mobile, as a CSS length or percentage of the card (e.g. '12%'), to clear a shape in the artwork. Never less than 36px */
+  inset?: string;
+  /** CSS object-position: the part of the picture kept in view when the card crops it (e.g. '80% 50%'). With ratio it applies on phones; wider screens keep the artwork's left side */
+  position?: string;
 }
 export interface HeroProps extends ModuleCopy {
   /** default: 'form' with form, 'split' with media, else 'left' */
@@ -858,6 +866,10 @@ export interface HeroProps extends ModuleCopy {
   form?: FormProps | React.ReactElement;
   /** the decorative graphic (the star, assets/Images/visual-star.svg): behind the form (layout "form"), behind the media (layout "split"), or filling the right side (layout "left"). Ignored with a background photo or video and with layout "center" */
   visual?: string | React.ReactNode;
+  /** a logo mark beside the copy (the Threat Research Unit mark, assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it */
+  logo?: string | { src: string; alt?: string } | React.ReactElement;
+  /** 'heading' (default): the mark (120px) beside the heading, the body and actions lined up under the heading. 'copy': a larger mark (200px) beside the whole copy. Phones always put a 72px mark beside the heading */
+  logoPlacement?: 'heading' | 'copy';
   /** older name for body */
   subtitle?: React.ReactNode;
   id?: string;

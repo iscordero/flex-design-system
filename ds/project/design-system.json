@@ -494,6 +494,12 @@
           "name": "product-identity-dashboard.webp",
           "size": 83922,
           "type": "image/webp"
+        },
+        "hero-bg-tru.webp": {
+          "blob": "c6efcd83a27b84d5f015ae91f40604d5",
+          "name": "hero-bg-tru.webp",
+          "size": 25592,
+          "type": "image/webp"
         }
       },
       "name": "Images",
@@ -504,7 +510,8 @@
         "hero-bg-office.jpg",
         "header-capitol.jpg",
         "visual-star.svg",
-        "product-identity-dashboard.webp"
+        "product-identity-dashboard.webp",
+        "hero-bg-tru.webp"
       ],
       "tile": "l"
     },
@@ -527,13 +534,20 @@
           "name": "qualys-shield.svg",
           "size": 1046,
           "type": "image/svg+xml"
+        },
+        "qualys-tru-mark.png": {
+          "blob": "b0a96c1e6103b8fd07794e2098a76126",
+          "name": "qualys-tru-mark.png",
+          "size": 69091,
+          "type": "image/png"
         }
       },
       "name": "Logos",
       "order": [
         "qualys-logo-full-rgb.svg",
         "qualys-logo-reversed.svg",
-        "qualys-shield.svg"
+        "qualys-shield.svg",
+        "qualys-tru-mark.png"
       ],
       "tile": "l"
     },

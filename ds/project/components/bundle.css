@@ -1206,7 +1206,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 /* Image or video background: radius-lg; black 50% under white copy, or white 25% under dark copy */
 .q-hero__panel { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-neutral-600); color: var(--text-inverted); }
 .q-hero__panel--empty { background: var(--asphalt); }
-.q-hero__bgmedia { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.q-hero__bgmedia { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--q-hero-pos, 50% 50%); }
 .q-hero__shade { position: absolute; inset: 0; background: var(--overlay-dark); }
 .q-hero__panel--empty .q-hero__shade { display: none; }
 .q-hero__panel--light { background: var(--surface-neutral-300); color: var(--text-primary); }
@@ -1227,6 +1227,33 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero--contained.q-hero--left .q-hero__panelin { padding: var(--spacing-5xl) var(--spacing-3xl); }
 .q-hero--contained.q-hero--left .q-hero__copy { max-width: min(800px, var(--copy-max)); }
 .q-hero--bleed.q-hero--center .q-hero__copy { max-width: var(--copy-max); }
+/* Artwork at its own shape (background.ratio): above mobile the card is at least that shape, so the artwork shows whole, and the copy is centered top to bottom.
+   background.inset moves the copy in from the card's left edge (never less than 36px), to clear a shape in the artwork. */
+.q-hero__panel--ratio { display: flex; flex-direction: column; justify-content: center; overflow: clip; aspect-ratio: var(--q-hero-ratio); } /* clip, not hidden: a hidden overflow would stop the card growing when the copy needs more room */
+.q-hero--bg .q-hero__panel--ratio .q-hero__panelin { padding-bottom: var(--spacing-6xl); } /* 100px below and 56px above: the copy sits a little above the middle */
+.q-hero__panel--ratio .q-hero__bgmedia { object-position: 0% 50%; }
+/* overlay: false — artwork made for white copy shows as it is */
+.q-hero--bg .q-hero__panel .q-hero__shade.q-hero__shade--none { background: none; } /* when the copy makes the card taller than the artwork, the artwork's left side, behind the copy, stays in view */
+.q-hero--left .q-hero__panel--inset .q-hero__panelin { padding-left: max(var(--spacing-3xl), var(--q-hero-inset)); }
+/* On artwork, copy without a logo stays in the left part of the card (55% of the screen at most), clear of the artwork's lighter right side */
+.q-hero--bg .q-hero__panel--ratio .q-hero__copy { max-width: min(800px, 55cqw); }
+/* Logo beside the copy (the Threat Research Unit heroes): the mark and the copy share a grid, the copy column never wider than copy-max */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo { display: grid; grid-template-columns: auto minmax(0, var(--copy-max)); justify-content: start; align-items: center; max-width: none; }
+.q-hero__logo { min-width: 0; }
+.q-hero__logo > img, .q-hero__logo > svg { display: block; width: 100%; height: auto; }
+/* Beside the heading: the mark 120px wide, 36px from the heading, which is centered on it; the body and actions line up under the heading.
+   The body is up to 480px, a third of the screen on smaller desktops, so it stops short of the artwork's graphic. */
+.q-hero__copy--logo-heading { column-gap: var(--spacing-3xl); }
+.q-hero__copy--logo-heading .q-hero__logo { width: 120px; }
+.q-hero__copy--logo-heading .q-hero__words { display: contents; }
+.q-hero__copy--logo-heading .q-hero__head, .q-hero__copy--logo-heading .q-hero__body, .q-hero__copy--logo-heading .q-hero__actions { grid-column: 2; }
+.q-hero__copy--logo-heading .q-hero__body { max-width: min(480px, 33cqw); }
+/* Beside the copy: the mark 200px wide, 56px from a copy column of up to 440px that is centered on it; the body in paragraph-md (18px).
+   On smaller desktops the mark (down to 144px), the column (30% of the screen) and the heading (down to 36px) scale with the screen. */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo-copy { grid-template-columns: auto minmax(0, min(440px, 30cqw)); column-gap: var(--spacing-5xl); }
+.q-hero__copy--logo-copy .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
+.q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
+.q-hero__copy--logo-copy .q-hero__body { font-size: 18px; }
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1261,6 +1288,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__row { gap: var(--spacing-3xl); }
   .q-hero--form .q-hero__row { flex-direction: column; align-items: stretch; gap: var(--spacing-xl); }
   .q-hero--form .q-hero__copy, .q-hero--form .q-hero__form { flex: none; }
+  .q-hero__copy--logo-heading .q-hero__logo { width: 96px; }
+  .q-hero--bg .q-hero__copy.q-hero__copy--logo-copy { grid-template-columns: auto minmax(0, 320px); column-gap: var(--spacing-3xl); }
+  .q-hero__copy--logo-heading .q-hero__body { max-width: 440px; }
+  .q-hero__copy--logo-copy .q-hero__logo { width: 144px; }
+  .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 5.6cqw, 56px); }
   .q-gc__row { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .q-gc__row > * { flex: none; }
   .q-gc__row .q-gc__media { order: -1; }
@@ -1295,6 +1327,21 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero--bg.q-hero--center .q-copy__actions { align-items: center; }
   .q-hero--bg .q-copy__actions .q-btn { width: auto; }
   .q-hero--bg .q-copy__actions .q-textlink { align-self: auto; margin: 0; }
+  /* Phones: artwork with a ratio gets a 3:4 card (taller if the copy needs it), the copy at the top and the artwork below it.
+     The mark (72px) always sits beside the heading (24px); the body and actions run the full width under them. */
+  .q-hero__panel--ratio { justify-content: flex-start; aspect-ratio: 3 / 4; }
+  .q-hero--bg .q-hero__panel--ratio .q-hero__copy { max-width: none; }
+  .q-hero__panel--ratio .q-hero__bgmedia { object-position: var(--q-hero-pos, 50% 50%); }
+  .q-hero--bg .q-hero__panel--ratio .q-hero__panelin { padding-bottom: var(--spacing-xl-static); }
+  /* Phones crop the artwork, so lighter parts can land behind the copy: with no overlay, a Blue Gradient end fade (60%) runs down behind white copy and is gone by 58% of the card */
+  .q-hero--bg .q-hero__panel--dark .q-hero__shade.q-hero__shade--none { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-gradient-end) 60%, transparent) 0%, color-mix(in srgb, var(--blue-gradient-end) 60%, transparent) 45%, transparent 58%); }
+  .q-hero--left .q-hero__panel--inset .q-hero__panelin { padding-left: var(--spacing-lg); }
+  .q-hero--bg .q-hero__copy.q-hero__copy--logo { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-rg); }
+  .q-hero__copy--logo .q-hero__logo { width: 72px; }
+  .q-hero__copy--logo .q-hero__words { display: contents; }
+  .q-hero__copy--logo .q-hero__head { grid-column: 2; }
+  .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
+  .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }

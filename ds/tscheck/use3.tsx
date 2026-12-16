@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { SpeakerList, FeatureList, AppGrid, EventBanner, StatCard, Stats, Carousel, Form, HoverCard, FeatureMatrix, DetailComparison, MarketingTable, TextLink, Hyperlink, Tag, Flag, Marker, Tabs, TabModule, DrawerCard, LogoHierarchy, Avatar } from './qualys';
+import { SpeakerList, FeatureList, AppGrid, EventBanner, StatCard, Stats, Carousel, Form, HoverCard, FeatureMatrix, DetailComparison, MarketingTable, TextLink, Hyperlink, Tag, Flag, Marker, Tabs, TabModule, DrawerCard, LogoHierarchy, Avatar, Hero } from './qualys';
 export const a = <HoverCard kind="profile" name="Jordan Rivera" designation="Director" link={{ href: '#' }}><Avatar /></HoverCard>;
 export const b = <HoverCard kind="logo" logo="x.svg" title="Partner" body="Text" link={{ label: 'View', href: '#' }} inline />;
 export const d = <FeatureMatrix columns={[{ id: 'q', name: 'Qualys' }, 'Other']} sections={[{ title: 'S', open: true, rows: [['A', 1, 0], { label: 'B', values: [true, false] }] }]} />;
@@ -18,3 +18,5 @@ export const h2 = [<SpeakerList speakers={[{ name: 'A', role: 'B', image: 'a.jpg
 import { Media, Button, Icon, GeneralContent } from './qualys';
 export const media = [<Media src="a.png" alt="A dashboard" fit="width" />, <Media video="v.mp4" poster="p.jpg" playLabel="Play the product tour" />,
   <Button iconLeft="play">Watch Video</Button>, <Icon name="play" />, <GeneralContent title="T" media={{ src: 'a.png', alt: '', fit: 'width' }} />];
+export const tru = [<Hero size="rg" title="T" body="B" logo="m.png" background={{ src: 'a.webp', overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%' }} />,
+  <Hero title="T" logo={{ src: 'm.png', alt: '' }} logoPlacement="copy" background="a.jpg" />];

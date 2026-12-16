@@ -1410,7 +1410,7 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 /* Image or video background: radius-lg; black 50% under white copy, or white 25% under dark copy */
 .q-hero__panel { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface-neutral-600); color: var(--text-inverted); }
 .q-hero__panel--empty { background: var(--asphalt); }
-.q-hero__bgmedia { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.q-hero__bgmedia { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--q-hero-pos, 50% 50%); }
 .q-hero__shade { position: absolute; inset: 0; background: var(--overlay-dark); }
 .q-hero__panel--empty .q-hero__shade { display: none; }
 .q-hero__panel--light { background: var(--surface-neutral-300); color: var(--text-primary); }
@@ -1431,6 +1431,33 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero--contained.q-hero--left .q-hero__panelin { padding: var(--spacing-5xl) var(--spacing-3xl); }
 .q-hero--contained.q-hero--left .q-hero__copy { max-width: min(800px, var(--copy-max)); }
 .q-hero--bleed.q-hero--center .q-hero__copy { max-width: var(--copy-max); }
+/* Artwork at its own shape (background.ratio): above mobile the card is at least that shape, so the artwork shows whole, and the copy is centered top to bottom.
+   background.inset moves the copy in from the card's left edge (never less than 36px), to clear a shape in the artwork. */
+.q-hero__panel--ratio { display: flex; flex-direction: column; justify-content: center; overflow: clip; aspect-ratio: var(--q-hero-ratio); } /* clip, not hidden: a hidden overflow would stop the card growing when the copy needs more room */
+.q-hero--bg .q-hero__panel--ratio .q-hero__panelin { padding-bottom: var(--spacing-6xl); } /* 100px below and 56px above: the copy sits a little above the middle */
+.q-hero__panel--ratio .q-hero__bgmedia { object-position: 0% 50%; }
+/* overlay: false — artwork made for white copy shows as it is */
+.q-hero--bg .q-hero__panel .q-hero__shade.q-hero__shade--none { background: none; } /* when the copy makes the card taller than the artwork, the artwork's left side, behind the copy, stays in view */
+.q-hero--left .q-hero__panel--inset .q-hero__panelin { padding-left: max(var(--spacing-3xl), var(--q-hero-inset)); }
+/* On artwork, copy without a logo stays in the left part of the card (55% of the screen at most), clear of the artwork's lighter right side */
+.q-hero--bg .q-hero__panel--ratio .q-hero__copy { max-width: min(800px, 55cqw); }
+/* Logo beside the copy (the Threat Research Unit heroes): the mark and the copy share a grid, the copy column never wider than copy-max */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo { display: grid; grid-template-columns: auto minmax(0, var(--copy-max)); justify-content: start; align-items: center; max-width: none; }
+.q-hero__logo { min-width: 0; }
+.q-hero__logo > img, .q-hero__logo > svg { display: block; width: 100%; height: auto; }
+/* Beside the heading: the mark 120px wide, 36px from the heading, which is centered on it; the body and actions line up under the heading.
+   The body is up to 480px, a third of the screen on smaller desktops, so it stops short of the artwork's graphic. */
+.q-hero__copy--logo-heading { column-gap: var(--spacing-3xl); }
+.q-hero__copy--logo-heading .q-hero__logo { width: 120px; }
+.q-hero__copy--logo-heading .q-hero__words { display: contents; }
+.q-hero__copy--logo-heading .q-hero__head, .q-hero__copy--logo-heading .q-hero__body, .q-hero__copy--logo-heading .q-hero__actions { grid-column: 2; }
+.q-hero__copy--logo-heading .q-hero__body { max-width: min(480px, 33cqw); }
+/* Beside the copy: the mark 200px wide, 56px from a copy column of up to 440px that is centered on it; the body in paragraph-md (18px).
+   On smaller desktops the mark (down to 144px), the column (30% of the screen) and the heading (down to 36px) scale with the screen. */
+.q-hero--bg .q-hero__copy.q-hero__copy--logo-copy { grid-template-columns: auto minmax(0, min(440px, 30cqw)); column-gap: var(--spacing-5xl); }
+.q-hero__copy--logo-copy .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
+.q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
+.q-hero__copy--logo-copy .q-hero__body { font-size: 18px; }
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1465,6 +1492,11 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__row { gap: var(--spacing-3xl); }
   .q-hero--form .q-hero__row { flex-direction: column; align-items: stretch; gap: var(--spacing-xl); }
   .q-hero--form .q-hero__copy, .q-hero--form .q-hero__form { flex: none; }
+  .q-hero__copy--logo-heading .q-hero__logo { width: 96px; }
+  .q-hero--bg .q-hero__copy.q-hero__copy--logo-copy { grid-template-columns: auto minmax(0, 320px); column-gap: var(--spacing-3xl); }
+  .q-hero__copy--logo-heading .q-hero__body { max-width: 440px; }
+  .q-hero__copy--logo-copy .q-hero__logo { width: 144px; }
+  .q-hero .q-hero__copy--logo-copy .q-hero__title { font-size: clamp(36px, 5.6cqw, 56px); }
   .q-gc__row { flex-direction: column; align-items: stretch; gap: var(--spacing-lg); }
   .q-gc__row > * { flex: none; }
   .q-gc__row .q-gc__media { order: -1; }
@@ -1499,6 +1531,21 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero--bg.q-hero--center .q-copy__actions { align-items: center; }
   .q-hero--bg .q-copy__actions .q-btn { width: auto; }
   .q-hero--bg .q-copy__actions .q-textlink { align-self: auto; margin: 0; }
+  /* Phones: artwork with a ratio gets a 3:4 card (taller if the copy needs it), the copy at the top and the artwork below it.
+     The mark (72px) always sits beside the heading (24px); the body and actions run the full width under them. */
+  .q-hero__panel--ratio { justify-content: flex-start; aspect-ratio: 3 / 4; }
+  .q-hero--bg .q-hero__panel--ratio .q-hero__copy { max-width: none; }
+  .q-hero__panel--ratio .q-hero__bgmedia { object-position: var(--q-hero-pos, 50% 50%); }
+  .q-hero--bg .q-hero__panel--ratio .q-hero__panelin { padding-bottom: var(--spacing-xl-static); }
+  /* Phones crop the artwork, so lighter parts can land behind the copy: with no overlay, a Blue Gradient end fade (60%) runs down behind white copy and is gone by 58% of the card */
+  .q-hero--bg .q-hero__panel--dark .q-hero__shade.q-hero__shade--none { background: linear-gradient(180deg, color-mix(in srgb, var(--blue-gradient-end) 60%, transparent) 0%, color-mix(in srgb, var(--blue-gradient-end) 60%, transparent) 45%, transparent 58%); }
+  .q-hero--left .q-hero__panel--inset .q-hero__panelin { padding-left: var(--spacing-lg); }
+  .q-hero--bg .q-hero__copy.q-hero__copy--logo { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--spacing-rg); }
+  .q-hero__copy--logo .q-hero__logo { width: 72px; }
+  .q-hero__copy--logo .q-hero__words { display: contents; }
+  .q-hero__copy--logo .q-hero__head { grid-column: 2; }
+  .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
+  .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }
@@ -4631,14 +4678,30 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   function prefersStill() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   /* Hero — the top-of-page module. layout: 'split' (copy + media) | 'left' | 'center' | 'form'; size 'lg' (Impact) | 'rg' (Standard).
-     background { src, tone, video, contained } puts the copy on a photo or video instead. */
+     background { src, tone, video, contained, overlay, ratio, inset, position } puts the copy on a photo, video or artwork instead.
+     logo (left-aligned, on a background): a mark beside the heading (logoPlacement 'heading', default) or beside the whole copy ('copy'). */
   function Hero(p) {
     var form = p.form, media = p.media, bg = p.background;
     if (typeof bg === 'string') bg = { src: bg };
     if (!bg && p.image) bg = { src: p.image, tone: p.tone === 'light' ? 'light' : 'dark' };
     var layout = p.layout || (form ? 'form' : media ? 'split' : (p.align === 'center' ? 'center' : 'left'));
+    if (bg && layout !== 'center') layout = 'left';
     var size = p.size === 'rg' ? 'rg' : 'lg';
-    var copy = h('div', { className: 'q-copy q-hero__copy' }, copyParts(p, 1));
+    var logo = bg && layout === 'left' && p.logo ? p.logo : null;
+    var copy;
+    if (logo) {
+      /* The mark and the copy: eyebrow and heading together beside the mark, then the body and actions lined up under the heading.
+         With logoPlacement 'copy' the mark stands beside all of it; phones always put it beside the heading. The title, body and
+         actions also get Hero classes, so this layout is styled without touching the shared copy classes. */
+      var parts = copyParts(p, 1).map(function (el, i) {
+        return el && i ? React.cloneElement(el, { className: el.props.className + ' q-hero__' + ['', 'title', 'body', 'actions'][i] }) : el;
+      }), lo = typeof logo === 'string' ? { src: logo } : logo;
+      copy = h('div', { className: cx('q-copy', 'q-hero__copy', 'q-hero__copy--logo', 'q-hero__copy--logo-' + (p.logoPlacement === 'copy' ? 'copy' : 'heading')) },
+        h('div', { className: 'q-hero__logo' }, React.isValidElement(lo) ? lo : h('img', { src: lo.src, alt: lo.alt || '' })),
+        h('div', { className: 'q-hero__words' },
+          parts[0] || parts[1] ? h('div', { className: 'q-hero__head' }, parts[0], parts[1]) : null,
+          parts[2], parts[3]));
+    } else copy = h('div', { className: 'q-copy q-hero__copy' }, copyParts(p, 1));
     var inner = copy, mod = null;
     function visualNode() { return h('div', { className: 'q-hero__visual', 'aria-hidden': 'true' }, typeof p.visual === 'string' ? h('img', { src: p.visual, alt: '' }) : p.visual); }
     /* visual: the decorative graphic from the Lead Form hero, here behind the media (split) or filling the right side (text only, left). */
@@ -4648,11 +4711,20 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       /* Photo and video heroes sit in a card as wide as the content column (up to 1440px), lined up with the Nav. contained: false gives the older card inset 16px from the window. */
       var contained = bg.contained != null ? !!bg.contained : true;
       mod = cx('q-hero--bg', contained ? 'q-hero--contained' : 'q-hero--bleed');
-      if (layout !== 'center') layout = 'left';
-      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty') },
-        typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
-          : (bg.src ? h('img', { className: 'q-hero__bgmedia', src: bg.src, alt: bg.alt || '' }) : null),
-        h('div', { className: 'q-hero__shade', 'aria-hidden': 'true' }),
+      /* overlay: false leaves artwork made for white copy as it is (on phones a soft blue fade still sits behind white copy).
+         ratio keeps the card at least the artwork's shape above mobile, the copy a little above the middle (on phones the card
+         is 3:4, the copy at the top and the artwork below it); inset moves the copy
+         in from the card's left edge above mobile, to clear a shape in the artwork; position picks the part of the picture that stays
+         in view when the card crops it (with ratio: on phones; tablets keep the artwork's left side, beside the copy). */
+      var ratio = bg.ratio > 0 ? bg.ratio : null, pos = bg.position ? { '--q-hero-pos': String(bg.position) } : undefined;
+      var pstyle = ratio || bg.inset ? {} : undefined;
+      if (ratio) pstyle['--q-hero-ratio'] = String(ratio);
+      if (bg.inset) pstyle['--q-hero-inset'] = String(bg.inset);
+      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty', ratio && 'q-hero__panel--ratio', bg.inset && 'q-hero__panel--inset'),
+          style: pstyle },
+        typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, style: pos, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
+          : (bg.src ? h('img', { className: 'q-hero__bgmedia', src: bg.src, alt: bg.alt || '', style: pos }) : null),
+        h('div', { className: cx('q-hero__shade', bg.overlay === false && 'q-hero__shade--none'), 'aria-hidden': 'true' }),
         h('div', { className: 'q-hero__panelin' }, copy));
     } else if (layout === 'split') {
       inner = h('div', { className: 'q-hero__row' }, copy, h('div', { className: 'q-hero__media' }, deco ? visualNode() : null, mediaOf(media)));
