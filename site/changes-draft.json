@@ -2,11 +2,11 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
+ "commits": 2,
  "base": "dbdacf27851b58d8cd6823c47266bd1565426f50",
  "pr": null,
  "items": [
@@ -19,7 +19,7 @@
     "props",
     "docs"
    ],
-   "weight": 101,
+   "weight": 73,
    "notes": [
     {
      "kind": "changed",
@@ -28,34 +28,30 @@
     },
     {
      "kind": "added",
-     "text": "Figma name: Threat Research Unit hero · Props: `layout=\"left\"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` · Use it for: The Qualys Threat Research Unit pages: the TRU mark beside the heading, on the TRU artwork"
+     "text": "Figma name: Threat Research Unit hero · Props: `layout=\"left\"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` · Use it for: The Qualys Threat Research Unit pages: a large TRU mark beside the copy, on the TRU artwork"
     },
     {
      "kind": "added",
-     "text": "Figma name: Threat Research Unit hero, large logo · Props: the same with `logoPlacement=\"copy\"` · Use it for: The same, with a larger mark beside the whole copy"
-    },
-    {
-     "kind": "added",
-     "text": "Figma name: Threat Research Unit hero, lockup · Props: the same with `logoPlacement=\"lockup\"` · Use it for: The same, with a smaller mark and the unit's name as a lockup above a large statement"
-    },
-    {
-     "kind": "added",
-     "text": "The hero for the Qualys Threat Research Unit (TRU) pages: white copy on the TRU artwork (`hero-bg-tru.webp` in Images, a blue sphere with a network of nodes on the right), with the TRU mark (`qualys-tru-mark.png` in Logos) beside the copy. It is the left-aligned hero on a background, with these options:"
+     "text": "The hero for the Qualys Threat Research Unit (TRU) pages: white copy on the TRU artwork (`hero-bg-tru.webp` in Images, a blue sphere with a network of nodes on the right), with a large TRU mark (`qualys-tru-mark.png` in Logos) beside the copy. It is the left-aligned hero on a background, with these options:"
     },
     {
      "kind": "added",
      "text": "**`background.overlay: false`:** no dark overlay; the artwork is already made for white copy. On phones a soft fade of Blue Gradient end (`blue-gradient-end` at 60%) still sits behind the copy, gone by 58% of the card's height, because the phone crop puts the artwork's lighter part there."
+    },
+    {
+     "kind": "added",
+     "text": "**`background.ratio`:** the artwork's width ÷ height (2000 / 736). Above mobile the card is at least that shape, so the artwork shows whole, and the copy sits a little above the middle (56px above, 100px below). If the copy needs more room the card grows, and the artwork's left side stays in view."
+    },
+    {
+     "kind": "added",
+     "text": "**`background.inset`:** the copy starts this far in from the card's left edge above mobile (12% for the TRU artwork, inside the sphere; never less than 36px)."
     }
    ],
-   "moreNotes": 16,
+   "moreNotes": 9,
    "propsAdded": [
     {
      "name": "logo",
-     "doc": "a logo mark beside the copy (the Threat Research Unit mark, assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it"
-    },
-    {
-     "name": "logoPlacement",
-     "doc": "'heading' (default): the mark (120px) beside the heading, the body and actions lined up under the heading. 'copy': a larger mark (200px) beside the whole copy. 'lockup': a smaller mark (88px) beside a heading the size of the body (32px), the body under both as the statement. Phones always put a 72px mark beside the heading"
+     "doc": "a large logo mark (200px) beside the whole copy, the Threat Research Unit hero (assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Phones put a 72px mark beside the heading. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it"
     }
    ]
   },
@@ -69,7 +65,7 @@
    "notes": [
     {
      "kind": "added",
-     "text": "The Threat Research Unit mark (`qualys-tru-mark.png`, a red maze-like pin) belongs to the TRU hero: beside a heading that names the unit, on the TRU artwork or another dark blue ground (Hero `logo`). Never redraw or recolor it."
+     "text": "The Threat Research Unit mark (`qualys-tru-mark.png`, a red maze-like pin) belongs to the TRU hero: beside the copy, whose heading names the unit, on the TRU artwork or another dark blue ground (Hero `logo`). Never redraw or recolor it."
     }
    ],
    "minor": true
@@ -112,22 +108,21 @@
  "shots": [
   {
    "name": "Hero",
-   "label": "Threat Research Unit · logo beside the heading",
+   "label": "Threat Research Unit · large logo beside the copy",
    "new": true,
    "after": "changes/draft/Hero-0-after.webp"
   },
   {
    "name": "Hero",
-   "label": "Threat Research Unit · logo and name above the statement",
+   "label": "Tablet · Threat Research Unit",
    "new": true,
    "after": "changes/draft/Hero-1-after.webp"
   },
   {
    "name": "Hero",
-   "label": "Threat Research Unit · large logo beside the copy",
-   "new": true,
-   "after": "changes/draft/Hero-2-after.webp",
-   "moreParts": 3
+   "label": "Mobile",
+   "before": "changes/draft/Hero-2-before.webp",
+   "after": "changes/draft/Hero-2-after.webp"
   }
  ],
  "v": 2,
@@ -135,6 +130,10 @@
   {
    "about": "Hero",
    "text": "Threat Research Unit hero variants were asked for, with the TRU logo on the TRU artwork (logo beside the heading, large logo beside the copy, and a version with no logo and a link)."
+  },
+  {
+   "about": "Hero",
+   "text": "The Threat Research Unit hero needs all four types from the Figma board; the lockup (Frame 2: small mark and name above a large statement) was missing."
   },
   {
    "about": "hero-bg-tru.webp",

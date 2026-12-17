@@ -110,7 +110,7 @@ Use the full-color logo (`qualys-logo-full-rgb.svg`: Qualys Red shield, charcoal
 
 The shield alone (`qualys-shield.svg`) is for square or tight spaces. Never redraw, recolor or re-letter the mark.
 
-The Threat Research Unit mark (`qualys-tru-mark.png`, a red maze-like pin) belongs to the TRU hero: beside a heading that names the unit, on the TRU artwork or another dark blue ground (Hero `logo`). Never redraw or recolor it.
+The Threat Research Unit mark (`qualys-tru-mark.png`, a red maze-like pin) belongs to the TRU hero: beside the copy, whose heading names the unit, on the TRU artwork or another dark blue ground (Hero `logo`). Never redraw or recolor it.
 
 ### Sizes
 

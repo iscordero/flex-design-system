@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Heroes and headers" height=11529 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), with a lead form; then mobile." -->
+<!-- @dsCard group="Page modules · Heroes and headers" height=9622 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), with a lead form; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -17,7 +17,6 @@ var BUILDING = '/_blob/030f664385156a91a5802ce5e6424bd4', OFFICE = '/_blob/0d022
 var TRU_BG = {src: '/_blob/c6efcd83a27b84d5f015ae91f40604d5', overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%'}, TRU_MARK = '/_blob/b0a96c1e6103b8fd07794e2098a76126';
 function tru(extra) { return h(Q.Hero, Object.assign({size: 'rg', background: TRU_BG, logo: TRU_MARK, title: 'Qualys Threat Research Unit',
   body: ['The ', h('strong', {key: 's'}, 'award-winning'), ' team defining the future of global vulnerability and threat research.']}, extra)); }
-function truReport() { return h(Q.Hero, {size: 'rg', background: TRU_BG, title: '2023 Qualys TruRisk Research Report', actions: h(Q.TextLink, {tone: 'inverted', arrow: true, href: '#'}, 'Download your copy now')}); }
 var EYEBROW = 'Lorem Ipsum Dolor', TITLE = 'Lorem Ipsum Dolor Sit Amet Consectetur Sollicitudin';
 var BODY = 'Lorem ipsum dolor sit amet consectetur. Interdum natoque ullamcorper elit ipsum duis aenean neque sed volutpat facilisis.';
 function pair() { return [h(Q.Button, {key: 'p'}, 'Primary Button'), h(Q.Button, {key: 's', variant: 'secondary'}, 'Secondary Button')]; }
@@ -36,22 +35,18 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Left-aligned on a photo · light'), hero({size: 'rg', background: {src: OFFICE, tone: 'light'}, actions: onPhoto('light')}),
   cap('Center-aligned on a photo'), hero({layout: 'center', size: 'rg', background: {src: BUILDING}, actions: onPhoto()}),
   cap('Left-aligned on a video (placeholder)'), hero({size: 'rg', background: {video: true}, actions: onPhoto()}),
-  cap('Threat Research Unit · logo beside the heading'), tru(),
-  cap('Threat Research Unit · logo and name above the statement'), tru({logoPlacement: 'lockup'}),
-  cap('Threat Research Unit · large logo beside the copy'), tru({logoPlacement: 'copy'}),
-  cap('Threat Research Unit · no logo, with a link'), truReport(),
+  cap('Threat Research Unit · large logo beside the copy'), tru(),
   cap('Split media with the background visual'), hero({media: {}, visual: STAR}),
   cap('Left-aligned text with the background visual'), hero({layout: 'left', visual: STAR}),
   cap('Lead form'), formHero(),
   cap('Tablet · split media'), h('div', {className: 'tablet'}, hero({media: {}})),
-  cap('Tablet · Threat Research Unit, large logo beside the copy'), h('div', {className: 'tablet'}, tru({logoPlacement: 'copy'})),
+  cap('Tablet · Threat Research Unit'), h('div', {className: 'tablet'}, tru()),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, hero({media: {}})),
     h('div', {className: 'phone'}, hero({size: 'rg', background: {src: BUILDING}, actions: onPhoto()})),
     h('div', {className: 'phone'}, formHero()),
     h('div', {className: 'phone'}, hero({media: {}, visual: STAR})),
-    h('div', {className: 'phone'}, tru()),
-    h('div', {className: 'phone'}, tru({logoPlacement: 'copy'})))));
+    h('div', {className: 'phone'}, tru()))));
 </script>
 </body>
 </html>

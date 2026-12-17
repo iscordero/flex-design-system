@@ -866,10 +866,8 @@ export interface HeroProps extends ModuleCopy {
   form?: FormProps | React.ReactElement;
   /** the decorative graphic (the star, assets/Images/visual-star.svg): behind the form (layout "form"), behind the media (layout "split"), or filling the right side (layout "left"). Ignored with a background photo or video and with layout "center" */
   visual?: string | React.ReactNode;
-  /** a logo mark beside the copy (the Threat Research Unit mark, assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it */
+  /** a large logo mark (200px) beside the whole copy, the Threat Research Unit hero (assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Phones put a 72px mark beside the heading. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it */
   logo?: string | { src: string; alt?: string } | React.ReactElement;
-  /** 'heading' (default): the mark (120px) beside the heading, the body and actions lined up under the heading. 'copy': a larger mark (200px) beside the whole copy. 'lockup': a smaller mark (88px) beside a heading the size of the body (32px), the body under both as the statement. Phones always put a 72px mark beside the heading */
-  logoPlacement?: 'heading' | 'copy' | 'lockup';
   /** older name for body */
   subtitle?: React.ReactNode;
   id?: string;
