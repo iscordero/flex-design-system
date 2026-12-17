@@ -12096,6 +12096,153 @@
    ],
    "minor": false,
    "order": 179735640100
+  },
+  {
+   "id": "dacf537",
+   "sha": "dacf537dbe9f2ccdcc0beea9eaf45a0156799e6e",
+   "date": "2026-12-17",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 22,
+    "url": "https://github.com/iscordero/flex-design-system/pull/22"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "Hero",
+     "what": [
+      "look",
+      "props",
+      "docs"
+     ],
+     "weight": 73,
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy) with an optional `logo`, or `form` (a Form) with an optional `visual`.",
+       "was": "**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo or video behind the copy), or `form` (a Form) with an optional `visual`."
+      },
+      {
+       "kind": "added",
+       "text": "Figma name: Threat Research Unit hero · Props: `layout=\"left\"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` · Use it for: The Qualys Threat Research Unit pages: a large TRU mark beside the copy, on the TRU artwork"
+      },
+      {
+       "kind": "added",
+       "text": "The hero for the Qualys Threat Research Unit (TRU) pages: white copy on the TRU artwork (`hero-bg-tru.webp` in Images, a blue sphere with a network of nodes on the right), with a large TRU mark (`qualys-tru-mark.png` in Logos) beside the copy. It is the left-aligned hero on a background, with these options:"
+      },
+      {
+       "kind": "added",
+       "text": "**`background.overlay: false`:** no dark overlay; the artwork is already made for white copy. On phones a soft fade of Blue Gradient end (`blue-gradient-end` at 60%) still sits behind the copy, gone by 58% of the card's height, because the phone crop puts the artwork's lighter part there."
+      },
+      {
+       "kind": "added",
+       "text": "**`background.ratio`:** the artwork's width ÷ height (2000 / 736). Above mobile the card is at least that shape, so the artwork shows whole, and the copy sits a little above the middle (56px above, 100px below). If the copy needs more room the card grows, and the artwork's left side stays in view."
+      },
+      {
+       "kind": "added",
+       "text": "**`background.inset`:** the copy starts this far in from the card's left edge above mobile (12% for the TRU artwork, inside the sphere; never less than 36px)."
+      }
+     ],
+     "moreNotes": 9,
+     "propsAdded": [
+      {
+       "name": "logo",
+       "doc": "a large logo mark (200px) beside the whole copy, the Threat Research Unit hero (assets/Logos/qualys-tru-mark.png): an image address, { src, alt }, or your own node. Phones put a 72px mark beside the heading. Left-aligned heroes on a background only; ignored otherwise. Its alt is empty by default, since the heading names it"
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "The shield",
+     "guide": "Icons and Logos",
+     "gid": "guide-6",
+     "section": "The shield",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "added",
+       "text": "The Threat Research Unit mark (`qualys-tru-mark.png`, a red maze-like pin) belongs to the TRU hero: beside the copy, whose heading names the unit, on the TRU artwork or another dark blue ground (Hero `logo`). Never redraw or recolor it."
+      }
+     ],
+     "minor": true
+    },
+    {
+     "type": "guide",
+     "name": "Photo heroes",
+     "guide": "Media",
+     "gid": "guide-9",
+     "section": "Photo heroes",
+     "action": "changed",
+     "notes": [
+      {
+       "kind": "changed",
+       "text": "Photo heroes use a wide photo with a calm area behind the copy (`hero-bg-building.jpg` for white text, `hero-bg-office.jpg` for charcoal text, both in the Images group). The lead-form hero may carry the star visual behind its form (`visual-star.svg`). The Threat Research Unit hero uses its own artwork instead of a photo (`hero-bg-tru.webp`): it is made for white copy, so it shows whole, with no overlay (see Hero).",
+       "was": "Photo heroes use a wide photo with a calm area behind the copy (`hero-bg-building.jpg` for white text, `hero-bg-office.jpg` for charcoal text, both in the Images group). The lead-form hero may carry the star visual behind its form (`visual-star.svg`)."
+      }
+     ],
+     "minor": true
+    },
+    {
+     "type": "asset",
+     "action": "added",
+     "name": "hero-bg-tru.webp",
+     "group": "Images"
+    },
+    {
+     "type": "asset",
+     "action": "added",
+     "name": "qualys-tru-mark.png",
+     "group": "Logos"
+    }
+   ],
+   "shots": [
+    {
+     "name": "Hero",
+     "label": "Threat Research Unit · large logo beside the copy",
+     "new": true,
+     "after": "changes/dacf537/Hero-0-after.webp"
+    },
+    {
+     "name": "Hero",
+     "label": "Tablet · Threat Research Unit",
+     "new": true,
+     "after": "changes/dacf537/Hero-1-after.webp"
+    },
+    {
+     "name": "Hero",
+     "label": "Mobile",
+     "before": "changes/dacf537/Hero-2-before.webp",
+     "after": "changes/dacf537/Hero-2-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Hero",
+     "text": "The Threat Research Unit pages need their own hero; of the four TRU types explored, the large-logo version (the TRU mark beside the copy) was picked."
+    },
+    {
+     "about": "hero-bg-tru.webp",
+     "text": "The background artwork for the Threat Research Unit hero."
+    },
+    {
+     "about": "qualys-tru-mark.png",
+     "text": "The Threat Research Unit mark, shown beside the copy in its hero."
+    }
+   ],
+   "headline": "Updated images and logos · Updated Hero",
+   "highlights": [
+    "Images: 1 added",
+    "Logos: 1 added",
+    "Updated Hero"
+   ],
+   "minor": false,
+   "order": 179752865800
   }
  ]
 }
