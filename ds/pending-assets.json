@@ -195,6 +195,18 @@
    "389b48af5e0be4e3fc2c96febf3964ab",
    83922,
    "image/webp"
+  ],
+  "hero-bg-tru.webp": [
+   "c6efcd83a27b84d5f015ae91f40604d5",
+   25592,
+   "image/webp"
+  ]
+ },
+ "Logos": {
+  "qualys-tru-mark.png": [
+   "b0a96c1e6103b8fd07794e2098a76126",
+   69091,
+   "image/png"
   ]
  }
 }
