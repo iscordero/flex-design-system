@@ -1458,6 +1458,24 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero__copy--logo .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
 .q-hero .q-hero__copy--logo .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
 .q-hero__copy--logo .q-hero__body { font-size: 18px; }
+/* Spotlight (background.spotlight): a light product screenshot turned into white lines on Qualys Blue, behind left-aligned copy.
+   The layers sit on a stage 1328:560 in shape, as wide as the card at 1440px (92.22% of the hero), scaling with the hero but never wider than the widest card,
+   centered top to bottom, so the picture, glow and arc keep their places as the screen narrows. Nothing in the spotlight sets z-index, opacity or transform above the picture,
+   so the picture's screen blend reaches the card's blue. */
+.q-hero--bg .q-hero__panel--spotlight { display: flex; flex-direction: column; justify-content: center; min-height: 560px; isolation: isolate; background: linear-gradient(100deg, var(--blue-gradient-end) 38%, var(--qualys-blue) 75%); }
+.q-hero__panel--spotlight .q-hero__shade { display: none; }
+.q-hero__panel--spotlight .q-hero__panelin { z-index: 2; width: 100%; }
+.q-hero--bg .q-hero__panel--spotlight .q-hero__copy { max-width: min(680px, 48cqw); }
+.q-hero__spot { position: absolute; inset: 0; pointer-events: none; }
+.q-hero__spotstage { --q-spot-x: 67.4%; --q-spot-y: 45.5%; position: absolute; left: 0; top: 50%; width: min(92.22cqw, var(--content-max, 1440px)); aspect-ratio: 1328 / 560; margin-top: calc(-0.2108 * min(92.22cqw, var(--content-max, 1440px))); } /* margin-top: half its height, without a transform; never wider than the widest card */
+.q-hero__spotglow { position: absolute; inset: 0; opacity: .6; background: radial-gradient(28% 60% at 67% 46%, color-mix(in srgb, var(--blue-gradient-start) 55%, var(--white)) 0%, transparent 70%); }
+.q-hero__spotpic { position: absolute; inset: 0; opacity: .92; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(33.4% 59.8% at 82.2% 50.4%, #000 60%, transparent 100%); mask-image: radial-gradient(33.4% 59.8% at 82.2% 50.4%, #000 60%, transparent 100%); }
+.q-hero__spotpic > img { position: absolute; left: var(--q-spot-x); top: var(--q-spot-y); display: block; width: calc(var(--q-spot-zoom, 1.1) * 100%); max-width: none; height: auto; transform: translate(calc(-1 * var(--q-spot-fx, 50%)), calc(-1 * var(--q-spot-fy, 50%))); filter: invert(1) hue-rotate(180deg) saturate(1.2) contrast(1.1); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%); mask-image: linear-gradient(180deg, transparent 0%, #000 7%); }
+.q-hero__arc { position: absolute; left: var(--q-spot-x); top: var(--q-spot-y); width: 36.14%; height: auto; overflow: visible; transform: translate(-50%, -50%); color: var(--white); }
+.q-hero__arc--phone { display: none; }
+@container (max-width: 1279px) {
+  .q-hero--bg .q-hero__panel--spotlight { background: linear-gradient(100deg, var(--blue-gradient-end) 52%, var(--qualys-blue) 90%); }
+}
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1543,6 +1561,17 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo .q-hero__head { grid-column: 2; }
   .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
   .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
+  /* Spotlight on phones: the copy at the top; a 300px stage along the card's foot holds the picture, its focus point
+     115px in and 135px up, and the arc over it. The copy keeps 276px clear above the foot, so a longer copy grows the card. */
+  .q-hero--bg .q-hero__panel--spotlight { justify-content: flex-start; min-height: 700px; background: linear-gradient(170deg, var(--blue-gradient-end) 45%, var(--qualys-blue) 80%); }
+  .q-hero--bg .q-hero__panel--spotlight .q-hero__copy { max-width: none; }
+  .q-hero--bg .q-hero__panel--spotlight .q-hero__panelin { padding-bottom: 276px; }
+  .q-hero__spotstage { --q-spot-x: 115px; --q-spot-y: 165px; top: auto; bottom: 0; width: 100%; height: 300px; aspect-ratio: auto; margin-top: 0; }
+  .q-hero__spotglow { background: radial-gradient(235px 210px at 115px 167px, color-mix(in srgb, var(--blue-gradient-start) 55%, var(--white)) 0%, transparent 75%); }
+  .q-hero__spotpic { -webkit-mask-image: radial-gradient(374px 330px at 253px 199px, #000 55%, transparent 100%); mask-image: radial-gradient(374px 330px at 253px 199px, #000 55%, transparent 100%); }
+  .q-hero__spotpic > img { width: calc(var(--q-spot-zoom, 1.1) * 933px); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%); mask-image: linear-gradient(180deg, transparent 0%, #000 12%); }
+  .q-hero__arc { display: none; }
+  .q-hero__arc.q-hero__arc--phone { display: block; width: 280px; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }
@@ -4675,14 +4704,47 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   function prefersStill() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   /* Hero — the top-of-page module. layout: 'split' (copy + media) | 'left' | 'center' | 'form'; size 'lg' (Impact) | 'rg' (Standard).
-     background { src, tone, video, contained, overlay, ratio, inset, position } puts the copy on a photo, video or artwork instead.
-     logo (left-aligned, on a background): a large mark beside the whole copy (the Threat Research Unit hero). */
+     background { src, tone, video, contained, overlay, ratio, inset, position, spotlight, focus, zoom } puts the copy on a photo, video or artwork instead.
+     logo (left-aligned, on a background): a large mark beside the whole copy (the Threat Research Unit hero).
+     background.spotlight: a light product screenshot turned into white lines on Qualys Blue, lit by a glow, with an arc
+     over its focus point (the product and solution page hero); always left-aligned. */
+  /* The spotlight arc: a thin white line with a soft glow, fading out at both ends, and a small dot on it.
+     Drawn around (0, 0), the spotlight's focus point; r, the angles and the box are in pixels at the reference size. */
+  function heroArc(id, cls, r, a0, a1, dot, box) {
+    function at(a) { var t = a * Math.PI / 180; return [+(r * Math.cos(t)).toFixed(1), +(r * Math.sin(t)).toFixed(1)]; }
+    var s = at(a0), e = at(a1), d = at(dot), large = (a1 - a0 + 360) % 360 > 180 ? 1 : 0;
+    var path = 'M' + s[0] + ' ' + s[1] + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + e[0] + ' ' + e[1];
+    function blur(k, sd) { return h('filter', { id: id + k, x: '-50%', y: '-50%', width: '200%', height: '200%' }, h('feGaussianBlur', { stdDeviation: sd })); }
+    return h('svg', { className: cls, viewBox: [-box, -box, 2 * box, 2 * box].join(' '), focusable: 'false' },
+      h('defs', null,
+        h('linearGradient', { id: id + 'g', gradientUnits: 'userSpaceOnUse', x1: s[0], y1: s[1], x2: e[0], y2: e[1] },
+          h('stop', { offset: 0, stopColor: 'currentColor', stopOpacity: 0 }),
+          h('stop', { offset: 0.5, stopColor: 'currentColor', stopOpacity: 0.9 }),
+          h('stop', { offset: 1, stopColor: 'currentColor', stopOpacity: 0 })),
+        blur('b', 4), blur('d', 8)),
+      h('path', { d: path, fill: 'none', stroke: 'url(#' + id + 'g)', strokeWidth: 8, strokeOpacity: 0.5, filter: 'url(#' + id + 'b)' }),
+      h('path', { d: path, fill: 'none', stroke: 'url(#' + id + 'g)', strokeWidth: 1.5 }),
+      h('circle', { cx: d[0], cy: d[1], r: 9, fill: 'currentColor', fillOpacity: 0.35, filter: 'url(#' + id + 'd)' }),
+      h('circle', { cx: d[0], cy: d[1], r: 3, fill: 'currentColor', fillOpacity: 0.85 }));
+  }
+  /* The spotlight layers behind the copy: the glow, the picture (masked to a soft window around its focus point) and the arc.
+     focus: the point of the picture to light, as 'x% y%' of the picture; zoom: the picture's width ÷ the card's width. */
+  function heroSpotlight(bg, id) {
+    var f = String(bg.focus || '50% 50%').trim().split(/\s+/), z = Number(bg.zoom) > 0 ? Number(bg.zoom) : 1.1;
+    return h('div', { className: 'q-hero__spot', 'aria-hidden': 'true', style: { '--q-spot-fx': f[0], '--q-spot-fy': f[1] || f[0], '--q-spot-zoom': String(z) } },
+      h('div', { className: 'q-hero__spotstage' },
+        h('div', { className: 'q-hero__spotglow' }),
+        h('div', { className: 'q-hero__spotpic' }, h('img', { src: bg.src, alt: '' })),
+        heroArc(id + '-w', 'q-hero__arc', 205, 212, 352, 240, 240),
+        heroArc(id + '-p', 'q-hero__arc q-hero__arc--phone', 118, 196, 344, 232, 140)));
+  }
   function Hero(p) {
-    var form = p.form, media = p.media, bg = p.background;
+    var form = p.form, media = p.media, bg = p.background, arcId = useId();
     if (typeof bg === 'string') bg = { src: bg };
     if (!bg && p.image) bg = { src: p.image, tone: p.tone === 'light' ? 'light' : 'dark' };
+    var spot = bg && bg.spotlight && bg.src ? bg : null;
     var layout = p.layout || (form ? 'form' : media ? 'split' : (p.align === 'center' ? 'center' : 'left'));
-    if (bg && layout !== 'center') layout = 'left';
+    if (bg && (layout !== 'center' || spot)) layout = 'left';
     var size = p.size === 'rg' ? 'rg' : 'lg';
     var logo = bg && layout === 'left' && p.logo ? p.logo : null;
     var copy;
@@ -4704,7 +4766,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     /* visual: the decorative graphic from the Lead Form hero, here behind the media (split) or filling the right side (text only, left). */
     var deco = p.visual && !bg && (layout === 'split' || layout === 'left');
     if (bg) {
-      var tone = bg.tone === 'light' ? 'light' : 'dark';
+      var tone = bg.tone === 'light' && !spot ? 'light' : 'dark';
       /* Photo and video heroes sit in a card as wide as the content column (up to 1440px), lined up with the Nav. contained: false gives the older card inset 16px from the window. */
       var contained = bg.contained != null ? !!bg.contained : true;
       mod = cx('q-hero--bg', contained ? 'q-hero--contained' : 'q-hero--bleed');
@@ -4713,13 +4775,13 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
          is 3:4, the copy at the top and the artwork below it); inset moves the copy
          in from the card's left edge above mobile, to clear a shape in the artwork; position picks the part of the picture that stays
          in view when the card crops it (with ratio: on phones; tablets keep the artwork's left side, beside the copy). */
-      var ratio = bg.ratio > 0 ? bg.ratio : null, pos = bg.position ? { '--q-hero-pos': String(bg.position) } : undefined;
-      var pstyle = ratio || bg.inset ? {} : undefined;
+      var ratio = bg.ratio > 0 && !spot ? bg.ratio : null, pos = bg.position ? { '--q-hero-pos': String(bg.position) } : undefined;
+      var inset = spot ? null : bg.inset, pstyle = ratio || inset ? {} : undefined;
       if (ratio) pstyle['--q-hero-ratio'] = String(ratio);
-      if (bg.inset) pstyle['--q-hero-inset'] = String(bg.inset);
-      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty', ratio && 'q-hero__panel--ratio', bg.inset && 'q-hero__panel--inset'),
+      if (inset) pstyle['--q-hero-inset'] = String(inset);
+      inner = h('div', { className: cx('q-hero__panel', 'q-hero__panel--' + tone, !(bg.src || typeof bg.video === 'string') && 'q-hero__panel--empty', ratio && 'q-hero__panel--ratio', inset && 'q-hero__panel--inset', spot && 'q-hero__panel--spotlight'),
           style: pstyle },
-        typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, style: pos, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
+        spot ? heroSpotlight(spot, arcId) : typeof bg.video === 'string' ? h('video', { className: 'q-hero__bgmedia', src: bg.video, poster: bg.src, style: pos, autoPlay: !prefersStill(), muted: true, loop: true, playsInline: true, 'aria-hidden': 'true' })
           : (bg.src ? h('img', { className: 'q-hero__bgmedia', src: bg.src, alt: bg.alt || '', style: pos }) : null),
         h('div', { className: cx('q-hero__shade', bg.overlay === false && 'q-hero__shade--none'), 'aria-hidden': 'true' }),
         h('div', { className: 'q-hero__panelin' }, copy));

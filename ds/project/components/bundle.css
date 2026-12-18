@@ -1254,6 +1254,24 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-hero__copy--logo .q-hero__logo { width: clamp(144px, 14cqw, 200px); }
 .q-hero .q-hero__copy--logo .q-hero__title { font-size: clamp(36px, 4cqw, 56px); }
 .q-hero__copy--logo .q-hero__body { font-size: 18px; }
+/* Spotlight (background.spotlight): a light product screenshot turned into white lines on Qualys Blue, behind left-aligned copy.
+   The layers sit on a stage 1328:560 in shape, as wide as the card at 1440px (92.22% of the hero), scaling with the hero but never wider than the widest card,
+   centered top to bottom, so the picture, glow and arc keep their places as the screen narrows. Nothing in the spotlight sets z-index, opacity or transform above the picture,
+   so the picture's screen blend reaches the card's blue. */
+.q-hero--bg .q-hero__panel--spotlight { display: flex; flex-direction: column; justify-content: center; min-height: 560px; isolation: isolate; background: linear-gradient(100deg, var(--blue-gradient-end) 38%, var(--qualys-blue) 75%); }
+.q-hero__panel--spotlight .q-hero__shade { display: none; }
+.q-hero__panel--spotlight .q-hero__panelin { z-index: 2; width: 100%; }
+.q-hero--bg .q-hero__panel--spotlight .q-hero__copy { max-width: min(680px, 48cqw); }
+.q-hero__spot { position: absolute; inset: 0; pointer-events: none; }
+.q-hero__spotstage { --q-spot-x: 67.4%; --q-spot-y: 45.5%; position: absolute; left: 0; top: 50%; width: min(92.22cqw, var(--content-max, 1440px)); aspect-ratio: 1328 / 560; margin-top: calc(-0.2108 * min(92.22cqw, var(--content-max, 1440px))); } /* margin-top: half its height, without a transform; never wider than the widest card */
+.q-hero__spotglow { position: absolute; inset: 0; opacity: .6; background: radial-gradient(28% 60% at 67% 46%, color-mix(in srgb, var(--blue-gradient-start) 55%, var(--white)) 0%, transparent 70%); }
+.q-hero__spotpic { position: absolute; inset: 0; opacity: .92; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(33.4% 59.8% at 82.2% 50.4%, #000 60%, transparent 100%); mask-image: radial-gradient(33.4% 59.8% at 82.2% 50.4%, #000 60%, transparent 100%); }
+.q-hero__spotpic > img { position: absolute; left: var(--q-spot-x); top: var(--q-spot-y); display: block; width: calc(var(--q-spot-zoom, 1.1) * 100%); max-width: none; height: auto; transform: translate(calc(-1 * var(--q-spot-fx, 50%)), calc(-1 * var(--q-spot-fy, 50%))); filter: invert(1) hue-rotate(180deg) saturate(1.2) contrast(1.1); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%); mask-image: linear-gradient(180deg, transparent 0%, #000 7%); }
+.q-hero__arc { position: absolute; left: var(--q-spot-x); top: var(--q-spot-y); width: 36.14%; height: auto; overflow: visible; transform: translate(-50%, -50%); color: var(--white); }
+.q-hero__arc--phone { display: none; }
+@container (max-width: 1279px) {
+  .q-hero--bg .q-hero__panel--spotlight { background: linear-gradient(100deg, var(--blue-gradient-end) 52%, var(--qualys-blue) 90%); }
+}
 
 /* ── Typographic header (Figma: Typographic Headers) ── */
 .q-theader__copy { margin-inline: auto; }
@@ -1339,6 +1357,17 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
   .q-hero__copy--logo .q-hero__head { grid-column: 2; }
   .q-hero__copy--logo .q-hero__body, .q-hero__copy--logo .q-hero__actions { grid-column: 1 / -1; }
   .q-hero .q-hero__copy--logo .q-hero__title { font-size: 24px; line-height: 1.1; letter-spacing: -0.02em; }
+  /* Spotlight on phones: the copy at the top; a 300px stage along the card's foot holds the picture, its focus point
+     115px in and 135px up, and the arc over it. The copy keeps 276px clear above the foot, so a longer copy grows the card. */
+  .q-hero--bg .q-hero__panel--spotlight { justify-content: flex-start; min-height: 700px; background: linear-gradient(170deg, var(--blue-gradient-end) 45%, var(--qualys-blue) 80%); }
+  .q-hero--bg .q-hero__panel--spotlight .q-hero__copy { max-width: none; }
+  .q-hero--bg .q-hero__panel--spotlight .q-hero__panelin { padding-bottom: 276px; }
+  .q-hero__spotstage { --q-spot-x: 115px; --q-spot-y: 165px; top: auto; bottom: 0; width: 100%; height: 300px; aspect-ratio: auto; margin-top: 0; }
+  .q-hero__spotglow { background: radial-gradient(235px 210px at 115px 167px, color-mix(in srgb, var(--blue-gradient-start) 55%, var(--white)) 0%, transparent 75%); }
+  .q-hero__spotpic { -webkit-mask-image: radial-gradient(374px 330px at 253px 199px, #000 55%, transparent 100%); mask-image: radial-gradient(374px 330px at 253px 199px, #000 55%, transparent 100%); }
+  .q-hero__spotpic > img { width: calc(var(--q-spot-zoom, 1.1) * 933px); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%); mask-image: linear-gradient(180deg, transparent 0%, #000 12%); }
+  .q-hero__arc { display: none; }
+  .q-hero__arc.q-hero__arc--phone { display: block; width: 280px; }
   .q-theader .q-copy__eyebrow { font-size: 14px; }
   .q-gc__banner { flex-direction: column; align-items: flex-start; gap: 0; min-height: 220px; padding: var(--spacing-rg); }
   .q-gc__bannercopy { flex: none; }
