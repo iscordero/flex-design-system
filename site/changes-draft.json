@@ -6,27 +6,10 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 1,
- "base": "798cb1baf30291ff700c5c160af4902a5b0826f0",
+ "commits": 2,
+ "base": "58deff3df2243e6180389cb01f5c2a27bd7238f6",
  "pr": null,
  "items": [
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Button",
-   "what": [
-    "docs"
-   ],
-   "weight": 0,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "On dark or blue surfaces use only the inverted variants. Exception: the Hero's product and solution page spotlight keeps the primary button on Qualys Blue, as picked in the product page hero explorations.",
-     "was": "On dark or blue surfaces use only the inverted variants."
-    }
-   ],
-   "minor": true
-  },
   {
    "type": "component",
    "action": "changed",
@@ -42,60 +25,6 @@
      "text": "**Bulleted list:** the body may hold paragraphs and a bulleted list (`<ul>`). The dots line up with the eyebrow and heading, never pushed in, and the text stays left-aligned (see Bulleted lists in the Typography guide)."
     }
    ]
-  },
-  {
-   "type": "component",
-   "action": "changed",
-   "name": "Hero",
-   "what": [
-    "look",
-    "docs"
-   ],
-   "weight": 54,
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy, or a product screenshot in the spotlight, for product and solution pages) with an optional `logo`, or `form` (a Form) with an optional `visual`.",
-     "was": "**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy) with an optional `logo`, or `form` (a Form) with an optional `visual`."
-    },
-    {
-     "kind": "added",
-     "text": "Figma name: Product and solution page spotlight · Props: `background={{ src, spotlight: true, focus, zoom }}` · Use it for: Product and solution pages: a product dashboard drawn in white lines on Qualys Blue, lit around its key number, beside left-aligned copy"
-    },
-    {
-     "kind": "added",
-     "text": "The hero for product and solution pages, picked from the product page hero explorations (version 32): white copy on Qualys Blue, with a product dashboard beside it, turned into white lines and lit around its key number, under a thin arc with a small dot. The picture shows the product without boxing in the copy."
-    },
-    {
-     "kind": "added",
-     "text": "**`background.spotlight: true`:** turns the look on. The hero is always left-aligned (`layout=\"center\"` is ignored), always dark with white copy (`tone` is ignored), and `ratio`, `inset` and `overlay` don't apply."
-    },
-    {
-     "kind": "added",
-     "text": "**`background.src`:** a light product screenshot: dark lines and text on white, wide (2000px), with no photos, logos or faces. It is shown inverted, so the white ground disappears into the blue and the lines turn white. Use `product-trurisk-dashboard.webp` in Images for TruRisk; for another product or a solution, a screenshot of the dashboard that fits the page, made the same way."
-    },
-    {
-     "kind": "added",
-     "text": "**`background.focus`:** the point of the picture to light, as `'x% y%'` of the picture (default the middle). For the TruRisk dashboard it is the TruRisk score dial, `'10.75% 25.9%'`. That point sits under the glow and the arc; the picture around it fades out softly."
-    }
-   ],
-   "moreNotes": 12
-  },
-  {
-   "type": "guide",
-   "name": "Photo heroes",
-   "guide": "Media",
-   "gid": "guide-9",
-   "section": "Photo heroes",
-   "action": "changed",
-   "notes": [
-    {
-     "kind": "changed",
-     "text": "Photo heroes use a wide photo with a calm area behind the copy (`hero-bg-building.jpg` for white text, `hero-bg-office.jpg` for charcoal text, both in the Images group). The lead-form hero may carry the star visual behind its form (`visual-star.svg`). The Threat Research Unit hero uses its own artwork instead of a photo (`hero-bg-tru.webp`): it is made for white copy, so it shows whole, with no overlay (see Hero). Product and solution page heroes use the spotlight instead: a light product screenshot (`product-trurisk-dashboard.webp` for TruRisk) drawn in white lines on Qualys Blue and lit around its key number (see Hero).",
-     "was": "Photo heroes use a wide photo with a calm area behind the copy (`hero-bg-building.jpg` for white text, `hero-bg-office.jpg` for charcoal text, both in the Images group). The lead-form hero may carry the star visual behind its form (`visual-star.svg`). The Threat Research Unit hero uses its own artwork instead of a photo (`hero-bg-tru.webp`): it is made for white copy, so it shows whole, with no overlay (see Hero)."
-    }
-   ],
-   "minor": true
   },
   {
    "type": "guide",
@@ -116,12 +45,6 @@
    ]
   },
   {
-   "type": "asset",
-   "action": "added",
-   "name": "product-trurisk-dashboard.webp",
-   "group": "Images"
-  },
-  {
    "type": "site",
    "action": "changed",
    "name": "Reference site",
@@ -129,24 +52,6 @@
   }
  ],
  "shots": [
-  {
-   "name": "Hero",
-   "label": "Product and solution pages · spotlight on the TruRisk dashboard",
-   "new": true,
-   "after": "changes/draft/Hero-0-after.webp"
-  },
-  {
-   "name": "Hero",
-   "label": "Tablet · product and solution page spotlight",
-   "new": true,
-   "after": "changes/draft/Hero-1-after.webp"
-  },
-  {
-   "name": "Hero",
-   "label": "Mobile",
-   "before": "changes/draft/Hero-2-before.webp",
-   "after": "changes/draft/Hero-2-after.webp"
-  },
   {
    "name": "GeneralContent",
    "label": "Copy with a bulleted list · the dots line up with the heading",
@@ -171,10 +76,9 @@
    "text": "Shows the bullet rule in a module, on desktop and mobile."
   }
  ],
- "headline": "Updated images · Updated GeneralContent and Hero · Updated Typography guide",
+ "headline": "Updated GeneralContent · Updated Typography guide",
  "highlights": [
-  "Images: 1 added",
-  "Updated Hero and GeneralContent",
+  "Updated GeneralContent",
   "Updated guide: Typography"
  ],
  "minor": false
