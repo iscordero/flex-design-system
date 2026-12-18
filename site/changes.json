@@ -12378,6 +12378,88 @@
    ],
    "minor": false,
    "order": 179755524200
+  },
+  {
+   "id": "db928c8",
+   "sha": "db928c8bf1a19920b6216bec8483eee30752e0d9",
+   "date": "2026-12-18",
+   "author": "iscordero",
+   "with": [
+    "Claude"
+   ],
+   "approvedBy": [],
+   "pr": {
+    "number": 25,
+    "url": "https://github.com/iscordero/flex-design-system/pull/25"
+   },
+   "items": [
+    {
+     "type": "component",
+     "action": "changed",
+     "name": "GeneralContent",
+     "what": [
+      "look",
+      "docs"
+     ],
+     "weight": 15,
+     "notes": [
+      {
+       "kind": "added",
+       "text": "**Bulleted list:** the body may hold paragraphs and a bulleted list (`<ul>`). The dots line up with the eyebrow and heading, never pushed in, and the text stays left-aligned (see Bulleted lists in the Typography guide)."
+      }
+     ]
+    },
+    {
+     "type": "guide",
+     "name": "Bulleted lists",
+     "guide": "Typography",
+     "gid": "guide-3",
+     "section": "Bulleted lists",
+     "action": "added",
+     "notes": [
+      {
+       "kind": "added",
+       "text": "The bullets line up with the left edge of the module's copy, in line with the eyebrow, the heading and the paragraphs, never pushed in. The text stays left-aligned."
+      },
+      {
+       "kind": "added",
+       "text": "**Dots:** on the left edge of the copy, centered on the lowercase letters of the first line. Each dot is a filled circle in the text color, sized to the text: 6px beside 16px text."
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "name": "GeneralContent",
+     "label": "Copy with a bulleted list · the dots line up with the heading",
+     "new": true,
+     "after": "changes/db928c8/GeneralContent-0-after.webp"
+    },
+    {
+     "name": "GeneralContent",
+     "label": "Mobile",
+     "before": "changes/db928c8/GeneralContent-1-before.webp",
+     "after": "changes/db928c8/GeneralContent-1-after.webp"
+    }
+   ],
+   "v": 2,
+   "why": [
+    {
+     "about": "Bulleted lists",
+     "text": "Review feedback asked Flex to set the rule for bullets: the dots line up with the module's left margin instead of being pushed in, the text stays left-aligned, and every left-aligned module follows it."
+    },
+    {
+     "about": "GeneralContent",
+     "text": "Shows the bullet rule in a module, on desktop and mobile."
+    }
+   ],
+   "headline": "Updated GeneralContent · Updated Typography guide",
+   "highlights": [
+    "Updated GeneralContent",
+    "Updated guide: Typography"
+   ],
+   "minor": false,
+   "order": 179755563700
   }
  ]
 }
