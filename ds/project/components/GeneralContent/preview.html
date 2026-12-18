@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=5393 width=1440 subtitle="Block module · Copy beside an image or video, full-width media, and banners; then mobile. Videos play." -->
+<!-- @dsCard group="Page modules · Content sections" height=6510 width=1440 subtitle="Block module · Copy beside an image or video (with a bulleted list in one), full-width media, and banners; then mobile. Videos play." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,6 +19,12 @@ var B = {eyebrow: 'Lorem Ipsum', title: 'Lorem Ipsum Dolor', body: 'Lorem ipsum 
 function primary() { return h(Q.Button, {key: 'p'}, 'Primary Button'); }
 function secondary() { return h(Q.Button, {key: 's', variant: 'secondary'}, 'Secondary Button'); }
 function tertiary() { return h(Q.TextLink, {key: 't', tone: 'blue', arrow: true, href: '#'}, 'Tertiary Button'); }
+var LIST = {eyebrow: 'Threat-Informed Risk Prioritization', title: 'Fix What Attackers Exploit First', body: [
+  h('p', {key: 'p'}, 'Cut through exposure noise by matching live attacker behavior to your own assets, so the riskiest gaps rise to the top of the list.'),
+  h('ul', {key: 'l'},
+    h('li', null, h('strong', null, 'Live threat context:'), ' Track active campaigns and map exploited CVEs to the assets they affect.'),
+    h('li', null, h('strong', null, 'Dynamic ranking:'), ' Re-rank your risk backlog as attackers change what they exploit, without waiting for the next scan.'),
+    h('li', null, h('strong', null, 'Faster fixes:'), ' Send each fix to the team that owns the asset, with the context to act on it.'))]};
 function gc(extra) { return h(Q.GeneralContent, Object.assign({}, P, {media: {}}, extra)); }
 function banner(extra) { return h(Q.GeneralContent, Object.assign({layout: 'banner', actions: h(Q.Button, null, 'Button')}, B, extra)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
@@ -26,12 +32,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Media left · primary and secondary'), gc({layout: 'media-left', actions: [primary(), secondary()]}),
   cap('Video right · primary and tertiary'), gc({media: {video: true}, actions: [primary(), tertiary()]}),
   cap('Video left · tertiary only'), gc({layout: 'media-left', media: {video: true}, actions: [tertiary()]}),
+  cap('Copy with a bulleted list · the dots line up with the heading'), gc(Object.assign({}, LIST, {actions: [primary(), tertiary()]})),
   cap('Full-width media'), h(Q.GeneralContent, {layout: 'full', media: {}}),
   cap('Full-width video (16:9)'), h(Q.GeneralContent, {layout: 'full', media: {video: true}}),
   cap('Image banner with copy'), banner({media: {src: BUILDING}}),
   cap('Video banner with copy (placeholder)'), banner({media: {video: true}}),
   cap('Mobile'), h('div', {className: 'phones'},
-    h('div', {className: 'phone'}, gc({actions: [primary(), secondary()]})),
+    h('div', {className: 'phone'}, gc({actions: [primary(), secondary()]}), gc(Object.assign({}, LIST, {actions: [primary()]}))),
     h('div', {className: 'phone'}, gc({media: {video: true}, actions: [primary(), tertiary()]})),
     h('div', {className: 'phone'}, h(Q.GeneralContent, {layout: 'full', media: {}}), banner({media: {src: BUILDING}}), banner({media: {video: true}})))));
 </script>

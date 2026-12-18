@@ -73,6 +73,19 @@ Quotes use curly quotation marks (“ ” and ‘ ’) and **hanging punctuation
 - **Closing mark:** stays with the text, at the end of the last line.
 - **Where:** every quote: testimonials, pull quotes and standalone quotes in `quote-lg`, `quote-md` and `quote-sm`. Not for a quoted word or phrase inside a sentence.
 
+### Bulleted lists
+
+The bullets line up with the left edge of the module's copy, in line with the eyebrow, the heading and the paragraphs, never pushed in. The text stays left-aligned.
+
+- **Dots:** on the left edge of the copy, centered on the lowercase letters of the first line. Each dot is a filled circle in the text color, sized to the text: 6px beside 16px text.
+- **Text:** starts 12px after the dot (`spacing-xs`), so 18px in from the edge beside 16px text. Wrapped lines line up under the first word of the item, not under the dot.
+- **Spacing:** 16px above and below the list (`spacing-rg`), the same as between paragraphs; 8px between items (`spacing-3xs`).
+- **Lead-ins:** an item may open with a short lead-in in SemiBold, ending in a colon, then the text in sentence case: "**Live threat context:** Track active campaigns…". Keep the items parallel: all with a lead-in or none.
+- **Nested lists:** a second level starts where the text of the first starts, so its dots line up with that text. Use one level where you can.
+- **Mobile:** the same rule. The dots stay on the page margin edge, in line with the copy.
+- **Where:** left-aligned copy only (see Centered or left-aligned in the Layout guide). A module that needs a list is left-aligned. For a checklist of what a product or plan includes, use FeatureList, with its check icons.
+- **How:** a plain `<ul>` in the body of any module's copy block (Hero, TypographicHeader, GeneralContent, TabModule, AccordionModule, CardModule, CtaModule) or in an accordion row gets this by itself. Anywhere else, add the `q-list` class: `<ul class="q-list">`. Lists with their own class, such as a component's menu or FeatureList, are left alone.
+
 ### Trademark (TM)
 
 Mark a trademark with the letters TM as a superscript, right after the word, with no space: `TruRisk<sup class="q-tm">TM</sup>`. Type the two capital letters; don't use the ™ character, which each font draws at its own size and height. The `q-tm` class sets the size and position, so the same markup works in any style:
