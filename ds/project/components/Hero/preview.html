@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Heroes and headers" height=9622 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), with a lead form; then mobile." -->
+<!-- @dsCard group="Page modules · Heroes and headers" height=11108 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), the product page spotlight, with a lead form; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,6 +15,11 @@ function cap(t) { return h('div', {className: 'cap'}, t); }
 function phone(t, node) { return h('div', null, cap(t).props.children ? h('div', {className: 'cap', style: {paddingLeft: 0}}, t) : null, h('div', {className: 'phone'}, node)); }
 var BUILDING = '/_blob/030f664385156a91a5802ce5e6424bd4', OFFICE = '/_blob/0d022f9bddd95029144a197b97432323', STAR = '/_blob/39fc51b7826334f544b74778d6f0f189';
 var TRU_BG = {src: '/_blob/085a5acacb2eaa5ac30932685e690349', overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%'}, TRU_MARK = '/_blob/52f941e2749b5e3b9b07ef146677f53a';
+var TRURISK = '/_blob/16367ddf1032c63974c95d7e3a314a41';
+function spotlight() { return h(Q.Hero, {size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, Communicate and Eliminate Cyber Risk',
+  body: 'One platform to see every asset, prioritize what matters and fix it fast, across on-premises, cloud and endpoints.',
+  background: {src: TRURISK, spotlight: true, focus: '10.75% 25.9%', zoom: 1.115},
+  actions: [h(Q.Button, {key: 'p'}, 'Get Started'), h(Q.TextLink, {key: 't', tone: 'inverted', arrow: true, href: '#'}, 'Watch the Demo')]}); }
 function tru(extra) { return h(Q.Hero, Object.assign({size: 'rg', background: TRU_BG, logo: TRU_MARK, title: 'Qualys Threat Research Unit',
   body: ['The ', h('strong', {key: 's'}, 'award-winning'), ' team defining the future of global vulnerability and threat research.']}, extra)); }
 var EYEBROW = 'Lorem Ipsum Dolor', TITLE = 'Lorem Ipsum Dolor Sit Amet Consectetur Sollicitudin';
@@ -36,17 +41,20 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Center-aligned on a photo'), hero({layout: 'center', size: 'rg', background: {src: BUILDING}, actions: onPhoto()}),
   cap('Left-aligned on a video (placeholder)'), hero({size: 'rg', background: {video: true}, actions: onPhoto()}),
   cap('Threat Research Unit · large logo beside the copy'), tru(),
+  cap('Product page · spotlight on the TruRisk dashboard'), spotlight(),
   cap('Split media with the background visual'), hero({media: {}, visual: STAR}),
   cap('Left-aligned text with the background visual'), hero({layout: 'left', visual: STAR}),
   cap('Lead form'), formHero(),
   cap('Tablet · split media'), h('div', {className: 'tablet'}, hero({media: {}})),
   cap('Tablet · Threat Research Unit'), h('div', {className: 'tablet'}, tru()),
+  cap('Tablet · product page spotlight'), h('div', {className: 'tablet'}, spotlight()),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, hero({media: {}})),
     h('div', {className: 'phone'}, hero({size: 'rg', background: {src: BUILDING}, actions: onPhoto()})),
     h('div', {className: 'phone'}, formHero()),
     h('div', {className: 'phone'}, hero({media: {}, visual: STAR})),
-    h('div', {className: 'phone'}, tru()))));
+    h('div', {className: 'phone'}, tru()),
+    h('div', {className: 'phone'}, spotlight()))));
 </script>
 </body>
 </html>

@@ -500,6 +500,12 @@
           "name": "hero-bg-tru.webp",
           "size": 25592,
           "type": "image/webp"
+        },
+        "product-trurisk-dashboard.webp": {
+          "blob": "16367ddf1032c63974c95d7e3a314a41",
+          "name": "product-trurisk-dashboard.webp",
+          "size": 111396,
+          "type": "image/webp"
         }
       },
       "name": "Images",
@@ -511,7 +517,8 @@
         "header-capitol.jpg",
         "visual-star.svg",
         "product-identity-dashboard.webp",
-        "hero-bg-tru.webp"
+        "hero-bg-tru.webp",
+        "product-trurisk-dashboard.webp"
       ],
       "tile": "l"
     },
