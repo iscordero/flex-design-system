@@ -1706,7 +1706,7 @@
      background { src, tone, video, contained, overlay, ratio, inset, position, spotlight, focus, zoom } puts the copy on a photo, video or artwork instead.
      logo (left-aligned, on a background): a large mark beside the whole copy (the Threat Research Unit hero).
      background.spotlight: a light product screenshot turned into white lines on Qualys Blue, lit by a glow, with an arc
-     over its focus point (the product page hero); always left-aligned. */
+     over its focus point (the product and solution page hero); always left-aligned. */
   /* The spotlight arc: a thin white line with a soft glow, fading out at both ends, and a small dot on it.
      Drawn around (0, 0), the spotlight's focus point; r, the angles and the box are in pixels at the reference size. */
   function heroArc(id, cls, r, a0, a1, dot, box) {

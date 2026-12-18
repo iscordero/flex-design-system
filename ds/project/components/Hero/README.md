@@ -3,7 +3,7 @@
 
 The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a display heading, a short paragraph and up to two actions, on its own, beside media, over a photo or video, or beside a lead form.
 
-**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy, or a product screenshot in the spotlight) with an optional `logo`, or `form` (a Form) with an optional `visual`.
+**Provide:** `layout`, `size`, `eyebrow`, `title`, `body`, `actions`, and for the layout: `media` (split), `background` (photo, video or artwork behind the copy, or a product screenshot in the spotlight, for product and solution pages) with an optional `logo`, or `form` (a Form) with an optional `visual`.
 
 | Figma name | Props | Use it for |
 |---|---|---|
@@ -14,7 +14,7 @@ The top-of-page module from the Figma Hero page (Ready for Dev): an eyebrow, a d
 | Center-Aligned Image Background Hero | `layout="center"`, `background={{ src }}` | The same, on a contained photo card |
 | … Animation / Video | `background={{ video, src }}` (src is the poster) | A looping, silent background video |
 | Threat Research Unit hero | `layout="left"`, `background={{ src, overlay: false, ratio, inset, position }}`, `logo` | The Qualys Threat Research Unit pages: a large TRU mark beside the copy, on the TRU artwork |
-| Product page spotlight | `background={{ src, spotlight: true, focus, zoom }}` | Product pages: a product dashboard drawn in white lines on Qualys Blue, lit around its key number, beside left-aligned copy |
+| Product and solution page spotlight | `background={{ src, spotlight: true, focus, zoom }}` | Product and solution pages: a product dashboard drawn in white lines on Qualys Blue, lit around its key number, beside left-aligned copy |
 | Lead Form Hero | `layout="form"`, `form={{ … }}`, `visual` | Competitive and campaign pages that open with a sign-up |
 | Hero with background visual | `layout="split"` or `"left"`, `visual` | Campaign and product launch pages that want the Lead Form hero's look without a form |
 
@@ -74,9 +74,9 @@ h(Hero, { size: 'rg', logo: TRU_MARK, title: 'Qualys Threat Research Unit', body
 - **Mobile (under 768px):** the card is 3:4 (taller if the copy needs it), with the copy at the top and the artwork below it. A 72px mark sits beside the heading (24px, two lines), 16px apart; the body (18px) and actions run the full width under them.
 - **Contrast:** checked against the artwork at 375, 834, 1024, 1280 and 1440px: the body is at least 4.7:1, and the heading (large text) at least 5.1:1.
 
-**Product page spotlight**
+**Product and solution page spotlight**
 
-The hero for product pages, picked from the product page hero explorations (version 32): white copy on Qualys Blue, with a product dashboard beside it, turned into white lines and lit around its key number, under a thin arc with a small dot. The picture shows the product without boxing in the copy.
+The hero for product and solution pages, picked from the product page hero explorations (version 32): white copy on Qualys Blue, with a product dashboard beside it, turned into white lines and lit around its key number, under a thin arc with a small dot. The picture shows the product without boxing in the copy.
 
 ```js
 h(Hero, { size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, Communicate and Eliminate Cyber Risk', body: …,
@@ -85,7 +85,7 @@ h(Hero, { size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, C
 ```
 
 - **`background.spotlight: true`:** turns the look on. The hero is always left-aligned (`layout="center"` is ignored), always dark with white copy (`tone` is ignored), and `ratio`, `inset` and `overlay` don't apply.
-- **`background.src`:** a light product screenshot: dark lines and text on white, wide (2000px), with no photos, logos or faces. It is shown inverted, so the white ground disappears into the blue and the lines turn white. Use `product-trurisk-dashboard.webp` in Images for TruRisk; for another product, a screenshot of its dashboard made the same way.
+- **`background.src`:** a light product screenshot: dark lines and text on white, wide (2000px), with no photos, logos or faces. It is shown inverted, so the white ground disappears into the blue and the lines turn white. Use `product-trurisk-dashboard.webp` in Images for TruRisk; for another product or a solution, a screenshot of the dashboard that fits the page, made the same way.
 - **`background.focus`:** the point of the picture to light, as `'x% y%'` of the picture (default the middle). For the TruRisk dashboard it is the TruRisk score dial, `'10.75% 25.9%'`. That point sits under the glow and the arc; the picture around it fades out softly.
 - **`background.zoom`:** the picture's width as a multiple of the card's width (default 1.1; 1.115 for the TruRisk dashboard, so the score card and its numbers show and the second column runs off the edge).
 - **Card:** the blue runs from Blue Gradient end (`blue-gradient-end`) behind the copy to Qualys Blue (`qualys-blue`) on the right, at 100°; the card is at least 560px tall and the copy is centered top to bottom. Under 1280px the darker blue reaches further, behind the longer lines.
@@ -126,6 +126,6 @@ Where the Figma frames disagree, one value is used:
 - The Threat Research Unit frames are drawn edge to edge; here they sit in the same rounded card as the other photo heroes, as wide as the content column.
 - The TRU mobile frames show the body both indented under the heading and full width; here it runs full width, for longer lines and so it stays clear of the network.
 - The TRU frame (Desktop-2) is drawn on a version of the artwork with vertical lines; that file wasn't supplied, so the hero uses the horizontal-line artwork.
-- The product page spotlight has no Figma frame: it comes from the product page hero explorations (version 32, after review: between the full dashboard with a large lens and a close-up on the score). The light and arc are drawn in code, not supplied as artwork.
+- The product and solution page spotlight has no Figma frame: it comes from the product page hero explorations (version 32, after review: between the full dashboard with a large lens and a close-up on the score). The light and arc are drawn in code, not supplied as artwork.
 
 - **Banner:** the form can open with a banner (`form.banner`): a photo, a headline on a color, a headline with an image, or a headline over a photo. See Form for the variants.

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Heroes and headers" height=11108 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), the product page spotlight, with a lead form; then mobile." -->
+<!-- @dsCard group="Page modules · Heroes and headers" height=11108 width=1440 subtitle="Block module · Hero in each layout: split media, text only, on a photo, video or artwork (with the Threat Research Unit logo), the product and solution page spotlight, with a lead form; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -41,13 +41,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Center-aligned on a photo'), hero({layout: 'center', size: 'rg', background: {src: BUILDING}, actions: onPhoto()}),
   cap('Left-aligned on a video (placeholder)'), hero({size: 'rg', background: {video: true}, actions: onPhoto()}),
   cap('Threat Research Unit · large logo beside the copy'), tru(),
-  cap('Product page · spotlight on the TruRisk dashboard'), spotlight(),
+  cap('Product and solution pages · spotlight on the TruRisk dashboard'), spotlight(),
   cap('Split media with the background visual'), hero({media: {}, visual: STAR}),
   cap('Left-aligned text with the background visual'), hero({layout: 'left', visual: STAR}),
   cap('Lead form'), formHero(),
   cap('Tablet · split media'), h('div', {className: 'tablet'}, hero({media: {}})),
   cap('Tablet · Threat Research Unit'), h('div', {className: 'tablet'}, tru()),
-  cap('Tablet · product page spotlight'), h('div', {className: 'tablet'}, spotlight()),
+  cap('Tablet · product and solution page spotlight'), h('div', {className: 'tablet'}, spotlight()),
   cap('Mobile'), h('div', {className: 'phones'},
     h('div', {className: 'phone'}, hero({media: {}})),
     h('div', {className: 'phone'}, hero({size: 'rg', background: {src: BUILDING}, actions: onPhoto()})),
