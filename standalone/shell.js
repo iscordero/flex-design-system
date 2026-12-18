@@ -963,12 +963,16 @@
   var menu = document.getElementById('ds-menu');
   var find = document.getElementById('ds-find');
   function closeRail() { rail.classList.remove('is-open'); if (menu) { menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; } }
+  /* A token that names no view may name a part of one: a component card (#c-Button) or a section (#guide-3-bulleted-lists). */
+  function targetOf(token) {
+    if (views.some(function (v) { return v.getAttribute('data-view') === token; })) return null;
+    var el = token && document.getElementById(token);
+    return el && el.closest('.ds-view') ? el : null;
+  }
   function show(token, jump) {
-    var card = null, viewId = token;
-    if (token.indexOf('c-') === 0) {
-      card = document.getElementById(token);
-      viewId = card ? card.closest('.ds-view').getAttribute('data-view') : 'components';
-    }
+    var card = targetOf(token), viewId = token;
+    if (card) viewId = card.closest('.ds-view').getAttribute('data-view');
+    else if (token.indexOf('c-') === 0) viewId = 'components';
     var view = null;
     views.forEach(function (v) { if (v.getAttribute('data-view') === viewId) view = v; });
     if (!view) { viewId = 'overview'; view = views[0]; token = 'overview'; card = null; }
@@ -991,6 +995,8 @@
     touched = false;
     if (card) {
       card.scrollIntoView();
+      /* A shared section link: mark the section for a moment, so the reader sees where the link points. */
+      if (!card.classList.contains('ds-card')) { card.classList.remove('ds-flash'); void card.offsetWidth; card.classList.add('ds-flash'); setTimeout(function () { card.classList.remove('ds-flash'); }, 1600); }
       /* Previews above the card settle to their real height as they load; line the card up again unless the reader has moved. */
       [500, 1400].forEach(function (t) { setTimeout(function () { if (!touched && !card.closest('.ds-view').hidden) card.scrollIntoView(); }, t); });
     } else { window.scrollTo(0, 0); }
@@ -1005,7 +1011,7 @@
     show(/^[A-Za-z0-9._~-]+$/.test(t) ? t : 'overview', jump);
   }
   window.addEventListener('hashchange', function () { route(true); });
-  route(/^#c-/.test(location.hash));
+  route(!!targetOf((location.hash || '').replace(/^#/, '')));
 
   if (menu) menu.addEventListener('click', function () {
     var open = !rail.classList.contains('is-open');
@@ -1018,13 +1024,75 @@
     if (a && a.getAttribute('href').slice(1) === (location.hash || '#overview').slice(1)) { route(true); }
   });
 
-  /* In-page jumps inside a guide (the address stays on the guide). */
+  /* In-page jumps inside a guide. The address takes the section's link, ready to share, without leaving the page. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-jump]');
     if (!a) return;
     var el = document.getElementById(a.getAttribute('data-jump'));
-    if (el) { e.preventDefault(); el.scrollIntoView(); }
+    if (el) {
+      e.preventDefault(); el.scrollIntoView();
+      if (targetOf(el.id) === el) { try { history.replaceState(null, '', '#' + el.id); } catch (err) { /* the jump still works */ } }
+    }
   });
+
+  /* Section links: a link icon beside each page title, section heading and component card copies a link straight to it
+     (https://flex-design-system.pages.dev/#guide-3-bulleted-lists), so a section is easy to share. Opening the link shows that
+     page and scrolls to the section. The icon hangs in the margin left of the heading, or follows the heading on phones. The page
+     title's icon always shows; the others show on hover or keyboard focus, and always on touch screens. The address bar takes the
+     link too, so it can be copied from there if the clipboard is not allowed. */
+  (function () {
+    var said = document.createElement('p'); said.className = 'ds-sr'; said.setAttribute('aria-live', 'polite'); document.body.appendChild(said);
+    var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    function add(h, id, title) {
+      if (!h || !id || h.querySelector('.ds-anchor') || !/^[A-Za-z0-9._~-]+$/.test(id)) return;
+      var a = document.createElement('a');
+      a.className = 'ds-anchor' + (title ? ' is-title' : '');
+      a.href = '#' + id;
+      a.setAttribute('aria-label', 'Copy link to ' + h.textContent.trim());
+      a.title = 'Copy link';
+      a.innerHTML = ICON;
+      h.appendChild(a);
+      h.classList.add('ds-has-anchor');
+    }
+    views.forEach(function (v) {
+      var h1 = v.querySelector('.ds-head h1:not(.ds-sr)');
+      add(h1, v.getAttribute('data-view'), true);
+      Array.prototype.forEach.call(v.querySelectorAll('h2[id], h3[id]'), function (h) { add(h, h.id); });
+      Array.prototype.forEach.call(v.querySelectorAll('.ds-card[id] > .ds-card-head > h2'), function (h) { add(h, h.closest('.ds-card').id); });
+      Array.prototype.forEach.call(v.querySelectorAll('.ds-group[id] > h2:not([id])'), function (h) { add(h, h.parentNode.id); });
+    });
+    /* The icon centers on the heading's first line, below any padding and rule above the heading; measured again when the layout changes. */
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.ds-has-anchor'));
+    function pads() { heads.forEach(function (h) { var cs = getComputedStyle(h); h.style.setProperty('--ds-pad', (parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth) || 0) + 'px'); }); }
+    pads();
+    var padT; window.addEventListener('resize', function () { clearTimeout(padT); padT = setTimeout(pads, 150); });
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); });
+      return Promise.resolve(legacy(text));
+    }
+    function legacy(text) {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(t); return ok;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.ds-anchor');
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1), url = location.href.split('#')[0] + '#' + id;
+      try { history.replaceState(null, '', '#' + id); } catch (err) { /* the copied link still works */ }
+      copy(url).then(function (ok) {
+        var msg = ok ? 'Link copied' : 'Link is in the address bar';
+        var tip = a.querySelector('.ds-anchor-tip') || a.appendChild(document.createElement('span'));
+        tip.className = 'ds-anchor-tip'; tip.setAttribute('aria-hidden', 'true'); tip.textContent = msg;
+        a.classList.add('is-copied');
+        said.textContent = ''; setTimeout(function () { said.textContent = msg; }, 30);
+        clearTimeout(a._t); a._t = setTimeout(function () { a.classList.remove('is-copied'); }, 1600);
+      });
+    });
+  })();
 
   /* Search: components, guideline sections, tokens and asset files, ranked by where the words match.
      A name or title match beats an alias ("dropdown" finds Select), which beats the text of a guide or README. */

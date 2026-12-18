@@ -61,6 +61,25 @@ a { color: var(--ds-link); }
 .ds-flash { animation: ds-flash 1.6s ease-out; border-radius: 8px; }
 @keyframes ds-flash { 0%, 30% { background: var(--ds-tint); box-shadow: 0 0 0 6px var(--ds-tint); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 @media (prefers-reduced-motion: reduce) { .ds-flash { animation: none; } }
+/* Section links: the link icon hangs in the margin left of its heading, centered on the first line (--ds-pad, set by shell.js, is
+   the space above the heading's text), so the heading text keeps its place; on phones, where the margin is too narrow, it follows the heading. The page title's icon always shows; a section's shows on
+   hover or keyboard focus, and always on touch screens. Pressing it copies the link and shows "Link copied" above it. */
+.ds-has-anchor { position: relative; }
+.ds-anchor { position: absolute; left: -32px; top: calc(var(--ds-pad, 0px) + 0.6em - 12px); top: calc(var(--ds-pad, 0px) + 0.5lh - 12px); display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; color: var(--ds-ink-2); text-decoration: none; opacity: 0; transition: opacity 120ms ease-out, background-color 120ms ease-out; }
+.ds-anchor svg { display: block; }
+.ds-anchor.is-title { left: -38px; top: calc(var(--ds-pad, 0px) + 0.5lh - 14px); width: 28px; height: 28px; }
+.ds-anchor.is-title svg { width: 20px; height: 20px; }
+.ds-has-anchor:hover > .ds-anchor, .ds-anchor:focus-visible, .ds-anchor.is-title, .ds-anchor.is-copied { opacity: 1; }
+.ds-anchor:hover { background: var(--ds-hover); color: var(--ds-ink); }
+.ds-anchor:focus-visible { outline-offset: 0; }
+.ds-anchor-tip { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 4px 8px; border-radius: 6px; background: var(--ds-ink); color: #fff; font-family: var(--ds-body); font-weight: 500; font-size: 12px; line-height: 1.3; letter-spacing: 0; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; }
+.ds-anchor.is-copied .ds-anchor-tip { opacity: 1; }
+@media (hover: none) { .ds-anchor { opacity: 1; } }
+@media (max-width: 767px) {
+  .ds-anchor, .ds-anchor.is-title { position: relative; left: auto; top: auto; display: inline-flex; margin-left: 6px; vertical-align: middle; }
+  .ds-anchor-tip { left: auto; right: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-anchor, .ds-anchor-tip { transition: none; } }
 .ds-nav { display: flex; flex-direction: column; gap: 18px; }
 .ds-nav h2 { margin: 0 0 6px; padding: 0 10px; font-family: var(--ds-display); font-weight: 600; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-ink-2); }
 .ds-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
