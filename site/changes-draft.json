@@ -6,41 +6,79 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 4,
- "base": "93ab600379da7f2a8a8db558543ccae7edc6d750",
+ "commits": 0,
+ "base": "643a626251b948a0e9e08f79a117df51ac6e7aaf",
  "pr": null,
  "items": [
   {
    "type": "component",
    "action": "changed",
-   "name": "GeneralContent",
+   "name": "StatCard",
    "what": [
     "look",
     "docs"
    ],
-   "weight": 15,
+   "weight": 1,
    "notes": [
     {
+     "kind": "changed",
+     "text": "**Provide:** `value` and usually a `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `labelPosition`, `tone` and `size`.",
+     "was": "**Provide:** `value` and `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `tone` and `size`."
+    },
+    {
      "kind": "added",
-     "text": "**Bulleted list:** the body may hold paragraphs and a bulleted list (`<ul>`). The dots line up with the eyebrow and heading, never pushed in, and the text stays left-aligned (see Bulleted lists in the Typography guide)."
+     "text": "**Label above:** `labelPosition=\"above\"` puts the label over the number, 4px apart (`spacing-5xs`), for action words that lead into the figure: \"Up to\", then 70%, then \"less time spent on manual patching\". Same sizes and colors as below the number, which is the default (`below`)."
+    },
+    {
+     "kind": "added",
+     "text": "**No label:** a figure can be just the number and its description. The description then steps up so the figure doesn't look unfinished: `paragraph-lg` (24px) in large cards, `paragraph-md` (18px) in medium cards. Same color and line height."
+    },
+    {
+     "kind": "changed",
+     "text": "**Mobile (inside Stats):** 24px padding; the number and its unit are both 48px (38px and 36px in medium); the label is 24px (20px in medium); a description without a label is 18px.",
+     "was": "**Mobile (inside Stats):** 24px padding; the number and its unit are both 48px (38px and 36px in medium); the label is 24px (20px in medium)."
+    },
+    {
+     "kind": "added",
+     "text": "With the label above, the action word comes first and the number completes it: \"Up to 70%\", \"Find 3x\"."
+    },
+    {
+     "kind": "added",
+     "text": "Without a label, write the description so it reads on from the number: \"70% of enterprises run more than one vulnerability scanner\"."
     }
    ]
   },
   {
-   "type": "guide",
-   "name": "Bulleted lists",
-   "guide": "Typography",
-   "gid": "guide-3",
-   "section": "Bulleted lists",
-   "action": "added",
+   "type": "component",
+   "action": "changed",
+   "name": "Stats",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 17,
    "notes": [
     {
-     "kind": "added",
-     "text": "The bullets line up with the left edge of the module's copy, in line with the eyebrow, the heading and the paragraphs, never pushed in. The text stays left-aligned."
+     "kind": "changed",
+     "text": "**Provide:** `items` — each with `value`, usually a `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`. `labelPosition=\"above\"` puts every label over its number; an item's own `labelPosition` wins.",
+     "was": "**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`."
     },
     {
-     "kind": "added",
-     "text": "**Dots:** on the left edge of the copy, centered on the lowercase letters of the first line. Each dot is a filled circle in the text color, sized to the text: 6px beside 16px text."
+     "kind": "changed",
+     "text": "Each figure: a Feature Icon (56px), the number with its unit, the label and one line of description. The label sits below the number, or above it with `labelPosition=\"above\"`. A figure with no label has a larger description: 24px, or 18px in four-in-a-row cards and on phones. See StatCard for the sizes.",
+     "was": "Each figure: a Feature Icon (56px), the number with its unit, the label and one line of description. See StatCard for the sizes."
+    },
+    {
+     "kind": "changed",
+     "text": "**Three in a row:** impactful and benefit-driven. Metric, then an action verb and the value: \"Reduce\", \"Cut\", \"Accelerate\". With the label above, the action word leads into the number: \"Up to 70%\".",
+     "was": "**Three in a row:** impactful and benefit-driven. Metric, then an action verb and the value: \"Reduce\", \"Cut\", \"Accelerate\"."
+    }
+   ],
+   "propsAdded": [
+    {
+     "name": "labelPosition",
+     "doc": "where every item's label sits: 'below' the number (default) or 'above'; an item's own labelPosition wins"
     }
    ]
   },
@@ -53,33 +91,28 @@
  ],
  "shots": [
   {
-   "name": "GeneralContent",
-   "label": "Copy with a bulleted list · the dots line up with the heading",
+   "name": "Stats",
+   "label": "No label · the number and its description only",
    "new": true,
-   "after": "changes/draft/GeneralContent-0-after.webp"
+   "after": "changes/draft/Stats-0-after.webp"
   },
   {
-   "name": "GeneralContent",
+   "name": "Stats",
+   "label": "Label above the number · labelPosition \"above\"",
+   "new": true,
+   "after": "changes/draft/Stats-1-after.webp"
+  },
+  {
+   "name": "Stats",
    "label": "Mobile",
-   "before": "changes/draft/GeneralContent-1-before.webp",
-   "after": "changes/draft/GeneralContent-1-after.webp"
+   "before": "changes/draft/Stats-2-before.webp",
+   "after": "changes/draft/Stats-2-after.webp"
   }
  ],
  "v": 2,
- "why": [
-  {
-   "about": "Bulleted lists",
-   "text": "Review feedback asked Flex to set the rule for bullets: the dots line up with the module's left margin instead of being pushed in, the text stays left-aligned, and every left-aligned module follows it."
-  },
-  {
-   "about": "GeneralContent",
-   "text": "Shows the bullet rule in a module, on desktop and mobile."
-  }
- ],
- "headline": "Updated GeneralContent · Updated Typography guide",
+ "headline": "Updated StatCard and Stats",
  "highlights": [
-  "Updated GeneralContent",
-  "Updated guide: Typography"
+  "Updated Stats and StatCard"
  ],
  "minor": false
 }

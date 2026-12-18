@@ -1201,14 +1201,16 @@
     return m ? m[1] + m[2].replace(/,/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (m[3] || '') + m[4] : v;
   }
   function statBody(s, key) {
-    var icon = s.icon, suffix = s.suffix != null ? s.suffix : s.unit;
-    return h('div', { key: key, className: 'q-stat' },
+    var icon = s.icon, suffix = s.suffix != null ? s.suffix : s.unit, above = s.labelPosition === 'above';
+    var label = s.label ? h('div', { className: 'q-stat__label' }, s.label) : null;
+    return h('div', { key: key, className: cx('q-stat', !s.label && s.description && 'q-stat--nolabel', s.label && above && 'q-stat--label-above') },
       icon ? h('div', { className: 'q-stat__icon', 'aria-hidden': 'true' }, typeof icon === 'string' ? h('img', { src: icon, alt: '' }) : icon) : null,
+      above ? label : null,
       h('div', { className: 'q-stat__value' },
         s.prefix ? h('span', { className: 'q-stat__affix' }, s.prefix) : null,
         h(CountUp, { key: String(s.value), value: withCommas(s.value), animate: s.countUp }),
         suffix ? h('span', { className: 'q-stat__affix' }, suffix) : null),
-      s.label ? h('div', { className: 'q-stat__label' }, s.label) : null,
+      above ? null : label,
       s.description ? h('p', { className: 'q-stat__desc' }, s.description) : null);
   }
   /* Stats — the Figma Stats page as a module: layout 'block' (one panel of three figures) or 'cards' (three or four cards in a row). */
@@ -1217,9 +1219,9 @@
     var size = p.size || (items.length >= 4 ? 'md' : 'lg');
     var inner = p.layout === 'cards'
       ? h('div', { className: cx('q-stats__cards', 'q-stats__cards--' + size), style: { '--q-n': items.length } }, items.map(function (it, i) {
-          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp }, it));
+          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp, labelPosition: p.labelPosition }, it));
         }))
-      : h('div', { className: cx('q-stats__panel', outline && 'q-stats__panel--outline') }, items.map(function (it, i) { return statBody(Object.assign({ countUp: p.countUp }, it), i); }));
+      : h('div', { className: cx('q-stats__panel', outline && 'q-stats__panel--outline') }, items.map(function (it, i) { return statBody(Object.assign({ countUp: p.countUp, labelPosition: p.labelPosition }, it), i); }));
     return h('section', { className: cx('q-section', 'q-stats', 'q-stats--' + size, p.className), id: p.id, 'aria-label': p.label },
       h('div', { className: 'q-section__inner' }, inner));
   }

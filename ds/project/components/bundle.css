@@ -826,6 +826,8 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
 .q-stat__num.is-counting { font-variant-numeric: tabular-nums; }
 .q-stat__affix { font-size: 48px; }
 .q-stat__label { font-family: var(--font-heading); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: -0.005em; letter-spacing: -0.5%; }
+/* Label above the number (labelPosition 'above'): the action words lead into the figure, a small gap apart. */
+.q-stat--label-above .q-stat__label { margin-bottom: var(--spacing-5xs); }
 .q-stat__desc { margin: var(--spacing-rg) 0 0; font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--misty-blue); }
 /* Card: qualys-blue with white figures, or a 1px qualys-blue outline with blue figures */
 .q-statcard { box-sizing: border-box; padding: var(--spacing-3xl); border-radius: var(--radius-lg); background: var(--qualys-blue); color: var(--text-inverted); }
@@ -835,6 +837,10 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
 .q-statcard--md .q-stat__num { font-size: 64px; }
 .q-statcard--md .q-stat__affix { font-size: 38px; }
 .q-statcard--md .q-stat__label { font-size: 24px; }
+/* No label (no action words under the number): the description stands alone beside a large figure, so it steps up from 16px to
+   paragraph-lg (24px), or paragraph-md (18px) in medium cards. Same color and line height. */
+.q-stat--nolabel .q-stat__desc { font-size: 24px; }
+.q-statcard--md .q-stat--nolabel .q-stat__desc { font-size: 18px; }
 /* The promo gradient as one token: light blue top left to deep blue bottom right. */
 :root { --surface-promo-gradient: linear-gradient(124deg, var(--blue-gradient-start) 30%, var(--blue-gradient-end)); }
 /* Module: one panel on the blue gradient (light top left to dark bottom right), or three or four cards in a row */
@@ -862,6 +868,7 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
   .q-stats .q-stat__label { font-size: 24px; }
   .q-stats .q-statcard--md .q-stat__num { font-size: 38px; }
   .q-stats .q-statcard--md .q-stat__label { font-size: 20px; }
+  .q-stats .q-stat--nolabel .q-stat__desc { font-size: 18px; }
 }
 
 /* ── InlinePromoCard (Figma: Inline Promo Card) ── */

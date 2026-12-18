@@ -1030,6 +1030,8 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
 .q-stat__num.is-counting { font-variant-numeric: tabular-nums; }
 .q-stat__affix { font-size: 48px; }
 .q-stat__label { font-family: var(--font-heading); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: -0.005em; letter-spacing: -0.5%; }
+/* Label above the number (labelPosition 'above'): the action words lead into the figure, a small gap apart. */
+.q-stat--label-above .q-stat__label { margin-bottom: var(--spacing-5xs); }
 .q-stat__desc { margin: var(--spacing-rg) 0 0; font-family: var(--font-body); font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; color: var(--misty-blue); }
 /* Card: qualys-blue with white figures, or a 1px qualys-blue outline with blue figures */
 .q-statcard { box-sizing: border-box; padding: var(--spacing-3xl); border-radius: var(--radius-lg); background: var(--qualys-blue); color: var(--text-inverted); }
@@ -1039,6 +1041,10 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
 .q-statcard--md .q-stat__num { font-size: 64px; }
 .q-statcard--md .q-stat__affix { font-size: 38px; }
 .q-statcard--md .q-stat__label { font-size: 24px; }
+/* No label (no action words under the number): the description stands alone beside a large figure, so it steps up from 16px to
+   paragraph-lg (24px), or paragraph-md (18px) in medium cards. Same color and line height. */
+.q-stat--nolabel .q-stat__desc { font-size: 24px; }
+.q-statcard--md .q-stat--nolabel .q-stat__desc { font-size: 18px; }
 /* The promo gradient as one token: light blue top left to deep blue bottom right. */
 :root { --surface-promo-gradient: linear-gradient(124deg, var(--blue-gradient-start) 30%, var(--blue-gradient-end)); }
 /* Module: one panel on the blue gradient (light top left to dark bottom right), or three or four cards in a row */
@@ -1066,6 +1072,7 @@ a.q-card:hover .q-card__out, a.q-card:focus-visible .q-card__out { transform: tr
   .q-stats .q-stat__label { font-size: 24px; }
   .q-stats .q-statcard--md .q-stat__num { font-size: 38px; }
   .q-stats .q-statcard--md .q-stat__label { font-size: 20px; }
+  .q-stats .q-stat--nolabel .q-stat__desc { font-size: 18px; }
 }
 
 /* ── InlinePromoCard (Figma: Inline Promo Card) ── */
@@ -4202,14 +4209,16 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     return m ? m[1] + m[2].replace(/,/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (m[3] || '') + m[4] : v;
   }
   function statBody(s, key) {
-    var icon = s.icon, suffix = s.suffix != null ? s.suffix : s.unit;
-    return h('div', { key: key, className: 'q-stat' },
+    var icon = s.icon, suffix = s.suffix != null ? s.suffix : s.unit, above = s.labelPosition === 'above';
+    var label = s.label ? h('div', { className: 'q-stat__label' }, s.label) : null;
+    return h('div', { key: key, className: cx('q-stat', !s.label && s.description && 'q-stat--nolabel', s.label && above && 'q-stat--label-above') },
       icon ? h('div', { className: 'q-stat__icon', 'aria-hidden': 'true' }, typeof icon === 'string' ? h('img', { src: icon, alt: '' }) : icon) : null,
+      above ? label : null,
       h('div', { className: 'q-stat__value' },
         s.prefix ? h('span', { className: 'q-stat__affix' }, s.prefix) : null,
         h(CountUp, { key: String(s.value), value: withCommas(s.value), animate: s.countUp }),
         suffix ? h('span', { className: 'q-stat__affix' }, suffix) : null),
-      s.label ? h('div', { className: 'q-stat__label' }, s.label) : null,
+      above ? null : label,
       s.description ? h('p', { className: 'q-stat__desc' }, s.description) : null);
   }
   /* Stats — the Figma Stats page as a module: layout 'block' (one panel of three figures) or 'cards' (three or four cards in a row). */
@@ -4218,9 +4227,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var size = p.size || (items.length >= 4 ? 'md' : 'lg');
     var inner = p.layout === 'cards'
       ? h('div', { className: cx('q-stats__cards', 'q-stats__cards--' + size), style: { '--q-n': items.length } }, items.map(function (it, i) {
-          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp }, it));
+          return h(StatCard, Object.assign({ key: i, tone: cardTone, size: size, countUp: p.countUp, labelPosition: p.labelPosition }, it));
         }))
-      : h('div', { className: cx('q-stats__panel', outline && 'q-stats__panel--outline') }, items.map(function (it, i) { return statBody(Object.assign({ countUp: p.countUp }, it), i); }));
+      : h('div', { className: cx('q-stats__panel', outline && 'q-stats__panel--outline') }, items.map(function (it, i) { return statBody(Object.assign({ countUp: p.countUp, labelPosition: p.labelPosition }, it), i); }));
     return h('section', { className: cx('q-section', 'q-stats', 'q-stats--' + size, p.className), id: p.id, 'aria-label': p.label },
       h('div', { className: 'q-section__inner' }, inner));
   }
