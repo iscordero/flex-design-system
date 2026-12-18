@@ -6,10 +6,27 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
+ "commits": 1,
  "base": "798cb1baf30291ff700c5c160af4902a5b0826f0",
  "pr": null,
  "items": [
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Button",
+   "what": [
+    "docs"
+   ],
+   "weight": 0,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "On dark or blue surfaces use only the inverted variants. Exception: the Hero's product page spotlight keeps the primary button on Qualys Blue, as picked in the product page hero explorations.",
+     "was": "On dark or blue surfaces use only the inverted variants."
+    }
+   ],
+   "minor": true
+  },
   {
    "type": "component",
    "action": "changed",
@@ -98,6 +115,16 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Hero",
+   "text": "Product pages need their own hero; after review of the explorations (the full dashboard in a large lens was too prominent, the close-up on the score too tight), version 32 was picked: the TruRisk score and its numbers at a middle zoom, with a subtle arc over the score."
+  },
+  {
+   "about": "product-trurisk-dashboard.webp",
+   "text": "The TruRisk dashboard screenshot shown in the product page spotlight hero."
+  }
+ ],
  "headline": "Updated images · Updated Hero",
  "highlights": [
   "Images: 1 added",

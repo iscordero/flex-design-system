@@ -89,7 +89,7 @@ h(Hero, { size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, C
 - **`background.focus`:** the point of the picture to light, as `'x% y%'` of the picture (default the middle). For the TruRisk dashboard it is the TruRisk score dial, `'10.75% 25.9%'`. That point sits under the glow and the arc; the picture around it fades out softly.
 - **`background.zoom`:** the picture's width as a multiple of the card's width (default 1.1; 1.115 for the TruRisk dashboard, so the score card and its numbers show and the second column runs off the edge).
 - **Card:** the blue runs from Blue Gradient end (`blue-gradient-end`) behind the copy to Qualys Blue (`qualys-blue`) on the right, at 100°; the card is at least 560px tall and the copy is centered top to bottom. Under 1280px the darker blue reaches further, behind the longer lines.
-- **Copy:** up to 680px wide (48% of the screen on smaller desktops), so it ends before the picture starts. Actions: the primary Button and an inverted TextLink with an arrow.
+- **Copy:** up to 680px wide (48% of the screen on smaller desktops), so it ends before the picture starts. Actions: the primary Button (red, an agreed exception to Button's inverted-only rule on blue) and an inverted TextLink with an arrow.
 - **Light:** a glow of `blue-gradient-start` mixed 55% with white, at 60%, behind the focus point.
 - **Picture:** turned into white lines (inverted, then blended onto the blue), at 92%, inside a soft oval window on the right of the card, with its top edge faded.
 - **Arc:** a 1.5px white line with a soft glow, 205px from the focus point at 1440px, curving over it and fading out at both ends, with a small white dot on it. It follows the dial instead of framing the content.
