@@ -15,7 +15,7 @@ function cap(t) { return h('div', {className: 'cap'}, t); }
 function phone(t, node) { return h('div', null, cap(t).props.children ? h('div', {className: 'cap', style: {paddingLeft: 0}}, t) : null, h('div', {className: 'phone'}, node)); }
 var BUILDING = '/_blob/030f664385156a91a5802ce5e6424bd4', OFFICE = '/_blob/0d022f9bddd95029144a197b97432323', STAR = '/_blob/39fc51b7826334f544b74778d6f0f189';
 var TRU_BG = {src: '/_blob/085a5acacb2eaa5ac30932685e690349', overlay: false, ratio: 2000 / 736, inset: '12%', position: '80% 50%'}, TRU_MARK = '/_blob/52f941e2749b5e3b9b07ef146677f53a';
-var TRURISK = '/_blob/16367ddf1032c63974c95d7e3a314a41';
+var TRURISK = '/_blob/87ef4a2a2c0ad393a4b974652ca77edb';
 function spotlight() { return h(Q.Hero, {size: 'rg', eyebrow: 'Enterprise TruRisk Platform', title: 'Measure, Communicate and Eliminate Cyber Risk',
   body: 'One platform to see every asset, prioritize what matters and fix it fast, across on-premises, cloud and endpoints.',
   background: {src: TRURISK, spotlight: true, focus: '10.75% 25.9%', zoom: 1.115},

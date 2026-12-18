@@ -6,7 +6,7 @@
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 2,
+ "commits": 3,
  "base": "798cb1baf30291ff700c5c160af4902a5b0826f0",
  "pr": null,
  "items": [
@@ -119,6 +119,10 @@
   {
    "about": "Hero",
    "text": "Product pages need their own hero; after review of the explorations (the full dashboard in a large lens was too prominent, the close-up on the score too tight), version 32 was picked: the TruRisk score and its numbers at a middle zoom, with a subtle arc over the score."
+  },
+  {
+   "about": "Hero",
+   "text": "The spotlight is the hero for both product and solution pages, not only product pages."
   },
   {
    "about": "product-trurisk-dashboard.webp",
