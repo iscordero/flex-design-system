@@ -1145,6 +1145,17 @@ a:hover .q-mega__arrow, a:focus-visible .q-mega__arrow { opacity: 1; transform: 
 .q-copy__body { margin: var(--spacing-xs) 0 0; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; letter-spacing: -1%; }
 .q-copy__body > :first-child { margin-top: 0; }
 .q-copy__body > :last-child { margin-bottom: 0; }
+/* Bulleted lists (Typography guide, Bulleted lists): the dots sit on the copy's left edge, in line with the eyebrow, heading and
+   paragraphs, never pushed in. The text starts a dot and a 12px gap in, stays left-aligned, and wrapped lines line up under its
+   first word, not under the dot. The dot is drawn in the first line (vertical-align: middle centers it on the lowercase letters)
+   and sized in em, so it follows the text size and color. Plain lists in every module's copy block and in accordion rows get it by
+   themselves; anywhere else, add the q-list class. Zero specificity, so the copy block's and accordion row's own first and last child margins still apply. */
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) { margin: var(--spacing-rg) 0; padding: 0; list-style: none; text-align: left; }
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) > li { padding-left: calc(0.375em + var(--spacing-xs)); }
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) > li + li { margin-top: var(--spacing-3xs); }
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) > li::before { content: ""; display: inline-block; width: 0.375em; height: 0.375em; margin: 0 var(--spacing-xs) 0 calc(-0.375em - var(--spacing-xs)); border-radius: 50%; background: currentColor; vertical-align: middle; }
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) li > ul { margin: var(--spacing-3xs) 0 0; }
+:where(.q-list, .q-copy__body ul:not([class]), .q-drawer__text ul:not([class])) strong { font-weight: 600; }
 .q-copy__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3xs); margin-top: var(--spacing-2xl); }
 .q-copy__actions .q-textlink { margin-inline: var(--spacing-3xs); }
 .q-copy__actions .q-textlink:first-child { margin-left: 0; }

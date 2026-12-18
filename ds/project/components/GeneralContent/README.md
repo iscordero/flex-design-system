@@ -18,6 +18,7 @@ The general content module from the Figma General Content Modules page (Ready fo
 
 - Two equal columns, 48px apart, aligned to the top. Images are 8:5 and videos 16:9, `radius-lg`.
 - **Copy:** eyebrow in `eyebrow-lg` (18px, all caps, `text-eyebrow` Dark Navy), 12px, the heading in `h2` (SemiBold 38px), 12px, the body in `paragraph-rg`, 32px, the actions.
+- **Bulleted list:** the body may hold paragraphs and a bulleted list (`<ul>`). The dots line up with the eyebrow and heading, never pushed in, and the text stays left-aligned (see Bulleted lists in the Typography guide).
 - **Actions**, 8px apart, in any of the four Figma sets: a primary Button; primary and secondary; primary and a TextLink (`tone="blue"`, with the arrow); or the TextLink alone.
 
 **Full width**
