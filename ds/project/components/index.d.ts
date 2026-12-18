@@ -852,6 +852,12 @@ export interface HeroBackground {
   inset?: string;
   /** CSS object-position: the part of the picture kept in view when the card crops it (e.g. '80% 50%'). With ratio it applies on phones; wider screens keep the artwork's left side */
   position?: string;
+  /** the product and solution page spotlight: src (a light product screenshot) is drawn in white lines on Qualys Blue, lit around focus, under a thin arc. Always left-aligned and dark; tone, ratio, inset and overlay don't apply */
+  spotlight?: boolean;
+  /** with spotlight: the point of the picture to light, as 'x% y%' of the picture (default '50% 50%'; '10.75% 25.9%' for the TruRisk dashboard) */
+  focus?: string;
+  /** with spotlight: the picture's width as a multiple of the card's width (default 1.1; 1.115 for the TruRisk dashboard) */
+  zoom?: number;
 }
 export interface HeroProps extends ModuleCopy {
   /** default: 'form' with form, 'split' with media, else 'left' */

@@ -17,7 +17,7 @@ Sizes: `lg` 50px tall with 14px 20px padding (`spacing-sm`, `spacing-lg`); `sm` 
 
 - One primary per view; pair it with a secondary or a TextLink.
 - **Play:** a primary button that plays a video carries the play icon before its label, `<Button iconLeft="play">Watch Video</Button>`. Use "Watch Video" for a recording and "See It in Action" for a product demo. The icon is the triangle from the video play button, so the two read as one control.
-- On dark or blue surfaces use only the inverted variants.
+- On dark or blue surfaces use only the inverted variants. Exception: the Hero's product and solution page spotlight keeps the primary button on Qualys Blue, as picked in the product page hero explorations.
 - Keyboard focus shows `focus-ring` (Figma notes focus and loading states are still to design; focus is added here, loading is not).
 - Contrast, as designed: white on Qualys Red 4.18:1, red on Off white 4.01:1, red outline label on warm off-white 4.04:1, blue outline label 3.65:1 — all under 4.5:1 for a 16px SemiBold label. Kept exact and flagged for the Qualys accessibility review. The primary's Crimson hover (6.5:1) and Pepper pressed (8.2:1) states pass.
 - **Names:** every configuration has a name, `btn-{variant}-{size}[-icon-left | -icon-right | -play]-{state}`, with the states `default`, `hover`, `active` and `disabled` (for example `btn-secondary-alt-sm-icon-right-hover`). The preview lists each one with its tokens and when to use it.
