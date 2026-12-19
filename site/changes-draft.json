@@ -1,0 +1,128 @@
+{
+ "id": "draft",
+ "sha": "",
+ "draft": true,
+ "date": "2026-12-19",
+ "author": "Claude",
+ "with": [],
+ "approvedBy": [],
+ "commits": 2,
+ "base": "658c2a6225d63db44b1e3bfa3f5919efa34a15dc",
+ "pr": null,
+ "items": [
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "StatCard",
+   "what": [
+    "look",
+    "docs"
+   ],
+   "weight": 1,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `value` and usually a `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `labelPosition`, `tone` and `size`.",
+     "was": "**Provide:** `value` and `label`; optionally `suffix` (\"%\", \"x\") or `prefix` (\"#\"), `icon` (a Feature Icon), `description`, `tone` and `size`."
+    },
+    {
+     "kind": "added",
+     "text": "**Label above:** `labelPosition=\"above\"` puts the label over the number, 4px apart (`spacing-5xs`), for action words that lead into the figure: \"Up to\", then 70%, then \"less time spent on manual patching\". Same sizes and colors as below the number, which is the default (`below`)."
+    },
+    {
+     "kind": "added",
+     "text": "**No label:** a figure can be just the number and its description. The description then steps up so the figure doesn't look unfinished: `paragraph-lg` (24px) in large cards, `paragraph-md` (18px) in medium cards. Same color and line height."
+    },
+    {
+     "kind": "changed",
+     "text": "**Mobile (inside Stats):** 24px padding; the number and its unit are both 48px (38px and 36px in medium); the label is 24px (20px in medium); a description without a label is 18px.",
+     "was": "**Mobile (inside Stats):** 24px padding; the number and its unit are both 48px (38px and 36px in medium); the label is 24px (20px in medium)."
+    },
+    {
+     "kind": "added",
+     "text": "With the label above, the action word comes first and the number completes it: \"Up to 70%\", \"Find 3x\"."
+    },
+    {
+     "kind": "added",
+     "text": "Without a label, write the description so it reads on from the number: \"70% of enterprises run more than one vulnerability scanner\"."
+    }
+   ]
+  },
+  {
+   "type": "component",
+   "action": "changed",
+   "name": "Stats",
+   "what": [
+    "look",
+    "props",
+    "docs"
+   ],
+   "weight": 17,
+   "notes": [
+    {
+     "kind": "changed",
+     "text": "**Provide:** `items` — each with `value`, usually a `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`. `labelPosition=\"above\"` puts every label over its number; an item's own `labelPosition` wins.",
+     "was": "**Provide:** `items` — each with `value`, `label`, and optionally `suffix`, `prefix`, `icon`, `description` — plus `layout` and `tone`."
+    },
+    {
+     "kind": "changed",
+     "text": "Each figure: a Feature Icon (56px), the number with its unit, the label and one line of description. The label sits below the number, or above it with `labelPosition=\"above\"`. A figure with no label has a larger description: 24px, or 18px in four-in-a-row cards and on phones. See StatCard for the sizes.",
+     "was": "Each figure: a Feature Icon (56px), the number with its unit, the label and one line of description. See StatCard for the sizes."
+    },
+    {
+     "kind": "changed",
+     "text": "**Three in a row:** impactful and benefit-driven. Metric, then an action verb and the value: \"Reduce\", \"Cut\", \"Accelerate\". With the label above, the action word leads into the number: \"Up to 70%\".",
+     "was": "**Three in a row:** impactful and benefit-driven. Metric, then an action verb and the value: \"Reduce\", \"Cut\", \"Accelerate\"."
+    }
+   ],
+   "propsAdded": [
+    {
+     "name": "labelPosition",
+     "doc": "where every item's label sits: 'below' the number (default) or 'above'; an item's own labelPosition wins"
+    }
+   ]
+  },
+  {
+   "type": "site",
+   "action": "changed",
+   "name": "Reference site",
+   "minor": true
+  }
+ ],
+ "shots": [
+  {
+   "name": "Stats",
+   "label": "No label · the number and its description only",
+   "new": true,
+   "after": "changes/draft/Stats-0-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Label above the number · labelPosition \"above\"",
+   "new": true,
+   "after": "changes/draft/Stats-1-after.webp"
+  },
+  {
+   "name": "Stats",
+   "label": "Mobile",
+   "before": "changes/draft/Stats-2-before.webp",
+   "after": "changes/draft/Stats-2-after.webp"
+  }
+ ],
+ "v": 2,
+ "why": [
+  {
+   "about": "Stats",
+   "text": "A figure with only a number and its description looked odd, so the description is larger when there's no label; the label can also sit above the number, for action words that lead into it."
+  },
+  {
+   "about": "StatCard",
+   "text": "Same as Stats: a larger description when there's no label, and labelPosition \"above\"."
+  }
+ ],
+ "headline": "Updated StatCard and Stats",
+ "highlights": [
+  "Updated Stats and StatCard"
+ ],
+ "minor": false
+}

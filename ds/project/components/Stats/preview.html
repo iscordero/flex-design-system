@@ -1,4 +1,4 @@
-<!-- @dsCard group="Page modules · Content sections" height=3942 width=1440 subtitle="Block module · Stats block (one panel) and stat cards three or four in a row, filled and outlined; then mobile." -->
+<!-- @dsCard group="Page modules · Content sections" height=7012 width=1440 subtitle="Block module · Stats block (one panel) and stat cards three or four in a row, filled and outlined, with and without labels, and with labels above the number; then mobile." -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -17,15 +17,21 @@ var ICON = {"detect": "/_blob/bdcd7cc4b2bbc39f3f0aba2ee1b6ea8e", "threat": "/_bl
 var D = 'Lorem Ipsum Dolor Sit Amet Consectetur Sollicitudin';
 var THREE = [{icon: ICON.detect, value: '150', suffix: '%', label: 'Faster Detection', description: D}, {icon: ICON.threat, value: '10', suffix: 'x', label: 'Less Zero-day Threats', description: D}, {icon: ICON.measure, value: '99.99', suffix: '%', label: 'More Accurate Scanning', description: D}];
 var FOUR = THREE.concat([{icon: ICON.risk, prefix: '#', value: '1', label: 'Risk-Management Tool', description: D}]);
+var NOLABEL = [{icon: ICON.detect, value: '70', suffix: '%', description: 'of enterprises run more than one vulnerability scanner'}, {icon: ICON.threat, value: '3', suffix: 'x', description: 'more exposures found when cloud and on-premises assets share one view'}, {icon: ICON.measure, value: '24/7', description: 'monitoring of new threats against your assets'}];
+var NOLABEL4 = NOLABEL.concat([{icon: ICON.risk, value: '50', suffix: '+', description: 'ready-made remediation scripts'}]);
+var ABOVE = [{icon: ICON.detect, label: 'Up to', value: '70', suffix: '%', description: 'less time spent on manual patching'}, {icon: ICON.threat, label: 'Find', value: '3', suffix: 'x', description: 'more exposures across cloud and on-premises assets'}, {icon: ICON.measure, label: 'Cover', value: '99.99', suffix: '%', description: 'of your assets in one inventory'}];
+var ABOVE4 = ABOVE.concat([{icon: ICON.risk, label: 'Save', value: '50', suffix: '+', description: 'hours a month on compliance reports'}]);
 function st(extra) { return h(Q.Stats, Object.assign({items: THREE}, extra)); }
 ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
   cap('Stats block'), st(),
   cap('Stats block · outlined'), st({tone: 'outline'}),
   cap('Stats cards · three in a row'), st({layout: 'cards'}), st({layout: 'cards', tone: 'outline'}),
   cap('Stats cards · four in a row'), st({layout: 'cards', items: FOUR}), st({layout: 'cards', items: FOUR, tone: 'outline'}),
+  cap('No label · the number and its description only'), st({items: NOLABEL}), st({layout: 'cards', items: NOLABEL}), st({layout: 'cards', items: NOLABEL4, tone: 'outline'}),
+  cap('Label above the number · labelPosition "above"'), st({items: ABOVE, labelPosition: 'above'}), st({layout: 'cards', items: ABOVE, labelPosition: 'above'}), st({layout: 'cards', items: ABOVE4, tone: 'outline', labelPosition: 'above'}),
   cap('Mobile'), h('div', {className: 'phones'},
-    h('div', {className: 'phone'}, st()),
-    h('div', {className: 'phone'}, st({layout: 'cards'})),
+    h('div', {className: 'phone'}, st(), st({items: NOLABEL})),
+    h('div', {className: 'phone'}, st({layout: 'cards'}), st({items: ABOVE, labelPosition: 'above'})),
     h('div', {className: 'phone'}, st({layout: 'cards', items: FOUR, tone: 'outline'})))));
 </script>
 </body>

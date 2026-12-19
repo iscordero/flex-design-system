@@ -531,7 +531,11 @@ export interface StatItem {
   suffix?: React.ReactNode;
   /** small text before the number: "#" */
   prefix?: React.ReactNode;
+  /** the action words, such as "Reduce" or "faster" */
   label?: React.ReactNode;
+  /** 'below' the number (default) or 'above' it */
+  labelPosition?: 'below' | 'above';
+  /** without a label, the description is larger: 24px (18px in md cards and on phones) */
   description?: React.ReactNode;
   /** a Feature Icon address, or a node */
   icon?: string | React.ReactNode;
@@ -557,6 +561,8 @@ export interface StatsProps {
   size?: 'lg' | 'md';
   /** false stops every figure counting up from 0; default true */
   countUp?: boolean;
+  /** where every item's label sits: 'below' the number (default) or 'above'; an item's own labelPosition wins */
+  labelPosition?: 'below' | 'above';
   /** accessible name of the section */
   label?: string;
   id?: string;
