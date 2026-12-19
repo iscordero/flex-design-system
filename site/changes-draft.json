@@ -2,12 +2,12 @@
  "id": "draft",
  "sha": "",
  "draft": true,
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "author": "Claude",
  "with": [],
  "approvedBy": [],
- "commits": 0,
- "base": "643a626251b948a0e9e08f79a117df51ac6e7aaf",
+ "commits": 2,
+ "base": "658c2a6225d63db44b1e3bfa3f5919efa34a15dc",
  "pr": null,
  "items": [
   {
@@ -110,6 +110,16 @@
   }
  ],
  "v": 2,
+ "why": [
+  {
+   "about": "Stats",
+   "text": "A figure with only a number and its description looked odd, so the description is larger when there's no label; the label can also sit above the number, for action words that lead into it."
+  },
+  {
+   "about": "StatCard",
+   "text": "Same as Stats: a larger description when there's no label, and labelPosition \"above\"."
+  }
+ ],
  "headline": "Updated StatCard and Stats",
  "highlights": [
   "Updated Stats and StatCard"
